@@ -1,0 +1,199 @@
+/*
+ * 网站的全部内容都在这个文件里。更新规则见 AI_GUIDE.md：
+ *   - 把「待填写」换成真实内容
+ *   - 完成一周后把 status 改成 "done"（进行中用 "wip"，未开始用 "todo"）
+ *   - links 里的 url 填网页相对路径（如 "deliverables/w02/search-tools.html"）或完整网址；
+ *     url 留空会显示「待上传」
+ */
+
+const PROFILE = {
+    name: "Yirui Wang",
+    major: "金融学",
+    topic: "金融监管的不确定",
+    question: "如何利用各国银行间数据，并结合银行年报与各国监管官方文件的文本分析，研究金融监管不确定性对市场波动、市场影响力等方面的影响。",
+    github: "https://github.com/imogeanwang/AI-alternative-course",
+    course: "人工智能大模型应用 · 2026秋季",
+    courseSite: "https://haichaozheng.github.io/ai4s-showcase/",
+    updated: "2026-11-30",
+};
+
+/* 9 周 · 4 阶段，与课程「项目之旅」一一对应 */
+const PHASES = [
+    {
+        name: "Foundation · 工具准备 + 文献检索与综述",
+        weeks: "W1 – W3",
+        items: [
+            {
+                no: "W1", title: "工具准备 — AI 工作环境搭建", status: "todo",
+                deliver: "工具环境就绪（六步验收截图）+ 第一个 Prompt 驱动脚本 + 最简版 AGENTS.md",
+                links: [
+                    { text: "六步验收报告", url: "deliverables/w01/index.html" },
+                    { text: "AGENTS.md", url: "deliverables/w01/index.html#agents" },
+                ],
+                reflect: "",
+            },
+            {
+                no: "W2", title: "文献检索 — 检索工具与策略", status: "todo",
+                deliver: "文献检索工具列表（数据库 / API / 工具 / 检索式 / 纳入排除标准）+ 原始文献库",
+                links: [
+                    { text: "检索工具列表", url: "" },
+                    { text: "多源检索 skill", url: "" },
+                ],
+                reflect: "",
+            },
+            {
+                no: "W3", title: "文献综述 — RAG 知识库 + AI 综述", status: "todo",
+                deliver: "RAG 知识库 + 综述文稿 + 阶段反思日志（计入阶段成果一）",
+                links: [
+                    { text: "综述文稿", url: "" },
+                    { text: "最小 RAG 代码", url: "" },
+                    { text: "综述生成 skill", url: "" },
+                ],
+                reflect: "",
+            },
+        ],
+    },
+    {
+        name: "Design · 选题 + 研究设计",
+        weeks: "W4 – W5",
+        items: [
+            {
+                no: "W4", title: "gap 分析与假设候选生成多智能体", status: "todo",
+                deliver: "研究问题陈述（含 Gap 证据表与协变量结构）+ 假设候选清单 + 子智能体核验日志与人工修正记录",
+                links: [{ text: "研究问题陈述", url: "" }],
+                reflect: "",
+            },
+            {
+                no: "W5", title: "研究设计 — 方法审计配置", status: "todo",
+                deliver: "研究设计方案（逐字段带依据、置信度标注、修订痕迹）",
+                links: [{ text: "研究设计方案", url: "" }],
+                reflect: "",
+            },
+        ],
+    },
+    {
+        name: "Implementation · 数据集 · 实证 · 仿真 · 智能体设计",
+        weeks: "W6 – W8",
+        items: [
+            {
+                no: "W6", title: "数据集 + 实证（StatsPAI）", status: "todo",
+                deliver: "数据集（含路径选择说明）+ 实证结果 + 数据 Skill",
+                links: [{ text: "数据与实证结果", url: "" }],
+                reflect: "",
+            },
+            {
+                no: "W7", title: "仿真（DeepSeek Harness + Mesa + LLM 智能体）", status: "todo",
+                deliver: "基线模型 + 仿真结果 + LLM 调用日志 + 验证报告 + 分析 Skill",
+                links: [{ text: "仿真与评估报告", url: "" }],
+                reflect: "",
+            },
+            {
+                no: "W8", title: "大模型智能体设计 — 基于 LangGraph", status: "todo",
+                deliver: "科研智能体设计方案 + 运行记录 + 阶段反思日志；提交工具栈汇总（阶段成果二）",
+                links: [
+                    { text: "智能体设计方案", url: "" },
+                    { text: "工具栈汇总", url: "toolstack.html" },
+                ],
+                reflect: "",
+            },
+        ],
+    },
+    {
+        name: "Writing & Integration · 论文写作 + 整合展示",
+        weeks: "W9",
+        items: [
+            {
+                no: "W9", title: "论文写作 — 起草 · 评审 · 修订 · 展示", status: "todo",
+                deliver: "论文初稿 + 终稿 + 引用核验报告 + 工具栈仓库 + 反思报告（期末 50%）",
+                links: [
+                    { text: "期末成果", url: "outputs.html#final" },
+                ],
+                reflect: "",
+            },
+        ],
+    },
+];
+
+/* 工具栈：按课程五模块 + AI 系统评估归类。self: true 表示自设计工具（阶段成果二要求至少 2 个） */
+const TOOL_MODULES = [
+    {
+        name: "文献智能", sub: "检索 → 阅读 → 综述",
+        tools: [
+            { name: "多源文献检索 skill", self: true, week: "W2", desc: "待填写：arXiv / Google Scholar / Web of Science 三源检索，输出留痕 CSV。", tags: ["Skill", "Python"], repo: "", doc: "" },
+            { name: "个人文献 RAG 知识库", self: true, week: "W3", desc: "待填写：基于 Zotero 文献库的最小 RAG，支持语义检索与带引用回答。", tags: ["RAG"], repo: "", doc: "" },
+            { name: "Zotero + Zotero MCP", self: false, week: "W3", desc: "文献管理与智能体直连检索、引用核验。", tags: ["MCP"], repo: "https://github.com/54yyyu/zotero-mcp", doc: "" },
+        ],
+    },
+    {
+        name: "研究选题与假设构建", sub: "gap 分析 → 问题 → 假设候选",
+        tools: [
+            { name: "gap 分析多智能体", self: true, week: "W4", desc: "待填写：1 主 Agent + 7 子智能体，产出带证据锚点的 Gap 证据表。", tags: ["Agent", "opencode"], repo: "", doc: "" },
+        ],
+    },
+    {
+        name: "研究设计", sub: "生成 → 审计 → 裁决 → 定稿",
+        tools: [
+            { name: "方法审计配置", self: true, week: "W5", desc: "待填写：可被智能体加载的方法审计配置。", tags: ["Agent"], repo: "", doc: "" },
+        ],
+    },
+    {
+        name: "研究实施", sub: "数据 → 实证 → 仿真",
+        tools: [
+            { name: "StatsPAI", self: false, week: "W6", desc: "agent-native 计量库，用于回归 / DID / IV / DML 估计与出版级表格。", tags: ["计量"], repo: "https://github.com/brycewang-stanford/statspai", doc: "" },
+            { name: "Mesa / Mesa-LLM", self: false, week: "W7", desc: "智能体仿真：规则驱动基线与 LLM 驱动对比。", tags: ["ABM"], repo: "https://github.com/projectmesa/mesa", doc: "" },
+            { name: "LangGraph 科研智能体", self: true, week: "W8", desc: "待填写：显式共享状态、checkpointer 持久化、关键节点人工断点。", tags: ["LangGraph"], repo: "", doc: "" },
+        ],
+    },
+    {
+        name: "论文写作", sub: "写作 - 审计双 Agent",
+        tools: [
+            { name: "写作-审计双 Agent", self: true, week: "W9", desc: "待填写：生成与核验分离，引用可回溯 Zotero / DOI。", tags: ["Agent"], repo: "", doc: "" },
+            { name: "论文评审 skill", self: true, week: "W9", desc: "待填写：五维模拟评审。", tags: ["Skill"], repo: "", doc: "" },
+        ],
+    },
+];
+
+/* 阶段成果与期末，与课程评分结构对应。某项交完后在它后面加 done: true，例如
+   { text: "综述文稿", url: "deliverables/w03/review.pdf", done: true } */
+const OUTPUTS = [
+    {
+        id: "stage1", name: "阶段成果一：研究选题与研究设计（含文献综述）", weight: "25%", due: "W5",
+        items: [
+            { text: "检索工具列表", url: "" },
+            { text: "RAG 知识库", url: "" },
+            { text: "综述文稿", url: "" },
+            { text: "gap 多智能体分析", url: "" },
+            { text: "研究问题陈述", url: "" },
+            { text: "假设候选清单", url: "" },
+            { text: "研究设计方案", url: "" },
+        ],
+    },
+    {
+        id: "stage2", name: "阶段成果二：个人科研工具栈汇总", weight: "15%", due: "W8",
+        items: [
+            { text: "工具栈汇总页", url: "toolstack.html" },
+            { text: "自设计工具 1 的 GitHub 仓库", url: "" },
+            { text: "自设计工具 2 的 GitHub 仓库", url: "" },
+        ],
+    },
+    {
+        id: "final", name: "期末：个人科研报告", weight: "50%", due: "W9",
+        items: [
+            { text: "论文初稿", url: "" },
+            { text: "论文终稿", url: "" },
+            { text: "引用核验报告", url: "" },
+            { text: "AI 使用声明", url: "reflection.html#ai-statement" },
+            { text: "论文评审 skill", url: "" },
+            { text: "工具栈仓库", url: "" },
+            { text: "反思报告（含个人 AI4S 方法论框架重构图）", url: "reflection.html" },
+        ],
+    },
+];
+
+/* 反思与方法论页 */
+const REFLECTION = {
+    framework: "待填写：描述你的个人 AI4S 方法论框架。哪些环节由人判断，哪些交给 AI 执行，如何核验。",
+    frameworkImage: "", // 例如 "assets/framework.png"
+    aiStatement: "待填写：AI 使用声明。按周列出用了哪些模型 / 工具、用于什么环节、人工修改与核验了什么，对照 W1–W8 审计记录。",
+    report: "待填写：期末反思报告摘要。",
+};

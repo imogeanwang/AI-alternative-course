@@ -1,0 +1,13 @@
+# 系统文件
+.DS_Store
+
+# 密钥和环境变量，绝不上传
+.env
+.env.*
+*.key
+*secret*
+
+# Python
+__pycache__/
+.venv/
+*.pyc

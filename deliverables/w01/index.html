@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W1 环境验收 — 人工智能大模型应用课程作业</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+<body data-page="doc" data-root="../../">
+    <main id="app">
+        <header class="page-head bleed">
+            <div class="eyebrow">W1 · 工具准备</div>
+            <h1 class="page-title">AI 工作环境验收</h1>
+            <p class="page-subtitle" id="check-meta">六步验收 · 项目说明文件</p>
+        </header>
+
+        <article class="doc doc-wide">
+            <a class="back" href="../../journey.html#w1">← 返回项目之旅</a>
+            <div id="check"></div>
+        </article>
+    </main>
+    <script src="../../content.js"></script>
+    <script src="../../site.js"></script>
+    <!-- env-check.js 由 verify_env.py 生成；还没运行时不存在，页面会显示提示。
+         地址加 ?demo 时改为加载示例数据 env-check.sample.js，只用来预览效果，不能用于提交 -->
+    <script>
+    (function () {
+        const DEMO = new URLSearchParams(location.search).has("demo");
+        const tag = document.createElement("script");
+        tag.src = DEMO ? "env-check.sample.js" : "env-check.js";
+        tag.onload = tag.onerror = render;
+        document.body.appendChild(tag);
+
+    function render() {
+        const D = window.ENV_CHECK;
+        const box = document.getElementById("check");
+        const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+        if (!D) {
+            box.innerHTML = `<div class="card"><p>还没有运行验收脚本。在网站根目录运行下面的命令，再刷新本页：</p>
+<pre><code>python3 deliverables/w01/verify_env.py --project 你的练习项目文件夹</code></pre></div>`;
+            return;
+        }
+
+        const LABEL = {
+            pass: ["ok", "✓ 通过"], warn: ["warn", "! 需注意"], fail: ["bad", "✗ 未通过"],
+            manual: ["ok", "✓ 截图为证"], pending: ["todo", "… 待截图"],
+        };
+        const passed = D.steps.filter((s) => ["pass", "warn", "manual"].includes(s.status)).length;
+        document.getElementById("check-meta").textContent = DEMO
+            ? "示例预览 · 演示数据，不是真实验收结果"
+            : `验收时间 ${D.generated} · ${D.platform} · 由验收脚本在本机运行生成`;
+
+        const bar = (title, status) => `<div class="term-bar"><span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-title">${esc(title)}</span>${status ? `<span class="term-status ${LABEL[status][0]}">${LABEL[status][1]}</span>` : ""}</div>`;
+
+        const body = (cmds) => cmds.map((c) => c.kind === "file"
+            ? `<span class="t-file">── ${esc(c.cmd)} ──</span>\n<span class="t-out">${esc(c.out)}</span>`
+            : `<span class="t-prompt">$</span> <span class="t-cmd">${esc(c.cmd)}</span>${c.out ? `\n<span class="t-out">${esc(c.out)}</span>` : ""}`
+        ).join("\n\n");
+
+        const card = (s) => {
+            // 第 6 步输出最长，占满一行；前五步两列排，剩下单独一张时也占满一行
+            const wide = s.no === 6 || (s.no === 5 && D.steps.length === 6) ? " wide" : "";
+            const shotSrc = D.editor_screenshot || D.cursor_screenshot;
+            const shot = s.no === 2 && shotSrc
+                ? `<img class="term-shot" src="${esc(shotSrc)}" alt="编辑器选中 Python 解释器截图">` : "";
+            const pre = s.commands.length ? `<pre class="term-body">${body(s.commands)}</pre>` : "";
+            return `<div class="term${wide}" id="step${s.no}">
+                ${bar(`步骤 ${s.no} · ${s.title}`, s.status)}${pre}${shot}
+                ${s.note ? `<div class="term-note">${esc(s.note)}</div>` : ""}</div>`;
+        };
+
+        const agents = D.agents_md
+            ? `<div class="term wide">${bar(D.memory_file || "AGENTS.md", "")}<pre class="term-body"><span class="t-out">${esc(D.agents_md)}</span></pre></div>`
+            : `<div class="card"><p>${esc(D.agents_note || "还没有项目说明文件")}</p></div>`;
+
+        const raw = D.raw_screenshots.length ? `
+            <details class="raw-shots"><summary>原始截图（${D.raw_screenshots.length} 张）</summary>
+            ${D.raw_screenshots.map((p) => `<a href="${esc(p)}" target="_blank" rel="noopener"><img src="${esc(p)}" alt="原始截图" loading="lazy"></a>`).join("")}
+            </details>` : "";
+
+        const banner = DEMO ? `<div class="demo-banner"><b>示例预览</b>下面全部是演示数据，用来展示验收页完成后的样子，不是真实验收结果。正式提交前，请在自己的电脑上运行 <code>verify_env.py</code>，再打开不带 <code>?demo</code> 的地址查看。</div>` : "";
+        const honesty = DEMO
+            ? `<p class="check-honesty">示例数据来自 <code>env-check.sample.js</code>，仅用于预览，不能作为验收证据提交。</p>`
+            : `<p class="check-honesty">以上终端内容由 <code>verify_env.py</code> 在本人电脑上实际运行命令后自动记录，未经手工修改；用户主目录路径已替换为 <code>~</code>。</p>`;
+
+        box.innerHTML = `${banner}
+            <div class="check-summary">
+                <div class="check-score">${passed}<span> / ${D.steps.length}</span></div>
+                <div><div class="check-label">项验收通过</div>
+                <div class="check-bar"><div style="width:${(passed / D.steps.length) * 100}%"></div></div></div>
+            </div>
+            <h2>六步验收</h2>
+            <div class="term-grid">${D.steps.map(card).join("")}</div>
+            <h2 id="agents">项目说明文件</h2>
+            ${agents}
+            ${raw}
+            ${honesty}`;
+    }
+    })();
+    </script>
+</body>
+</html>
