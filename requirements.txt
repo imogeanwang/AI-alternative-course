@@ -1,4 +1,6 @@
-# W2 依赖（Python 3.13+）
-# 安装：python -m venv --without-pip .venv; python -m pip --python .venv\Scripts\python.exe install -r requirements.txt
+# 项目依赖（Python 3.13+）
+# W2 检索：requests / python-dotenv
+# W3 RAG：只用 numpy（本机应用控制策略拦截 torch 等二进制，见 deliverables/w03/README.md）
 requests>=2.34
 python-dotenv>=1.2
+numpy>=2.0

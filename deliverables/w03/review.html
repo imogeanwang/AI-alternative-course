@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>综述初稿 — 人工智能大模型应用课程作业</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+<body data-page="doc" data-root="../../">
+    <main id="app">
+        <header class="page-head bleed">
+            <div class="eyebrow">W3 · 文献综述</div>
+            <h1 class="page-title">综述初稿</h1>
+            <p class="page-subtitle">监管不确定性、银行行为与市场结果：一个结构化的文献速览</p>
+        </header>
+
+        <article class="doc">
+            <a class="back" href="../../journey.html#w3">← 返回项目之旅</a>
+
+            <h2>怎么做出来的</h2>
+            <p>用自己设计的 <code>review-gen</code> skill，按「检索 → 筛选 → 提取 → 组织 → 生成 → 审查」六步推进。其中三个是人工闸口，AI 到闸口必须停下等裁决：</p>
+            <div class="table-wrap"><table>
+                <thead><tr><th>闸口</th><th>要裁决什么</th><th>状态</th></tr></thead>
+                <tbody>
+                    <tr><td>G-纳入</td><td>6 篇拟纳入的文献池对不对、缺哪个分支</td><td>沿用 W2 初筛，待你抽查</td></tr>
+                    <tr><td>G-大纲</td><td>机制链（A）还是方法链（B）</td><td><b>待裁决</b>，AI 推荐 A</td></tr>
+                    <tr><td>G-引用</td><td>抽 3 条引用回原文核对</td><td>3 条全部成立</td></tr>
+                    <tr><td>G-终审</td><td>接受初稿，还是按 5 条建议再改一轮</td><td><b>待裁决</b></td></tr>
+                </tbody>
+            </table></div>
+            <blockquote>这一页是初稿，不是终稿：两个待裁决的闸口还没走完，所以正文按推荐的大纲 A 先写出来给你看，裁决后再定稿。</blockquote>
+
+            <h2>证据池（6 篇）</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>年份</th><th>作者</th><th>标题</th></tr></thead>
+                <tbody>
+                    <tr><td>2021</td><td>Shao, Yang, Zhou</td><td>How does economic policy uncertainty comove with stock markets</td></tr>
+                    <tr><td>2020</td><td>Dai, Xiong, Liu, Huynh, Sun</td><td>Preventing crash in stock market: The role of economic policy uncertainty during COVID-19</td></tr>
+                    <tr><td>2025</td><td>Vansteenberghe</td><td>Monetary Policy, Uncertainty, and Credit Supply</td></tr>
+                    <tr><td>2021</td><td>Bacchiocchi, Dragomirescu-Gaina</td><td>Uncertainty spill-overs: when policy and financial realms overlap</td></tr>
+                    <tr><td>2024</td><td>Wei, Jiang, Zhou</td><td>Uncertainty and financial market resilience: Evidence from China</td></tr>
+                    <tr><td>2026</td><td>Wang, Huang, Sua, Ortiz, Roan, Alidaee</td><td>Dynamic Risk in the U.S. Banking System</td></tr>
+                </tbody>
+            </table></div>
+
+            <h2>1　引言</h2>
+            <p>金融监管的变化本身就是一种不确定性来源：规则修订、检查节奏、资本与流动性要求、处置框架的调整，都会改变银行对未来的判断。现有文献大多用经济政策不确定性（EPU）作为统一代理，讨论其对资产价格与实体经济的冲击，但很少把「监管」这一维度单独拎出来，也很少同时观察银行个体行为与市场层面结果。本速览按「测量 → 银行渠道 → 溢出 → 市场结果 → 缺口」的机制链整理六篇文献，目的是定位本课题可以站进去的位置。</p>
+
+            <h2>2　测量：先能分开，才谈得上测准</h2>
+            <p>不确定性的测量有两条思路：一是用文本频率构造指数，优点是跨国可比，缺点是难以区分不确定性的来源；二是用模型或文本方法重新估计指数。就本课题而言，更关键的不是指数精度，而是<b>能否把不同来源分开</b>。Bacchiocchi 与 Dragomirescu-Gaina（2021）用幅度限制识别多国 global VAR，把政策不确定性与金融不确定性作为两类冲击分离出来，并发现两类冲击的跨境溢出特征不同。这说明「来源可分离」在方法上是成立的，也就为单独刻画监管不确定性留出了空间。</p>
+
+            <h2>3　银行渠道：不确定性经由银行的信念与定价进入信贷条件</h2>
+            <p>Vansteenberghe（2025）把银行对通胀的主观预测分歧引入 Monti-Klein 垄断银行模型，并用法国 AnaCredit 贷款级数据估计。结果显示：主观不确定性上升与信念不对称都会推高平均放款利率、并使利率分布右偏，对融资约束企业的影响更大；指标从 25 分位升到 75 分位，平均借款成本上升超过 10 个基点，约合非金融企业每年多付 5 亿欧元。值得注意的是，银行之间的<b>预测分歧</b>（disagreement）影响较弱，起作用的更多是单个银行自身的主观不确定性与不对称。这提示：不确定性不是抽象的「坏消息」，而是通过银行的信念、风险厌恶与定价行为进入信贷条件。</p>
+
+            <h2>4　溢出：不确定性的空间维度</h2>
+            <p>两篇文献从不同层次刻画溢出的空间结构。Bacchiocchi 与 Dragomirescu-Gaina（2021）发现国内不确定性冲击跨境后会形成新的放大机制，且欧洲央行对金融不确定性的反应更强但更不持久、对政策不确定性反而更主动。Wang 等（2026）则把镜头拉到银行个体：2023 年美国银行业危机中，风险并未沿直接的资产负债关联传导，而是沿「业务模式感知相似性」传导——SVB、FRC、WAL 是主要净发出方，被视作同类的银行成为显著净接收方，且溢出被 VIX 与 EPU 显著放大。两篇合起来说明：不确定性冲击的空间维度（跨境、跨行）与时间维度同样重要。</p>
+
+            <h2>5　市场结果：方向一致，结构各异</h2>
+            <p>三篇文献都指向「不确定性上升对应更高的下行风险」，但传导方向与市场结构有关。Shao 等（2021）用对称热最优路径方法发现：中国的 EPU 驱动股市，英国与美国则是股市领先，且领先滞后关系对极端事件反应显著。Dai 等（2020）用 GARCH-S 估计日度偏度作为崩盘风险代理，发现 EPU 上升显著推高美国股市崩盘风险，疫情暴发后这一关系更强。Wei 等（2024）把结果变量换成金融市场韧性，发现中国金融市场韧性呈事件驱动特征，外汇市场是溢出的主要发出方，地缘政治风险、经济与贸易政策不确定性、中美关系紧张对总体韧性有显著负向影响，而气候政策不确定性的作用较弱。三篇的差异提醒：同一类不确定性在不同市场结构下的「谁领先、谁承压」并不相同。</p>
+
+            <h2>6　缺口：本课题可以站的位置</h2>
+            <ol>
+                <li><b>监管维度没有被单独测量</b>。现有指数把财政、货币、贸易、监管混在一起；要回答「监管不确定性」的问题，需要用监管官方文件与银行年报做文本，把这一来源抽出来。</li>
+                <li><b>跨国银行个体证据稀缺</b>。现有银行渠道研究多为单一国家（法国贷款级数据）或单一事件窗口（2023 年美国银行业危机），缺少跨国银行面板。</li>
+                <li><b>市场影响力（market power）维度基本缺席</b>。现有结果变量集中在波动、崩盘风险、韧性与信贷价格，竞争与市场势力没有被直接检验。</li>
+                <li><b>识别仍是难点</b>。政策与金融不确定性高度重叠，需要外生冲击或高频识别策略来分离。</li>
+            </ol>
+            <p>本课题拟用各国银行间数据、银行年报文本与各国监管官方文件文本，正是针对缺口 1 与 2；把市场影响力纳入结果变量，则对应缺口 3。</p>
+
+            <h2>审查意见（G-终审的输入）</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>准则</th><th>分数</th><th>依据</th></tr></thead>
+                <tbody>
+                    <tr><td>完整性</td><td>3</td><td>四段都覆盖，但测量一节只靠一篇文献撑；「监管」与「通胀预期」之间缺过渡</td></tr>
+                    <tr><td>透明性</td><td>4</td><td>检索式、41 条初筛、6 篇纳入都可回溯，但「为什么只留 6 篇」还可以更明确</td></tr>
+                    <tr><td>清晰性</td><td>4</td><td>按机制链推进，不是逐篇罗列；第 4、5 节之间少一句衔接</td></tr>
+                    <tr><td>贡献性</td><td>3</td><td>四个缺口清楚，但缺口与研究设计的对应还偏概括</td></tr>
+                </tbody>
+            </table></div>
+            <p>修改建议：①第 2 节补「证据池内没有专门测监管不确定性的文献」的限定；②第 3 节交代「通胀预期不确定性 → 监管不确定性」的跳跃；③第 4 节末补溢出到市场结果的衔接；④第 5 节补样本期限定；⑤第 6 节缺口 3 补一个可观测的结果变量（如 Lerner 指数、HHI、贷款利差）。</p>
+
+            <h2>附件</h2>
+            <ul class="files">
+                <li><a href="review/01_pool.md">01_pool.md</a>　文献池（6 纳入 / 9 待定 / 26 排除）</li>
+                <li><a href="review/02_notes.md">02_notes.md</a>　6 篇逐篇提取笔记</li>
+                <li><a href="review/03_outline.md">03_outline.md</a>　两个候选大纲与推荐</li>
+                <li><a href="review/04_draft.md">04_draft.md</a>　五节草稿（markdown 源）</li>
+                <li><a href="review/05_review.md">05_review.md</a>　四准则审查与修改建议</li>
+                <li><a href="review/memory/decisions.md">decisions.md</a>　闸口决策记录</li>
+                <li><a href="review/PROGRESS.md">PROGRESS.md</a>　各阶段状态与下一步</li>
+                <li><a href="skill/review-gen/SKILL.md">review-gen/SKILL.md</a>　综述生成 skill 规程</li>
+            </ul>
+        </article>
+    </main>
+    <script src="../../content.js"></script>
+    <script src="../../site.js"></script>
+</body>
+</html>

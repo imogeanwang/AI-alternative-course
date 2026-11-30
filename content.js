@@ -43,12 +43,12 @@ const PHASES = [
                 reflect: "",
             },
             {
-                no: "W3", title: "文献综述 — RAG 知识库 + AI 综述", status: "todo",
+                no: "W3", title: "文献综述 — RAG 知识库 + AI 综述", status: "wip",
                 deliver: "RAG 知识库 + 综述文稿 + 阶段反思日志（计入阶段成果一）",
                 links: [
-                    { text: "综述文稿", url: "" },
-                    { text: "最小 RAG 代码", url: "" },
-                    { text: "综述生成 skill", url: "" },
+                    { text: "综述初稿", url: "deliverables/w03/review.html" },
+                    { text: "最小 RAG 代码", url: "deliverables/w03/rag.html" },
+                    { text: "综述生成 skill", url: "deliverables/w03/skill/review-gen/SKILL.md" },
                 ],
                 reflect: "",
             },
@@ -161,8 +161,8 @@ const OUTPUTS = [
         id: "stage1", name: "阶段成果一：研究选题与研究设计（含文献综述）", weight: "25%", due: "W5",
         items: [
             { text: "检索工具列表", url: "deliverables/w02/search-tools.html" },
-            { text: "RAG 知识库", url: "" },
-            { text: "综述文稿", url: "" },
+            { text: "RAG 知识库", url: "deliverables/w03/rag.html" },
+            { text: "综述文稿", url: "deliverables/w03/review.html" },
             { text: "gap 多智能体分析", url: "" },
             { text: "研究问题陈述", url: "" },
             { text: "假设候选清单", url: "" },
