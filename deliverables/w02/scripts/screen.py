@@ -20,7 +20,7 @@ from pathlib import Path
 
 DEFAULT_OUT = Path(__file__).resolve().parent.parent / "data" / "screened.csv"
 KEEP = ["query", "source", "retrieved_at", "title", "authors", "year", "arxiv_id",
-        "doi", "url", "label", "reason"]
+        "doi", "url", "abstract", "label", "reason"]
 
 
 def main():
