@@ -24,7 +24,7 @@ const PHASES = [
         weeks: "W1 – W3",
         items: [
             {
-                no: "W1", title: "工具准备 — AI 工作环境搭建", status: "todo",
+                no: "W1", title: "工具准备 — AI 工作环境搭建", status: "done",
                 deliver: "工具环境就绪（六步验收截图）+ 第一个 Prompt 驱动脚本 + 最简版 AGENTS.md",
                 links: [
                     { text: "六步验收报告", url: "deliverables/w01/index.html" },

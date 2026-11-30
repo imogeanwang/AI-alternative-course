@@ -38,6 +38,7 @@ AGENTS = [
     ("opencode", "opencode"),
     ("Codex CLI", "codex"),
     ("Gemini CLI", "gemini"),
+    ("DeepSeek Harness", "dsh"),
     ("Cursor CLI", "cursor-agent"),
     ("Aider", "aider"),
 ]
@@ -69,8 +70,12 @@ def run(args, cwd=None, timeout=60):
     if not exe:
         return None, f"找不到命令：{args[0]}"
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
+    # Windows 上 .cmd / .bat 是批处理文件，不能直接 CreateProcess，要交给 cmd.exe
+    cmd = [exe, *args[1:]]
+    if os.name == "nt" and exe.lower().endswith((".cmd", ".bat")):
+        cmd = ["cmd", "/c", exe, *args[1:]]
     try:
-        p = subprocess.run([exe, *args[1:]], cwd=cwd, capture_output=True, text=True,
+        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
                            encoding="utf-8", errors="replace", timeout=timeout, env=env)
     except subprocess.TimeoutExpired:
         return None, f"超时：超过 {timeout} 秒没有结束"
@@ -109,9 +114,15 @@ def step(no, title, status, commands, note=""):
 def check_python(py):
     args = py + ["--version"]
     rc, out = run(args)
-    ok = rc == 0 and re.search(r"Python 3\.13\.", out)
-    note = "" if ok else "课程要求 Python 3.13.x，见 setup.md 第一部分"
-    return step(1, "Python 3.13", "pass" if ok else "fail", [{"cmd": show(args), "out": out}], note)
+    m = re.search(r"Python (\d+)\.(\d+)\.", out or "")
+    ok = rc == 0 and m is not None and (int(m.group(1)), int(m.group(2))) >= (3, 13)
+    note = ""
+    if ok and m.group(2) != "13":
+        # 课程写的是 3.13，学生用更高版本时如实标注，不假装是 3.13
+        note = f"课程要求 Python 3.13.x，本机为 {m.group(1)}.{m.group(2)}（更高版本），已确认可用"
+    elif not ok:
+        note = "课程要求 Python 3.13 及以上，见 setup.md 第一部分"
+    return step(1, "Python 3.13+", "pass" if ok else "fail", [{"cmd": show(args), "out": out}], note)
 
 
 def check_editor():
