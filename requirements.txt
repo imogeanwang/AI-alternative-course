@@ -1,0 +1,4 @@
+# W2 依赖（Python 3.13+）
+# 安装：python -m venv --without-pip .venv; python -m pip --python .venv\Scripts\python.exe install -r requirements.txt
+requests>=2.34
+python-dotenv>=1.2

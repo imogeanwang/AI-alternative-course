@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文献检索工具与策略 — 人工智能大模型应用课程作业</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+<body data-page="doc" data-root="../../">
+    <main id="app">
+        <header class="page-head bleed">
+            <div class="eyebrow">W2 · 文献检索</div>
+            <h1 class="page-title">文献检索工具与策略</h1>
+            <p class="page-subtitle">数据库 / API / 检索式 / 纳入排除标准 + 原始文献库</p>
+        </header>
+
+        <article class="doc">
+            <a class="back" href="../../journey.html#w2">← 返回项目之旅</a>
+
+            <h2>检索问题</h2>
+            <p>本课题关注金融监管不确定性对市场波动与市场影响力的影响，使用各国银行间数据，并结合银行年报与监管官方文件的文本分析。W2 的检索围绕这一问题的三条线索展开：监管不确定性从哪来、对银行和市场产生什么结果、用什么方法测量。</p>
+
+            <h2>检索工具</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>工具</th><th>类型</th><th>认证</th><th>限额</th><th>状态</th></tr></thead>
+                <tbody>
+                    <tr><td>arXiv API</td><td>开放 API（Atom XML）</td><td>无需</td><td>建议 1 次 / 3 秒</td><td>已接入</td></tr>
+                    <tr><td>Zotero 本地 API</td><td>文献管理 / 入库</td><td>本地授权（server ID + 临时 key）</td><td>本机无限制</td><td>已接入</td></tr>
+                    <tr><td>Google Scholar（SerpAPI）</td><td>第三方 API（JSON）</td><td><code>Serp_API_KEY</code></td><td>约 100 次 / 月</td><td>待接入</td></tr>
+                    <tr><td>Web of Science Starter API</td><td>官方 API（JSON）</td><td><code>X-ApiKey</code></td><td>1 次 / 秒、50 次 / 天</td><td>待接入</td></tr>
+                    <tr><td>SSRN / NBER</td><td>网页手工检索</td><td>无</td><td>—</td><td>待补</td></tr>
+                </tbody>
+            </table></div>
+            <blockquote>Web of Science 与 Google Scholar 的 key 仍在申请中，到位后按同一检索式补跑，原始文献库会追加这两源的结果。</blockquote>
+
+            <h2>概念块与检索式</h2>
+            <p>把研究问题拆成概念块，再按各库语法拼装检索式：</p>
+            <div class="table-wrap"><table>
+                <thead><tr><th>概念块</th><th>关键词（草案）</th></tr></thead>
+                <tbody>
+                    <tr><td>① 监管不确定性</td><td>"regulatory uncertainty"、"supervisory uncertainty"、"policy uncertainty"、Basel、stress test</td></tr>
+                    <tr><td>② 银行</td><td>bank*、banking sector、bank holding compan*</td></tr>
+                    <tr><td>③ 结果变量</td><td>volatilit*、market power、systemic risk、stock return*、risk-taking</td></tr>
+                    <tr><td>④ 文本方法（可选）</td><td>textual analysis、annual report*、10-K、topic model*</td></tr>
+                </tbody>
+            </table></div>
+
+            <h3>arXiv 实际使用的检索式</h3>
+            <pre><code>(all:"regulatory uncertainty" OR all:"supervisory uncertainty" OR all:"policy uncertainty")
+AND (cat:q-fin.GN OR cat:econ.GN OR cat:q-fin.RM)</code></pre>
+            <p>选择理由：先用完整的题目短语保证相关性，再用 q-fin / econ 分类限定学科范围。加上 <code>all:bank</code> 后命中降到个位数，说明 arXiv 上这个金融题目的文献本身很薄，因此放宽到「不确定性 → 市场」这一层，把银行相关的筛选留给纳入排除标准。</p>
+
+            <h3>检索式是怎么试出来的</h3>
+            <div class="table-wrap"><table>
+                <thead><tr><th>试过的检索式</th><th>命中数</th><th>判断</th></tr></thead>
+                <tbody>
+                    <tr><td><code>all:"regulatory uncertainty" AND all:bank</code></td><td>0</td><td>过窄，弃用</td></tr>
+                    <tr><td><code>all:"regulatory uncertainty"</code></td><td>23</td><td>可用，但漏掉「政策不确定性」近义词</td></tr>
+                    <tr><td><code>… AND (all:bank OR all:banks OR all:banking)</code></td><td>5</td><td>过窄，弃用</td></tr>
+                    <tr><td><code>… AND (cat:q-fin.GN OR cat:econ.GN OR cat:q-fin.RM)</code></td><td>41</td><td>采用</td></tr>
+                </tbody>
+            </table></div>
+
+            <h2>纳入与排除标准</h2>
+            <ul>
+                <li><b>纳入</b>：2010 年之后；英文；同行评审期刊、知名预印本（arXiv / NBER / SSRN）或工作论文；主题涉及监管（或政策）不确定性，且讨论金融市场、银行行为或资产价格结果。</li>
+                <li><b>排除</b>：新闻报道、博客、政策评论；只谈泛「不确定性」而不涉及监管或银行；无法获取全文；重复记录。</li>
+                <li><b>单列背景文献</b>：2010 年前的奠基性文献（如政策不确定性指数、监管资本理论的经典论文），不计入本次 20 篇的统计。</li>
+                <li><b>去重优先级</b>：DOI → arXiv ID → 规范化题名。</li>
+            </ul>
+
+            <h2>本轮检索结果</h2>
+            <ul>
+                <li>检索时间：2026-11-30</li>
+                <li>命中：<b>41 条</b>（arXiv，去重后仍为 41 条，单源）</li>
+                <li>已全部导入 Zotero 本地库，标签 <code>W2</code> + <code>arxiv</code>，可直接在 Zotero 里读摘要、做笔记</li>
+                <li>留痕字段：<code>query</code>（检索式）、<code>source</code>（来源）、<code>retrieved_at</code>（检索时间），外加标题、作者、年份、arXiv ID、DOI、分类、URL、摘要</li>
+            </ul>
+
+            <h2>三源对比</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>对比项</th><th>arXiv</th><th>Google Scholar</th><th>Web of Science</th></tr></thead>
+                <tbody>
+                    <tr><td>命中数（本次检索式）</td><td>41</td><td>待接入</td><td>待接入</td></tr>
+                    <tr><td>有摘要</td><td>41</td><td>—</td><td>—</td></tr>
+                    <tr><td>有被引数</td><td>0（arXiv 不提供）</td><td>—</td><td>—</td></tr>
+                    <tr><td>主要覆盖</td><td>预印本，经济与量化金融分类</td><td>综合，含灰色文献</td><td>正式期刊（SSCI/SCI）</td></tr>
+                </tbody>
+            </table></div>
+
+            <h2>附件</h2>
+            <ul class="files">
+                <li><a href="data/arxiv_results.csv">arxiv_results.csv</a>　arXiv 检索结果（41 条，含留痕列）</li>
+                <li><a href="data/queries/arxiv.txt">arxiv.txt</a>　实际使用的 arXiv 检索式</li>
+                <li><a href="scripts/arxiv_search.py">arxiv_search.py</a>　arXiv 检索脚本</li>
+                <li><a href="scripts/zotero_import.py">zotero_import.py</a>　检索结果导入 Zotero 的脚本</li>
+            </ul>
+        </article>
+    </main>
+    <script src="../../content.js"></script>
+    <script src="../../site.js"></script>
+</body>
+</html>

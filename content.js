@@ -33,10 +33,11 @@ const PHASES = [
                 reflect: "",
             },
             {
-                no: "W2", title: "文献检索 — 检索工具与策略", status: "todo",
+                no: "W2", title: "文献检索 — 检索工具与策略", status: "wip",
                 deliver: "文献检索工具列表（数据库 / API / 工具 / 检索式 / 纳入排除标准）+ 原始文献库",
                 links: [
-                    { text: "检索工具列表", url: "" },
+                    { text: "检索工具列表", url: "deliverables/w02/search-tools.html" },
+                    { text: "原始文献库（arXiv 41 条）", url: "deliverables/w02/data/arxiv_results.csv" },
                     { text: "多源检索 skill", url: "" },
                 ],
                 reflect: "",
@@ -159,7 +160,7 @@ const OUTPUTS = [
     {
         id: "stage1", name: "阶段成果一：研究选题与研究设计（含文献综述）", weight: "25%", due: "W5",
         items: [
-            { text: "检索工具列表", url: "" },
+            { text: "检索工具列表", url: "deliverables/w02/search-tools.html" },
             { text: "RAG 知识库", url: "" },
             { text: "综述文稿", url: "" },
             { text: "gap 多智能体分析", url: "" },
