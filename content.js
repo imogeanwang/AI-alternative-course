@@ -120,8 +120,9 @@ const TOOL_MODULES = [
     {
         name: "文献智能", sub: "检索 → 阅读 → 综述",
         tools: [
-            { name: "多源文献检索 skill", self: true, week: "W2", desc: "待填写：arXiv / Google Scholar / Web of Science 三源检索，输出留痕 CSV。", tags: ["Skill", "Python"], repo: "", doc: "" },
-            { name: "个人文献 RAG 知识库", self: true, week: "W3", desc: "待填写：基于 Zotero 文献库的最小 RAG，支持语义检索与带引用回答。", tags: ["RAG"], repo: "", doc: "" },
+            { name: "多源文献检索 skill", self: true, week: "W2", desc: "arXiv 已接入（41 条成果入库 Zotero），Google Scholar、Web of Science 待接入；统一入口 --sources，缺 key 时降级不中断，输出带 query / source / retrieved_at 留痕列。", tags: ["Skill", "Python"], repo: "https://github.com/imogeanwang/AI-alternative-course/tree/main/deliverables/w02/skill/my-paper-search", doc: "deliverables/w02/skill/my-paper-search.html" },
+            { name: "个人文献 RAG 知识库", self: true, week: "W3", desc: "41 篇摘要建本地向量库：分词 → TF-IDF → SVD → 余弦检索，纯 numpy 实现；含语义检索与字面包含对照。本机应用控制策略拦截 torch，未使用神经句向量模型。", tags: ["RAG", "Python"], repo: "https://github.com/imogeanwang/AI-alternative-course/tree/main/deliverables/w03/scripts", doc: "deliverables/w03/rag.html" },
+            { name: "综述生成 skill（review-gen）", self: true, week: "W3", desc: "六步流程 + 三个闸口（G-纳入 / G-大纲 / G-终审）：AI 干检索、提取、起草、打分，人在闸口裁决；产出文献池、提取笔记、候选大纲、草稿与审查意见。", tags: ["Skill", "人在环路"], repo: "https://github.com/imogeanwang/AI-alternative-course/tree/main/deliverables/w03/skill/review-gen", doc: "deliverables/w03/skill/review-gen.html" },
             { name: "Zotero + Zotero MCP", self: false, week: "W3", desc: "文献管理与智能体直连检索、引用核验。", tags: ["MCP"], repo: "https://github.com/54yyyu/zotero-mcp", doc: "" },
         ],
     },
@@ -160,8 +161,8 @@ const OUTPUTS = [
     {
         id: "stage1", name: "阶段成果一：研究选题与研究设计（含文献综述）", weight: "25%", due: "W5",
         items: [
-            { text: "检索工具列表", url: "deliverables/w02/search-tools.html" },
-            { text: "RAG 知识库", url: "deliverables/w03/rag.html" },
+            { text: "检索工具列表", url: "deliverables/w02/search-tools.html", done: true },
+            { text: "RAG 知识库", url: "deliverables/w03/rag.html", done: true },
             { text: "综述文稿", url: "deliverables/w03/review.html" },
             { text: "gap 多智能体分析", url: "" },
             { text: "研究问题陈述", url: "" },
