@@ -8,6 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=2">
     <link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=2">
     <link rel="stylesheet" href="../../../style.css">
+    <link rel="stylesheet" href="../../_skill.css">
 </head>
 <body data-page="doc" data-root="../../../">
     <main id="app">
@@ -20,25 +21,53 @@
         <article class="doc">
             <a class="back" href="../../../journey.html#w2">← 返回项目之旅</a>
 
-            <h2>什么时候会自动触发</h2>
-            <p>当我说「检索文献」「查文献」「查论文」「找几篇关于某主题的论文」「多源检索」「更新原始文献库」时，这个 skill 会被唤起，而不是每次重新交代一遍流程。</p>
-            <p>触发词写在 <code>SKILL.md</code> 的 <code>description</code> 里——这是唯一决定「AI 什么时候想起它」的地方，正文写得再好也不影响触发。</p>
+            <div class="sk-hero">
+                <div class="sk-kicker">Python · 多源文献检索</div>
+                <div class="sk-name">my-paper-search</div>
+                <p class="sk-desc">说一句「帮我检索文献」，它就会按约定的检索式跑遍各个数据源，输出带留痕列的 CSV，必要时写进 Zotero。不用每次重新交代流程。</p>
+                <div class="sk-chips">
+                    <span class="sk-chip">检索文献</span>
+                    <span class="sk-chip">查论文</span>
+                    <span class="sk-chip">多源检索</span>
+                    <span class="sk-chip">更新文献库</span>
+                </div>
+                <div class="sk-meta">
+                    <span><b>3</b> 个数据源</span>
+                    <span><b>1</b> 个统一入口</span>
+                    <span>缺 key 时<b>降级不中断</b></span>
+                </div>
+            </div>
 
-            <h2>它能做什么</h2>
-            <ul>
-                <li>调用 arXiv / Google Scholar / Web of Science 的官方 API 检索文献</li>
-                <li>每个源输出一份带 <code>query</code>、<code>source</code>、<code>retrieved_at</code> 留痕列的 CSV</li>
-                <li>多源结果按 DOI → arXiv ID → 规范化题名 的优先级去重合并</li>
-                <li>把结果导入 Zotero，按周次打标签</li>
-            </ul>
+            <div class="sk-grid">
+                <div class="sk-card do">
+                    <h4>它能做什么</h4>
+                    <ul>
+                        <li>调用 arXiv / Google Scholar / Web of Science 的官方 API 检索</li>
+                        <li>每个源输出带 <code>query</code>、<code>source</code>、<code>retrieved_at</code> 留痕列的 CSV</li>
+                        <li>多源结果按 DOI → arXiv ID → 规范化题名去重合并</li>
+                        <li>把结果导入 Zotero，按周次打标签</li>
+                    </ul>
+                </div>
+                <div class="sk-card dont">
+                    <h4>它不做什么</h4>
+                    <ul>
+                        <li>不查中文库（知网 / CNKI）</li>
+                        <li>不替我定纳入排除标准——标准人定，AI 只按标准标注</li>
+                        <li>不伪造结果：检索不到就说 0 条</li>
+                        <li>不写死密钥：key 只从环境变量或 <code>.env</code> 读</li>
+                    </ul>
+                </div>
+            </div>
 
-            <h2>它不做什么</h2>
-            <ul>
-                <li><b>不查中文库</b>（知网 / CNKI）</li>
-                <li><b>不替我定纳入排除标准</b>：标准由人定，AI 只负责按标准标注，最后由人抽查</li>
-                <li><b>不伪造结果</b>：检索不到就说 0 条，不补写条目</li>
-                <li><b>不接触密钥</b>：API key 只从环境变量或 <code>.env</code> 读，绝不写进代码</li>
-            </ul>
+            <h2>工作流程</h2>
+            <div class="sk-flow">
+                <div class="sk-step sk-human"><b>01</b><span>确认检索式</span><small>概念块拼成布尔串，先给人看</small></div>
+                <div class="sk-step sk-auto"><b>02</b><span>选源</span><small>没 key 的源自动跳过</small></div>
+                <div class="sk-step sk-auto"><b>03</b><span>运行检索</span><small>每源一份留痕 CSV</small></div>
+                <div class="sk-step sk-auto"><b>04</b><span>去重合并</span><small>DOI → arXiv ID → 题名</small></div>
+                <div class="sk-step sk-auto"><b>05</b><span>回报</span><small>命中数、独有文献举例</small></div>
+                <div class="sk-step sk-human"><b>06</b><span>写入 Zotero</span><small>经人同意后才入库</small></div>
+            </div>
 
             <h2>怎么用</h2>
             <pre><code># 单源（默认 arxiv）
@@ -51,35 +80,29 @@ python .../search_all.py --query-file q.txt --sources arxiv,scholar,wos --max-re
             <div class="table-wrap"><table>
                 <thead><tr><th>参数</th><th>说明</th><th>默认</th></tr></thead>
                 <tbody>
-                    <tr><td><code>--query</code> / <code>--query-file</code></td><td>检索式；建议用文件，避免不同终端吃掉引号</td><td>必填</td></tr>
+                    <tr><td><code>--query</code> / <code>--query-file</code></td><td>检索式；建议用文件，避免终端吃掉引号</td><td>必填</td></tr>
                     <tr><td><code>--sources</code></td><td>逗号分隔：<code>arxiv</code> / <code>scholar</code> / <code>wos</code></td><td><code>arxiv</code></td></tr>
                     <tr><td><code>--max-results</code></td><td>每个源返回条数上限</td><td>50</td></tr>
                     <tr><td><code>--out-dir</code></td><td>输出目录</td><td><code>deliverables/w02/data/</code></td></tr>
                 </tbody>
             </table></div>
 
-            <h2>工作流程</h2>
-            <ol>
-                <li><b>确认检索式</b>：把主题拆成概念块（不确定性 / 银行 / 结果变量 / 文本方法），拼成布尔串，先给我看一眼</li>
-                <li><b>选源</b>：没有 key 的源自动跳过并提示，其余照常跑完（降级不中断）</li>
-                <li><b>运行</b>：每个源一份 CSV，统一留痕列</li>
-                <li><b>去重</b>：DOI → arXiv ID → 规范化题名</li>
-                <li><b>回报</b>：命中数、去重后条数、各源独有文献举例</li>
-                <li><b>入库</b>（我同意后）：写入 Zotero，按周次打标签</li>
-            </ol>
-
-            <h2>实测记录</h2>
-            <p>同时请求三个源、只配了 arXiv 时的输出：</p>
+            <h2>实测：缺源时的降级</h2>
+            <p>同时请求三个源、只配了 arXiv 时的真实输出：</p>
             <pre><code>[arxiv] 运行中……
 命中 10 条，已写入 …\arxiv_results.csv
 [scholar] 客户端还没写好（需要 Serp_API_KEY），跳过
 [wos] 客户端还没写好（需要 WOS_API_KEY），跳过
 完成，结果：…\arxiv_results.csv</code></pre>
-            <p>第二个源、第三个源缺失时，第一个源照常返回结果——这就是课程要求的「降级」行为。</p>
+            <p>这正是课程要求的降级行为：缺一个源不影响其余源跑完，也不报错退出。</p>
 
             <h2>文件</h2>
+            <div class="sk-tree">deliverables/w02/skill/my-paper-search/
+├── SKILL.md                触发条件 + 流程 + 边界
+└── scripts/
+    └── search_all.py       统一入口</div>
             <ul class="files">
-                <li><a href="my-paper-search/SKILL.md">SKILL.md</a>　skill 定义（frontmatter + 正文）</li>
+                <li><a href="my-paper-search/SKILL.md">SKILL.md</a>　skill 定义源文件</li>
                 <li><a href="my-paper-search/scripts/search_all.py">search_all.py</a>　统一入口</li>
             </ul>
         </article>

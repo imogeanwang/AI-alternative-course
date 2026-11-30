@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>综述 skill：review-gen — 人工智能大模型应用课程作业</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=2">
+    <link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="../../../style.css">
+    <link rel="stylesheet" href="../../_skill.css">
+</head>
+<body data-page="doc" data-root="../../../">
+    <main id="app">
+        <header class="page-head bleed">
+            <div class="eyebrow">W3 · 综述 skill</div>
+            <h1 class="page-title">review-gen</h1>
+            <p class="page-subtitle">人在环路的文献综述生成</p>
+        </header>
+
+        <article class="doc">
+            <a class="back" href="../../../journey.html#w3">← 返回项目之旅</a>
+
+            <div class="sk-hero">
+                <div class="sk-kicker">人在环路 · 文献综述</div>
+                <div class="sk-name">review-gen</div>
+                <p class="sk-desc">对照 LiRA（AAAI 2026）的多智能体架构，把关键判断拿回到人手里：AI 干机械活（检索、提取、起草、打分），人在三个闸口做决定——哪几篇该留、按什么逻辑组织、终稿够不够格。</p>
+                <div class="sk-chips">
+                    <span class="sk-chip">写综述</span>
+                    <span class="sk-chip">生成综述初稿</span>
+                    <span class="sk-chip">综述大纲</span>
+                    <span class="sk-chip">整合文献库</span>
+                </div>
+                <div class="sk-meta">
+                    <span><b>6</b> 个子任务</span>
+                    <span><b>3</b> 个闸口 + 1 次引用抽查</span>
+                    <span><b>1</b> 份可审计的决策记录</span>
+                </div>
+            </div>
+
+            <div class="sk-grid">
+                <div class="sk-card do">
+                    <h4>它能做什么</h4>
+                    <ul>
+                        <li>按概念块从文献池检索，关键词与语义两种都跑</li>
+                        <li>按事先写好的标准逐条标注纳入 / 待定 / 排除，并附理由</li>
+                        <li>逐篇抽「研究问题 / 理论 / 方法 / 核心发现 / 局限」</li>
+                        <li>给两个候选大纲，按定稿大纲分节起草</li>
+                        <li>用 Snyder 四准则自评，并抽查引用是否成立</li>
+                    </ul>
+                </div>
+                <div class="sk-card dont">
+                    <h4>它不做什么</h4>
+                    <ul>
+                        <li>不做全自动：到闸口不停就是违反规程</li>
+                        <li>不虚构：文献池没有的不引，摘要没说的不写</li>
+                        <li>不改事实：润色只改表达，不修改结论强度</li>
+                        <li>不替我判断：引用是否成立、终稿是否合格由人定</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>六个子任务</h2>
+            <div class="sk-flow">
+                <div class="sk-step sk-auto"><b>01</b><span>检索</span><small>从文献池按概念块查</small></div>
+                <div class="sk-step sk-human"><b>02</b><span>筛选</span><small>拟纳入清单要人拍板</small></div>
+                <div class="sk-step sk-auto"><b>03</b><span>提取</span><small>逐篇五行笔记</small></div>
+                <div class="sk-step sk-human"><b>04</b><span>组织</span><small>两个候选大纲二选一</small></div>
+                <div class="sk-step sk-auto"><b>05</b><span>生成</span><small>按定稿大纲分节写</small></div>
+                <div class="sk-step sk-human"><b>06</b><span>审查</span><small>打分后决定是否再改</small></div>
+            </div>
+
+            <h2>三个闸口</h2>
+            <div class="sk-gates">
+                <div class="sk-gate">
+                    <b>G-纳入</b>
+                    <p>文献池清单审查：哪几篇跑题？缺哪个主题分支？这是 W2 纳入排除标准在生成流程里的延续。</p>
+                </div>
+                <div class="sk-gate">
+                    <b>G-大纲</b>
+                    <p>候选大纲裁决：聚类对不对？节该合并还是拆分？通常是最重的一个闸口。</p>
+                </div>
+                <div class="sk-gate">
+                    <b>G-终审</b>
+                    <p>审查打分后裁决：接受本轮，还是再来一轮？改哪几条建议也由人定。</p>
+                </div>
+            </div>
+            <p>另有 <b>G-引用</b>：每写完一节，抽 3 条引用回查原文，确认正文论点确实被该文献支撑——这是防幻觉的训练点。</p>
+
+            <h2>输出目录</h2>
+            <div class="sk-tree">review/
+├── PROGRESS.md            当前阶段与下一步，支持续跑
+├── memory/decisions.md    闸口决策记录（反思日志素材）
+├── 01_pool.md             文献池清单
+├── 02_notes.md            逐篇提取笔记
+├── 03_outline.md          候选大纲与定稿
+├── 04_draft.md            分节草稿
+├── 05_review.md           审查意见与修改记录
+└── final.md               综述终稿</div>
+
+            <h2>写作纪律</h2>
+            <ul>
+                <li>只用文献池里的文献，引用以<b>完整标题</b>为锚点，终稿再转编号</li>
+                <li>按<b>主题</b>组织，不逐篇罗列</li>
+                <li>每节的引用不超过文献池的 25%（LiRA 的约束）</li>
+                <li>不确定的地方标「待核实」，不补写</li>
+                <li>中文正文，专有名词保留英文原文</li>
+            </ul>
+
+            <h2>文件</h2>
+            <div class="sk-tree">deliverables/w03/skill/review-gen/
+├── SKILL.md               触发条件 + 六步 + 闸口行为 + 边界
+└── references/
+    ├── 01-extraction.md   检索 / 筛选 / 提取的提示词模板
+    ├── 02-outline.md      两个候选大纲的模板
+    ├── 03-writing.md      分节写作与引用锚点
+    └── 04-review.md       四准则打分模板</div>
+            <ul class="files">
+                <li><a href="review-gen/SKILL.md">SKILL.md</a>　skill 定义源文件</li>
+                <li><a href="review-gen/references/01-extraction.md">01-extraction.md</a>　检索 / 筛选 / 提取</li>
+                <li><a href="review-gen/references/02-outline.md">02-outline.md</a>　大纲模板</li>
+                <li><a href="review-gen/references/03-writing.md">03-writing.md</a>　写作与引用</li>
+                <li><a href="review-gen/references/04-review.md">04-review.md</a>　审查模板</li>
+            </ul>
+        </article>
+    </main>
+    <script src="../../../content.js"></script>
+    <script src="../../../site.js"></script>
+</body>
+</html>
