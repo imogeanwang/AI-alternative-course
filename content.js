@@ -38,7 +38,7 @@ const PHASES = [
                 links: [
                     { text: "检索工具列表", url: "deliverables/w02/search-tools.html" },
                     { text: "原始文献库（arXiv 41 条）", url: "deliverables/w02/data/arxiv_results.csv" },
-                    { text: "多源检索 skill", url: "" },
+                    { text: "多源检索 skill", url: "deliverables/w02/skill/my-paper-search/SKILL.md" },
                 ],
                 reflect: "",
             },

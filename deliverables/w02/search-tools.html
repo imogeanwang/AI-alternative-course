@@ -80,6 +80,35 @@ AND (cat:q-fin.GN OR cat:econ.GN OR cat:q-fin.RM)</code></pre>
                 <li>留痕字段：<code>query</code>（检索式）、<code>source</code>（来源）、<code>retrieved_at</code>（检索时间），外加标题、作者、年份、arXiv ID、DOI、分类、URL、摘要</li>
             </ul>
 
+            <h2>初筛结果</h2>
+            <p>按上面的标准对 41 条逐条标注，标注理由写在可核查的 JSON 里，再用脚本合并成 <code>screened.csv</code>：</p>
+            <div class="table-wrap"><table>
+                <thead><tr><th>判定</th><th>条数</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>拟纳入</td><td>6</td><td>政策/监管不确定性与股市、银行信贷、金融韧性直接相关</td></tr>
+                    <tr><td>待定</td><td>9</td><td>方法可参考，或属资产价格但不涉银行（如碳市场、商品期货、汇率）</td></tr>
+                    <tr><td>拟排除</td><td>26</td><td>能源/气候/农业/企业 ESG 等偏题，或只是指数构造与算法方法</td></tr>
+                </tbody>
+            </table></div>
+            <p>拟纳入的 6 条（arXiv）：</p>
+            <ul>
+                <li>How does economic policy uncertainty comove with stock markets（2021）</li>
+                <li>Preventing crash in stock market: The role of economic policy uncertainty during COVID-19（2020）</li>
+                <li>Monetary Policy, Uncertainty, and Credit Supply（2025）</li>
+                <li>Uncertainty spill-overs: when policy and financial realms overlap（2021）</li>
+                <li>Uncertainty and financial market resilience: Evidence from China（2024）</li>
+                <li>Dynamic Risk in the U.S. Banking System: Sentiment, Policy Shocks, and Spillover Effects（2026）</li>
+            </ul>
+            <blockquote>初筛是 AI 按事先写好的标准标注的，最终由人抽查定稿；改判只需修改 <code>screening_labels.json</code> 后重跑 <code>screen.py</code>。</blockquote>
+
+            <h2>检索 skill</h2>
+            <p>把脚本封装成可复用 skill <code>my-paper-search</code>：一句话触发，按同一套约定检索、留痕、去重、入库。</p>
+            <ul>
+                <li><code>SKILL.md</code> 写清触发场景（「检索文献」「查论文」「多源检索」）、工作流程和边界（不做知网、不替人定纳入排除标准）</li>
+                <li><code>scripts/search_all.py</code> 是统一入口，<code>--sources arxiv,scholar,wos</code> 选择数据源</li>
+                <li>没配 key 的源自动跳过并提示，其余源照常跑完（降级不中断）</li>
+            </ul>
+
             <h2>三源对比</h2>
             <div class="table-wrap"><table>
                 <thead><tr><th>对比项</th><th>arXiv</th><th>Google Scholar</th><th>Web of Science</th></tr></thead>
@@ -94,9 +123,14 @@ AND (cat:q-fin.GN OR cat:econ.GN OR cat:q-fin.RM)</code></pre>
             <h2>附件</h2>
             <ul class="files">
                 <li><a href="data/arxiv_results.csv">arxiv_results.csv</a>　arXiv 检索结果（41 条，含留痕列）</li>
+                <li><a href="data/screened.csv">screened.csv</a>　初筛标注后的文献库（含判定与理由）</li>
+                <li><a href="data/screening_labels.json">screening_labels.json</a>　逐条判定的原始记录</li>
                 <li><a href="data/queries/arxiv.txt">arxiv.txt</a>　实际使用的 arXiv 检索式</li>
                 <li><a href="scripts/arxiv_search.py">arxiv_search.py</a>　arXiv 检索脚本</li>
+                <li><a href="scripts/screen.py">screen.py</a>　合并初筛标注的脚本</li>
                 <li><a href="scripts/zotero_import.py">zotero_import.py</a>　检索结果导入 Zotero 的脚本</li>
+                <li><a href="skill/my-paper-search/SKILL.md">SKILL.md</a>　检索 skill 说明</li>
+                <li><a href="skill/my-paper-search/scripts/search_all.py">search_all.py</a>　skill 的统一入口</li>
             </ul>
         </article>
     </main>
