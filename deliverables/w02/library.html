@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>原始文献库 — 人工智能大模型应用课程作业</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="../../style.css">
+    <style>
+        .lib-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+        .lib-bar button {
+            font: inherit; font-size: 0.86em; padding: 6px 14px; cursor: pointer;
+            background: var(--bg-soft); color: var(--text-secondary);
+            border: 1px solid var(--border); border-radius: 999px;
+        }
+        .lib-bar button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+        .lib-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+        .lib-table th {
+            text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--text-muted); padding: 10px 12px; border-bottom: 2px solid var(--rule);
+            white-space: nowrap;
+        }
+        .lib-table td { padding: 14px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+        .lib-table tr:hover td { background: var(--bg-soft); }
+        .lib-no { color: var(--text-muted); font-variant-numeric: tabular-nums; width: 2.5em; }
+        .lib-year { white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .lib-title { max-width: 34em; line-height: 1.6; }
+        .lib-title a { text-decoration: none; font-weight: 600; }
+        .lib-title a:hover { text-decoration: underline; }
+        .lib-authors { color: var(--text-secondary); font-size: 0.9em; max-width: 12em; }
+        .lib-label { white-space: nowrap; }
+        .lib-reason { color: var(--text-secondary); font-size: 0.9em; line-height: 1.65; max-width: 22em; }
+        .lib-abs { margin-top: 6px; }
+        .lib-abs summary { cursor: pointer; font-size: 0.82em; color: var(--text-muted); }
+        .lib-abs p { margin: 8px 0 0; font-size: 0.86em; line-height: 1.75; color: var(--text-secondary); }
+        .lib-count { display: flex; flex-wrap: wrap; gap: 18px; margin: 4px 0 0; font-size: 0.9em; color: var(--text-secondary); }
+        .lib-count b { color: var(--text); font-size: 1.15em; }
+        @media (max-width: 860px) {
+            .lib-authors, .lib-reason { display: none; }
+        }
+    </style>
+</head>
+<body data-page="doc" data-root="../../">
+    <main id="app">
+        <header class="page-head bleed">
+            <div class="eyebrow">W2 · 文献库</div>
+            <h1 class="page-title">原始文献库</h1>
+            <p class="page-subtitle">来源 arxiv · 检索时间 2026-11-30 23:06 · 共 41 条</p>
+        </header>
+
+        <article class="doc doc-wide">
+            <a class="back" href="../../journey.html#w2">← 返回项目之旅</a>
+
+            <div class="lib-count">
+                <span><b>41</b> 条记录</span>
+                <span><b>6</b> 拟纳入</span>
+                <span><b>9</b> 待定</span>
+                <span><b>26</b> 拟排除</span>
+            </div>
+
+            <div class="lib-bar">
+                <button class="on" data-filter="all">全部</button>
+                <button data-filter="拟纳入">拟纳入</button>
+                <button data-filter="待定">待定</button>
+                <button data-filter="拟排除">拟排除</button>
+            </div>
+
+            <div class="table-wrap"><table class="lib-table">
+                <thead><tr><th>#</th><th>年份</th><th>标题 / 摘要</th><th>作者</th><th>判定</th><th>理由</th></tr></thead>
+                <tbody>
+                <tr data-label="拟排除">
+                    <td class="lib-no">1</td>
+                    <td class="lib-year">2020</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2002.02107v1" target="_blank" rel="noopener">Feed-in Tariff Contract Schemes and Regulatory Uncertainty</a></td>
+                    <td class="lib-authors">Luciana Barbosa、Cláudia Nunes 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">新能源 FIT 合约的投资阈值分析，不涉及银行或金融市场波动</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">2</td>
+                    <td class="lib-year">2019</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/1907.05049v2" target="_blank" rel="noopener">A global economic policy uncertainty index from principal component analysis</a></td>
+                    <td class="lib-authors">Peng-Fei Dai、Xiong Xiong 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">只做 EPU 指数构造（主成分），没有结果变量</td>
+                </tr>
+                <tr data-label="待定">
+                    <td class="lib-no">3</td>
+                    <td class="lib-year">2020</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2007.10564v2" target="_blank" rel="noopener">The impact of economic policy uncertainties on the volatility of European carbon market</a></td>
+                    <td class="lib-authors">Peng-Fei Dai、Xiong Xiong 等</td>
+                    <td class="lib-label"><span class="badge wip">待定</span></td>
+                    <td class="lib-reason">EPU 对欧洲碳市场波动，属资产价格但不涉银行与监管</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">4</td>
+                    <td class="lib-year">2020</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2007.12880v1" target="_blank" rel="noopener">Visibility graph analysis of economy policy uncertainty indices</a></td>
+                    <td class="lib-authors">Peng-Fei Dai、Xiong Xiong 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">对 EPU 序列做可视网络图分析，不研究金融结果</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">5</td>
+                    <td class="lib-year">2025</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2502.01640v1" target="_blank" rel="noopener">Study on the impact of trade policy uncertainty on the performance of enterprise ESG performance</a></td>
+                    <td class="lib-authors">Hanqin Chen、Ye Lu 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">贸易政策不确定性对企业 ESG 表现，非银行或市场层面</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">6</td>
+                    <td class="lib-year">2026</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2610.32959v1" target="_blank" rel="noopener">Optimal collective investment under regulatory uncertainty</a></td>
+                    <td class="lib-authors">An Chen、Christian Laudagé 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">监管不确定性下的集体投资理论模型，无实证市场结果</td>
+                </tr>
+                <tr data-label="待定">
+                    <td class="lib-no">7</td>
+                    <td class="lib-year">2025</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2511.17866v3" target="_blank" rel="noopener">Narratives to Numbers: Large Language Models and Economic Policy Uncertainty</a></td>
+                    <td class="lib-authors">Ethan Hartley</td>
+                    <td class="lib-label"><span class="badge wip">待定</span></td>
+                    <td class="lib-reason">用 LLM 重估 EPU 指数，可作文本测量方法参考</td>
+                </tr>
+                <tr data-label="待定">
+                    <td class="lib-no">8</td>
+                    <td class="lib-year">2026</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2603.25285v1" target="_blank" rel="noopener">Shifting Correlations: How Trade Policy Uncertainty Alters stock-T bill Relationships</a></td>
+                    <td class="lib-authors">Demetrio Lacava</td>
+                    <td class="lib-label"><span class="badge wip">待定</span></td>
+                    <td class="lib-reason">贸易政策不确定性改变股债相关性，属资产价格但主题是贸易</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">9</td>
+                    <td class="lib-year">2022</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2209.05383v2" target="_blank" rel="noopener">Weak Supervision in Analysis of News: Application to Economic Policy Uncertainty</a></td>
+                    <td class="lib-authors">Paul Trust、Ahmed Zahran 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">弱监督新闻分类的方法论文，与监管或银行无关</td>
+                </tr>
+                <tr data-label="拟纳入">
+                    <td class="lib-no">10</td>
+                    <td class="lib-year">2021</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2106.04421v2" target="_blank" rel="noopener">How does economic policy uncertainty comove with stock markets: New evidence from symmetric thermal optimal path method</a></td>
+                    <td class="lib-authors">Ying-Hui Shao、Yan-Hong Yang 等</td>
+                    <td class="lib-label"><span class="badge done">拟纳入</span></td>
+                    <td class="lib-reason">EPU 与股市的动态领先滞后关系，直接对应「政策不确定性→市场」</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">11</td>
+                    <td class="lib-year">2019</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/1908.04369v4" target="_blank" rel="noopener">Wasserstein Index Generation Model: Automatic Generation of Time-series Index with Application to Economic Policy Uncertainty</a></td>
+                    <td class="lib-authors">Fangzhou Xie</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">指数生成的数学方法，无金融应用结果</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">12</td>
+                    <td class="lib-year">2023</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2311.10739v1" target="_blank" rel="noopener">Examining the Effect of Monetary Policy and Monetary Policy Uncertainty on Cryptocurrencies Market</a></td>
+                    <td class="lib-authors">Mohammadreza Mahmoudi</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">货币政策不确定性对加密市场，非监管与银行主题</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">13</td>
+                    <td class="lib-year">2026</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2611.05640v1" target="_blank" rel="noopener">Economic Policy Uncertainty Index for Poland: Data, Construction, and Validation</a></td>
+                    <td class="lib-authors">Alina M. Landowska、Robert A. Kłopotek 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">波兰 EPU 指数的构建与验证</td>
+                </tr>
+                <tr data-label="待定">
+                    <td class="lib-no">14</td>
+                    <td class="lib-year">2023</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2302.02808v1" target="_blank" rel="noopener">Adaptive local VAR for dynamic economic policy uncertainty spillover</a></td>
+                    <td class="lib-authors">Niels Gillmann、Ostap Okhrin</td>
+                    <td class="lib-label"><span class="badge wip">待定</span></td>
+                    <td class="lib-reason">不确定性国际溢出的局部 VAR 方法，方法参考价值</td>
+                </tr>
+                <tr data-label="拟纳入">
+                    <td class="lib-no">15</td>
+                    <td class="lib-year">2020</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2010.01043v2" target="_blank" rel="noopener">Preventing crash in stock market: The role of economic policy uncertainty during COVID-19</a></td>
+                    <td class="lib-authors">Peng-Fei Dai、Xiong Xiong 等</td>
+                    <td class="lib-label"><span class="badge done">拟纳入</span></td>
+                    <td class="lib-reason">EPU 对美股崩盘风险的影响，直接是市场波动结果</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">16</td>
+                    <td class="lib-year">2020</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2003.07591v1" target="_blank" rel="noopener">Do COVID-19 and crude oil prices drive the US economic policy uncertainty?</a></td>
+                    <td class="lib-authors">Claudiu Albulescu</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">油价与疫情反向驱动 EPU，因果方向与课题相反</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">17</td>
+                    <td class="lib-year">2025</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2503.06599v1" target="_blank" rel="noopener">Spillover effects between climate policy uncertainty, energy markets, and food markets: A time-frequency analysis</a></td>
+                    <td class="lib-authors">Ting Zhang、Peng-Fei Li 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">气候政策不确定性对能源与粮食市场，非银行</td>
+                </tr>
+                <tr data-label="待定">
+                    <td class="lib-no">18</td>
+                    <td class="lib-year">2023</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2304.05517v1" target="_blank" rel="noopener">Time-frequency co-movements between commodities and economic policy uncertainty across different crises</a></td>
+                    <td class="lib-authors">M. Belén Arouxet、Aurelio F. Bariviera 等</td>
+                    <td class="lib-label"><span class="badge wip">待定</span></td>
+                    <td class="lib-reason">商品期货与 EPU 的时频联动，属资产价格但不涉银行</td>
+                </tr>
+                <tr data-label="拟纳入">
+                    <td class="lib-no">19</td>
+                    <td class="lib-year">2025</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2512.12255v1" target="_blank" rel="noopener">Monetary Policy, Uncertainty, and Credit Supply</a></td>
+                    <td class="lib-authors">Eric Vansteenberghe</td>
+                    <td class="lib-label"><span class="badge done">拟纳入</span></td>
+                    <td class="lib-reason">银行通胀预期分歧传导到信贷供给，正是银行行为渠道</td>
+                </tr>
+                <tr data-label="拟纳入">
+                    <td class="lib-no">20</td>
+                    <td class="lib-year">2021</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2102.06404v1" target="_blank" rel="noopener">Uncertainty spill-overs: when policy and financial realms overlap</a></td>
+                    <td class="lib-authors">Emanuele Bacchiocchi、Catalin Dragomirescu-Gaina</td>
+                    <td class="lib-label"><span class="badge done">拟纳入</span></td>
+                    <td class="lib-reason">政策与金融不确定性溢出，含欧洲银行体系</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">21</td>
+                    <td class="lib-year">2025</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2503.06603v1" target="_blank" rel="noopener">The impact of external uncertainties on the extreme return connectedness between food, fossil energy, and clean energy markets</a></td>
+                    <td class="lib-authors">Ting Zhang、Hai-Chuan Xu 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">外部不确定性对能源与粮食收益连通性</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">22</td>
+                    <td class="lib-year">2021</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2106.05240v2" target="_blank" rel="noopener">A Century of Economic Policy Uncertainty Through the French-Canadian Lens</a></td>
+                    <td class="lib-authors">David Ardia、Keven Bluteau 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">历史 EPU 指数构建，无结果变量</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">23</td>
+                    <td class="lib-year">2020</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2007.07839v1" target="_blank" rel="noopener">COVID-19 Induced Economic Uncertainty: A Comparison between the United Kingdom and the United States</a></td>
+                    <td class="lib-authors">Ugur Korkut Pata</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">疫情不确定性指数的国别比较，宏观层面</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">24</td>
+                    <td class="lib-year">2023</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2301.07671v1" target="_blank" rel="noopener">Navigating the energy trilemma during geopolitical and environmental crises</a></td>
+                    <td class="lib-authors">Richard S. J. Tol</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">能源三难困境，与银行监管无关</td>
+                </tr>
+                <tr data-label="拟纳入">
+                    <td class="lib-no">25</td>
+                    <td class="lib-year">2024</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2409.18422v3" target="_blank" rel="noopener">Uncertainty and financial market resilience: Evidence from China</a></td>
+                    <td class="lib-authors">Si-Yao Wei、Kun-Liang Jiang 等</td>
+                    <td class="lib-label"><span class="badge done">拟纳入</span></td>
+                    <td class="lib-reason">不确定性与中国金融市场韧性，市场结果明确</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">26</td>
+                    <td class="lib-year">2025</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2507.14970v1" target="_blank" rel="noopener">Mitigating Financial Frictions in Agriculture: A Framework for Stablecoin Adoption</a></td>
+                    <td class="lib-authors">Xinyu Li</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">农业金融摩擦与稳定币采用</td>
+                </tr>
+                <tr data-label="待定">
+                    <td class="lib-no">27</td>
+                    <td class="lib-year">2024</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2402.07266v1" target="_blank" rel="noopener">Spillover Effects of US Monetary Policy on Emerging Markets Amidst Uncertainty</a></td>
+                    <td class="lib-authors">Povilas Lastauskas、Anh Dinh Minh Nguyen</td>
+                    <td class="lib-label"><span class="badge wip">待定</span></td>
+                    <td class="lib-reason">美国货币政策对新兴市场溢出，政策溢出但非监管不确定性</td>
+                </tr>
+                <tr data-label="待定">
+                    <td class="lib-no">28</td>
+                    <td class="lib-year">2025</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2505.02869v1" target="_blank" rel="noopener">The quest for explosive bubbles in the Indonesian Rupiah/US exchange rate: Does the uncertainty trinity matter?</a></td>
+                    <td class="lib-authors">Abdul Khaliq、Syafruddin Karimi 等</td>
+                    <td class="lib-label"><span class="badge wip">待定</span></td>
+                    <td class="lib-reason">印尼盾汇率泡沫与不确定性三因素，资产价格但非银行</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">29</td>
+                    <td class="lib-year">2018</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/1810.08396v2" target="_blank" rel="noopener">Does the price of strategic commodities respond to U.S. Partisan Conflict?</a></td>
+                    <td class="lib-authors">Yong Jiang、Yi-Shuai Ren 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">党派冲突与战略商品价格，与监管无关</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">30</td>
+                    <td class="lib-year">2024</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2403.01360v1" target="_blank" rel="noopener">&quot;Digitwashing&quot;: The Gap between Words and Deeds in Digital Transformation and Stock Price Crash Risk</a></td>
+                    <td class="lib-authors">Shutter Zor</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">企业「数字化言行不一」文本与股价崩盘，非监管主题</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">31</td>
+                    <td class="lib-year">2024</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2404.08712v1" target="_blank" rel="noopener">Machine learning and economic forecasting: the role of international trade networks</a></td>
+                    <td class="lib-authors">Thiago C. Silva、Paulo V. B. Wilhelm 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">机器学习经济预测与国际贸易网络</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">32</td>
+                    <td class="lib-year">2026</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2601.21534v1" target="_blank" rel="noopener">Electoral Polls and Economic Uncertainty: an Analysis of the Last Two U.S. Presidential Elections</a></td>
+                    <td class="lib-authors">Giampiero M. Gallo、Demetrio Lacava 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">选举民调与经济不确定性，属政治不确定性</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">33</td>
+                    <td class="lib-year">2023</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2301.09163v2" target="_blank" rel="noopener">Decarbonization of financial markets: a mean-field game approach</a></td>
+                    <td class="lib-authors">Pierre Lavigne、Peter Tankov</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">金融脱碳的平均场博弈模型</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">34</td>
+                    <td class="lib-year">2024</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2401.03096v1" target="_blank" rel="noopener">The Effects of COVID-19 and the Russia-Ukraine War on Inward Foreign Direct Investment</a></td>
+                    <td class="lib-authors">MS Hosen、SM Hossain 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">疫情与战争对 FDI 的影响</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">35</td>
+                    <td class="lib-year">2020</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2004.00999v3" target="_blank" rel="noopener">Pruned Wasserstein Index Generation Model and wigpy Package</a></td>
+                    <td class="lib-authors">Fangzhou Xie</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">指数生成模型与 Python 包，方法工具</td>
+                </tr>
+                <tr data-label="拟纳入">
+                    <td class="lib-no">36</td>
+                    <td class="lib-year">2026</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2601.01783v1" target="_blank" rel="noopener">Dynamic Risk in the U.S. Banking System: An Analysis of Sentiment, Policy Shocks, and Spillover Effects</a></td>
+                    <td class="lib-authors">Haibo Wang、Jun Huang 等</td>
+                    <td class="lib-label"><span class="badge done">拟纳入</span></td>
+                    <td class="lib-reason">美国银行体系的情绪、政策冲击与风险溢出，主题高度贴合</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">37</td>
+                    <td class="lib-year">2025</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2504.13919v1" target="_blank" rel="noopener">Where do local markets fit in the current European Electricity Market structures?</a></td>
+                    <td class="lib-authors">Sergio Potenciano Menci、Laura Andolfi 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">欧洲电力市场结构，与银行监管无关</td>
+                </tr>
+                <tr data-label="待定">
+                    <td class="lib-no">38</td>
+                    <td class="lib-year">2025</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2506.18505v1" target="_blank" rel="noopener">An AI-powered Tool for Central Bank Business Liaisons: Quantitative Indicators and On-demand Insights from Firms</a></td>
+                    <td class="lib-authors">Nicholas Gray、Finn Lattimore 等</td>
+                    <td class="lib-label"><span class="badge wip">待定</span></td>
+                    <td class="lib-reason">央行商业联络的 AI 工具，与监管信息获取相关</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">39</td>
+                    <td class="lib-year">2025</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2512.17508v1" target="_blank" rel="noopener">Most certainly certain? The Impact of Contract for Difference Design on Renewables' Strike Prices and Electricity Market Risks</a></td>
+                    <td class="lib-authors">Silke Johanndeiter、Jonas Finke 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">差价合约设计与可再生能源电价</td>
+                </tr>
+                <tr data-label="拟排除">
+                    <td class="lib-no">40</td>
+                    <td class="lib-year">2025</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2510.24174v1" target="_blank" rel="noopener">Moment connectedness and driving factors in the energy-food nexus: A time-frequency perspective</a></td>
+                    <td class="lib-authors">Yun-Shi Dai、Peng-Fei Dai 等</td>
+                    <td class="lib-label"><span class="badge todo">拟排除</span></td>
+                    <td class="lib-reason">能源—粮食力矩连通性，与银行无关</td>
+                </tr>
+                <tr data-label="待定">
+                    <td class="lib-no">41</td>
+                    <td class="lib-year">2021</td>
+                    <td class="lib-title"><a href="https://arxiv.org/abs/2107.13678v1" target="_blank" rel="noopener">Heterogeneous Responses to the U.S. Narrative Tax Changes: Evidence from the U.S. States</a></td>
+                    <td class="lib-authors">Masud Alam</td>
+                    <td class="lib-label"><span class="badge wip">待定</span></td>
+                    <td class="lib-reason">美国州级税收冲击的异质性传导，政策冲击但非监管不确定性</td>
+                </tr>
+                </tbody>
+            </table></div>
+
+            <blockquote>判定由 AI 按事先写好的纳入排除标准逐条给出，最终由本人抽查定稿；改判改 <code>screening_labels.json</code> 后重跑脚本。原始数据见页面底部的 CSV。</blockquote>
+
+            <p style="font-size:.85em;color:var(--text-muted)">页面由 <code>render_library.py</code> 从 <code>screened.csv</code> 生成 · 最后更新 2026-11-30</p>
+        </article>
+    </main>
+    <script src="../../content.js"></script>
+    <script src="../../site.js"></script>
+    <script>
+    (function () {
+        const rows = Array.from(document.querySelectorAll('.lib-table tbody tr'));
+        const buttons = Array.from(document.querySelectorAll('.lib-bar button'));
+        buttons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                buttons.forEach(function (b) { b.classList.remove('on'); });
+                btn.classList.add('on');
+                const f = btn.dataset.filter;
+                rows.forEach(function (tr) {
+                    tr.style.display = (f === 'all' || tr.dataset.label === f) ? '' : 'none';
+                });
+            });
+        });
+    })();
+    </script>
+</body>
+</html>

@@ -37,8 +37,8 @@ const PHASES = [
                 deliver: "文献检索工具列表（数据库 / API / 工具 / 检索式 / 纳入排除标准）+ 原始文献库",
                 links: [
                     { text: "检索工具列表", url: "deliverables/w02/search-tools.html" },
-                    { text: "原始文献库（arXiv 41 条）", url: "deliverables/w02/data/arxiv_results.csv" },
-                    { text: "多源检索 skill", url: "deliverables/w02/skill/my-paper-search/SKILL.md" },
+                    { text: "原始文献库（网页版）", url: "deliverables/w02/library.html" },
+                    { text: "多源检索 skill", url: "deliverables/w02/skill/my-paper-search.html" },
                 ],
                 reflect: "",
             },

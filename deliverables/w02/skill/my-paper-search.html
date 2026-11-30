@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>检索 skill：my-paper-search — 人工智能大模型应用课程作业</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=2">
+    <link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+<body data-page="doc" data-root="../../../">
+    <main id="app">
+        <header class="page-head bleed">
+            <div class="eyebrow">W2 · 检索 skill</div>
+            <h1 class="page-title">my-paper-search</h1>
+            <p class="page-subtitle">把三个检索脚本收编成一个可复用的 skill</p>
+        </header>
+
+        <article class="doc">
+            <a class="back" href="../../../journey.html#w2">← 返回项目之旅</a>
+
+            <h2>什么时候会自动触发</h2>
+            <p>当我说「检索文献」「查文献」「查论文」「找几篇关于某主题的论文」「多源检索」「更新原始文献库」时，这个 skill 会被唤起，而不是每次重新交代一遍流程。</p>
+            <p>触发词写在 <code>SKILL.md</code> 的 <code>description</code> 里——这是唯一决定「AI 什么时候想起它」的地方，正文写得再好也不影响触发。</p>
+
+            <h2>它能做什么</h2>
+            <ul>
+                <li>调用 arXiv / Google Scholar / Web of Science 的官方 API 检索文献</li>
+                <li>每个源输出一份带 <code>query</code>、<code>source</code>、<code>retrieved_at</code> 留痕列的 CSV</li>
+                <li>多源结果按 DOI → arXiv ID → 规范化题名 的优先级去重合并</li>
+                <li>把结果导入 Zotero，按周次打标签</li>
+            </ul>
+
+            <h2>它不做什么</h2>
+            <ul>
+                <li><b>不查中文库</b>（知网 / CNKI）</li>
+                <li><b>不替我定纳入排除标准</b>：标准由人定，AI 只负责按标准标注，最后由人抽查</li>
+                <li><b>不伪造结果</b>：检索不到就说 0 条，不补写条目</li>
+                <li><b>不接触密钥</b>：API key 只从环境变量或 <code>.env</code> 读，绝不写进代码</li>
+            </ul>
+
+            <h2>怎么用</h2>
+            <pre><code># 单源（默认 arxiv）
+python deliverables/w02/skill/my-paper-search/scripts/search_all.py \
+    --query-file deliverables/w02/data/queries/arxiv.txt --sources arxiv
+
+# 多源（key 到位后）
+python .../search_all.py --query-file q.txt --sources arxiv,scholar,wos --max-results 50</code></pre>
+
+            <div class="table-wrap"><table>
+                <thead><tr><th>参数</th><th>说明</th><th>默认</th></tr></thead>
+                <tbody>
+                    <tr><td><code>--query</code> / <code>--query-file</code></td><td>检索式；建议用文件，避免不同终端吃掉引号</td><td>必填</td></tr>
+                    <tr><td><code>--sources</code></td><td>逗号分隔：<code>arxiv</code> / <code>scholar</code> / <code>wos</code></td><td><code>arxiv</code></td></tr>
+                    <tr><td><code>--max-results</code></td><td>每个源返回条数上限</td><td>50</td></tr>
+                    <tr><td><code>--out-dir</code></td><td>输出目录</td><td><code>deliverables/w02/data/</code></td></tr>
+                </tbody>
+            </table></div>
+
+            <h2>工作流程</h2>
+            <ol>
+                <li><b>确认检索式</b>：把主题拆成概念块（不确定性 / 银行 / 结果变量 / 文本方法），拼成布尔串，先给我看一眼</li>
+                <li><b>选源</b>：没有 key 的源自动跳过并提示，其余照常跑完（降级不中断）</li>
+                <li><b>运行</b>：每个源一份 CSV，统一留痕列</li>
+                <li><b>去重</b>：DOI → arXiv ID → 规范化题名</li>
+                <li><b>回报</b>：命中数、去重后条数、各源独有文献举例</li>
+                <li><b>入库</b>（我同意后）：写入 Zotero，按周次打标签</li>
+            </ol>
+
+            <h2>实测记录</h2>
+            <p>同时请求三个源、只配了 arXiv 时的输出：</p>
+            <pre><code>[arxiv] 运行中……
+命中 10 条，已写入 …\arxiv_results.csv
+[scholar] 客户端还没写好（需要 Serp_API_KEY），跳过
+[wos] 客户端还没写好（需要 WOS_API_KEY），跳过
+完成，结果：…\arxiv_results.csv</code></pre>
+            <p>第二个源、第三个源缺失时，第一个源照常返回结果——这就是课程要求的「降级」行为。</p>
+
+            <h2>文件</h2>
+            <ul class="files">
+                <li><a href="my-paper-search/SKILL.md">SKILL.md</a>　skill 定义（frontmatter + 正文）</li>
+                <li><a href="my-paper-search/scripts/search_all.py">search_all.py</a>　统一入口</li>
+            </ul>
+        </article>
+    </main>
+    <script src="../../../content.js"></script>
+    <script src="../../../site.js"></script>
+</body>
+</html>

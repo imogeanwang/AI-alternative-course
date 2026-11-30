@@ -76,7 +76,8 @@ AND (cat:q-fin.GN OR cat:econ.GN OR cat:q-fin.RM)</code></pre>
             <ul>
                 <li>检索时间：2026-11-30</li>
                 <li>命中：<b>41 条</b>（arXiv，去重后仍为 41 条，单源）</li>
-                <li>已全部导入 Zotero 本地库，标签 <code>W2</code> + <code>arxiv</code>，可直接在 Zotero 里读摘要、做笔记</li>
+                <li>已全部导入 Zotero 本地库，标签 <code>W2</code> + <code>arxiv</code></li>
+                <li>全部条目可在 <a href="library.html">网页版文献库</a> 中按判定筛选、展开摘要、点击标题跳转原文</li>
                 <li>留痕字段：<code>query</code>（检索式）、<code>source</code>（来源）、<code>retrieved_at</code>（检索时间），外加标题、作者、年份、arXiv ID、DOI、分类、URL、摘要</li>
             </ul>
 
@@ -122,15 +123,17 @@ AND (cat:q-fin.GN OR cat:econ.GN OR cat:q-fin.RM)</code></pre>
 
             <h2>附件</h2>
             <ul class="files">
-                <li><a href="data/arxiv_results.csv">arxiv_results.csv</a>　arXiv 检索结果（41 条，含留痕列）</li>
-                <li><a href="data/screened.csv">screened.csv</a>　初筛标注后的文献库（含判定与理由）</li>
+                <li><a href="library.html">文献库（网页版）</a>　41 条，可按判定筛选、展开摘要、点标题跳原文</li>
+                <li><a href="skill/my-paper-search.html">检索 skill 说明</a>　my-paper-search 的触发场景、用法与边界</li>
+                <li><a href="data/screened.csv">screened.csv</a>　初筛标注后的原始数据（含判定与理由）</li>
+                <li><a href="data/arxiv_results.csv">arxiv_results.csv</a>　arXiv 检索原始结果（41 条，含留痕列）</li>
                 <li><a href="data/screening_labels.json">screening_labels.json</a>　逐条判定的原始记录</li>
                 <li><a href="data/queries/arxiv.txt">arxiv.txt</a>　实际使用的 arXiv 检索式</li>
                 <li><a href="scripts/arxiv_search.py">arxiv_search.py</a>　arXiv 检索脚本</li>
                 <li><a href="scripts/screen.py">screen.py</a>　合并初筛标注的脚本</li>
+                <li><a href="scripts/render_library.py">render_library.py</a>　由 CSV 生成文献库页面的脚本</li>
                 <li><a href="scripts/zotero_import.py">zotero_import.py</a>　检索结果导入 Zotero 的脚本</li>
-                <li><a href="skill/my-paper-search/SKILL.md">SKILL.md</a>　检索 skill 说明</li>
-                <li><a href="skill/my-paper-search/scripts/search_all.py">search_all.py</a>　skill 的统一入口</li>
+                <li><a href="skill/my-paper-search/SKILL.md">SKILL.md</a>　skill 源文件</li>
             </ul>
         </article>
     </main>
