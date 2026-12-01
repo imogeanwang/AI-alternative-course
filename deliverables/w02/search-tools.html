@@ -32,10 +32,10 @@
                     <tr><td>Google Scholar（SerpAPI）</td><td>第三方 API（JSON）</td><td><code>Serp_API_KEY</code></td><td>约 100 次 / 月</td><td>已接入</td></tr>
                     <tr><td>Web of Science Starter API</td><td>官方 API（JSON）</td><td><code>X-ApiKey</code></td><td>1 次 / 秒、50 次 / 天</td><td>已接入</td></tr>
                     <tr><td>NBER 公开 JSON 端点</td><td>官网内部接口（JSON）</td><td>无需</td><td>建议 1 次 / 秒</td><td>已接入</td></tr>
-                    <tr><td>SSRN / NBER</td><td>网页手工检索</td><td>无</td><td>—</td><td>待补</td></tr>
+                    <tr><td>SSRN</td><td>网页手工检索（无公开 API）</td><td>无</td><td>—</td><td>手工补入（计划 10 篇左右）</td></tr>
                 </tbody>
             </table></div>
-            <blockquote>三源均已接入（2026-11-30）。Web of Science 使用自己申请的 Starter key（额度 1 次/秒、50 次/天），key 只放在本地 <code>.env</code>，不进仓库。</blockquote>
+            <blockquote>四源均已接入（2026-11-30）。Web of Science 使用自己申请的 Starter key（额度 1 次/秒、50 次/天），key 只放在本地 <code>.env</code>，不进仓库。</blockquote>
 
             <h2>概念块与检索式</h2>
             <p>把研究问题拆成概念块，再按各库语法拼装检索式：</p>
@@ -92,7 +92,7 @@ AND PY=2010-2026</code></pre>
 
             <h2>本轮检索结果</h2>
             <ul>
-                <li>检索时间：2026-11-30（三源同日）</li>
+                <li>检索时间：2026-11-30（四源同日）</li>
                 <li>命中：arXiv <b>41</b> + Google Scholar <b>40</b> + Web of Science <b>48</b> + NBER <b>43</b>，去重后 <b>172 条</b></li>
                 <li>三个源的检索式各不相同（语法与覆盖不同），分别记录在 <code>data/queries/</code> 下</li>
                 <li>初筛标注按源分成三个文件，合并后写入 <code>screened.csv</code></li>

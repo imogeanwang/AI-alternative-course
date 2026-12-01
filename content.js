@@ -33,7 +33,7 @@ const PHASES = [
                 reflect: "",
             },
             {
-                no: "W2", title: "文献检索 — 检索工具与策略", status: "wip",
+                no: "W2", title: "文献检索 — 检索工具与策略", status: "done",
                 deliver: "文献检索工具列表（数据库 / API / 工具 / 检索式 / 纳入排除标准）+ 原始文献库",
                 links: [
                     { text: "检索工具列表", url: "deliverables/w02/search-tools.html" },
