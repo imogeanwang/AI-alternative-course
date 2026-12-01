@@ -17,6 +17,7 @@
 import argparse
 import csv
 import json
+import re
 import sys
 
 import requests
@@ -69,18 +70,32 @@ def build_item(row):
     return item
 
 
+def norm_title(title):
+    return re.sub(r"[^a-z0-9]+", " ", (title or "").lower()).strip()
+
+
 def existing_keys():
-    """取库里已有条目的 DOI 与 archiveID，用于去重。"""
+    """取库里已有条目的 DOI、archiveID 与规范化题名，用于去重。"""
     keys = set()
     try:
-        resp = requests.get(f"{API}/items", params={"limit": 100}, timeout=TIMEOUT)
-        resp.raise_for_status()
-        for it in resp.json():
-            data = it.get("data", {})
-            if data.get("DOI"):
-                keys.add(("doi", data["DOI"].lower()))
-            if data.get("archiveID"):
-                keys.add(("arxiv", data["archiveID"].lower()))
+        start = 0
+        while True:
+            resp = requests.get(f"{API}/items", params={"limit": 100, "start": start}, timeout=TIMEOUT)
+            resp.raise_for_status()
+            batch = resp.json()
+            if not batch:
+                break
+            for it in batch:
+                data = it.get("data", {})
+                if data.get("DOI"):
+                    keys.add(("doi", data["DOI"].lower()))
+                if data.get("archiveID"):
+                    keys.add(("arxiv", data["archiveID"].lower()))
+                if data.get("title"):
+                    keys.add(("title", norm_title(data["title"])))
+            start += 100
+            if len(batch) < 100:
+                break
     except requests.RequestException as exc:
         raise SystemExit(f"读不到 Zotero 库（{exc}）。确认 Zotero 已打开且本地 API 已启用。")
     return keys
@@ -129,7 +144,9 @@ def main():
     for row in rows:
         doi = (row.get("doi") or "").strip().lower()
         aid = (row.get("arxiv_id") or "").strip().lower()
-        if (doi and ("doi", doi) in keys) or (aid and ("arxiv", aid) in keys):
+        title = norm_title(row.get("title"))
+        if ((doi and ("doi", doi) in keys) or (aid and ("arxiv", aid) in keys)
+                or (title and ("title", title) in keys)):
             skipped += 1
             continue
         items.append(build_item(row))
