@@ -12,13 +12,17 @@
 
 另一条线是「可信度」。以受监管的布朗运动建模的研究表明，当监管干预可信且成本足够低时，银行体系的波动可以显著下降而不损失生产率；反之，监管不可信本身就构成波动来源（《The role of regulatory credibility in effective bank regulation》）。这提示：监管不确定性的对立面不是「没有监管」，而是「监管可预期」。
 
-测量上有三条路。第一条是现成指数：有研究直接用 Baker 等（2016）的金融监管政策不确定性（FRPU）指数，配合 FDIC 的 call reports（2000Q1–2016Q4，4,760 余家商业银行），检验其对银行利润与风险的影响（《The impact of financial regulation policy uncertainty on bank profits and risk》）。第二条是事件窗口：巴塞尔 III 从讨论、采纳到实施跨越数年，本身就是天然的不确定性实验（《Responding to regulatory uncertainty: Evidence from Basel III》）。第三条是文本度量——有研究用文本方法构造监管不确定性，再用美国贷款数据检验信贷供给波动（题名级：《Does Regulatory Uncertainty Increase Credit Supply Volatility? Evidence from Text-Based Analysis and US Lending Data》），这条路与本课题拟采用的年报与监管文件文本分析最接近。
+测量上有三条路。第一条是现成指数：有研究直接用 Baker 等（2016）的金融监管政策不确定性（FRPU）指数，配合 FDIC 的 call reports（2000Q1–2016Q4，4,760 余家商业银行），检验其对银行利润与风险的影响（《The impact of financial regulation policy uncertainty on bank profits and risk》）。第二条是事件窗口：巴塞尔 III 从讨论、采纳到实施跨越数年，本身就是天然的不确定性实验（《Responding to regulatory uncertainty: Evidence from Basel III》）。第三条是文本度量——有研究用文本方法构造监管不确定性，再用美国贷款数据检验信贷供给波动（题名级：《Does Regulatory Uncertainty Increase Credit Supply Volatility? Evidence from Text-Based Analysis and US Lending Data》）。
+
+三条路的可比性并不一样。**指数法**胜在覆盖长、跨国可比（FRPU 有现成的连续序列），但它是把财政、货币、贸易、监管混在一个篮子里构造的，回答不了「监管这一来源单独贡献了多少」；**事件窗口**胜在识别干净（规则从讨论到落地之间的时间差相对外生），但只能覆盖少数大事件，不同事件的制度背景不可比；**文本度量**胜在能指定来源与主体（从监管文件、银行年报里直接抽「监管」语义），代价是语料与词典要自建、跨国可比性靠人工校准。本课题的落点是「监管这一来源」，所以选文本——不是因为更先进，而是因为只有它能拆开来源。
 
 ## 3　银行行为：先变定价与配给，再变资本与对冲
 
 **信贷端**。法国 AnaCredit 贷款级数据的研究发现，银行对通胀的主观预测分歧与信念不对称会推高平均放款利率、并使利率分布右偏，对融资约束企业影响更大；指标从 25 分位升到 75 分位，平均借款成本上升逾 10 个基点，约合非金融企业每年多付 5 亿欧元（《Monetary Policy, Uncertainty, and Credit Supply》）。监管不确定性对放款标准的直接影响也有专门证据（题名级：《Lending on hold: Regulatory uncertainty and bank lending standards》）。一篇综述性框架把机制归为四类：等待的期权价值、对不确定性敏感的贷款定价与配给、预防性资产负债表管理、以及制度条件下的风险承担（《When Banks Face Uncertainty: Credit Allocation, Risk-Taking, and Financial Resilience》）。
 
 **资本与对冲**。监管不确定性会推高银行的自愿资本缓冲（题名级：《In the danger zone! Regulatory uncertainty and voluntary bank capital surpluses》）。巴塞尔 III 的证据更细：银行在规则还在讨论阶段就开始游说，同时调整业务模式、做策略性的报表处理——「预期中的监管」已经改变了行为（《Responding to regulatory uncertainty: Evidence from Basel III》）。Dodd-Frank 时期风险权重长期未定，直接限制了小银行的「普通」利率对冲；当不确定性成本被移除后，小银行的利率风险对冲增加 97%–120%，抵押贷款证券化收入增加 65.2%（《Disproportionate costs of uncertainty: Small bank hedging and Dodd-Frank》）。
+
+把这两条证据放在一起看，关键不在「监管落地之后」，而在「监管被预告、但尚未落地」的这段时间：巴塞尔 III 的游说与报表调整发生在提案期，Dodd-Frank 的对冲抑制发生在风险权重悬而未决的那四年。也就是说，**不确定性本身就在改变银行行为**，而不只是监管条文的内容。
 
 ## 4　市场结果：成本上升与下行风险
 
@@ -36,7 +40,7 @@
 
 1. **监管维度的测量仍靠现成指数或事件窗口**。FRPU 指数把「监管」混在一篮子政策里；文本度量（题名级那篇）还没有做成跨国可比的常规工具。用各国监管官方文件 + 银行年报文本把监管来源抽出来，是缺口。
 2. **跨国银行个体证据稀缺**。现有证据分散在法国贷款级数据、越南银行面板、台湾案例、美国 call reports 与事件窗口，缺少跨国银行面板。
-3. **市场影响力（market power）基本没被作为结果变量**。已有结果变量集中在波动、崩盘风险、韧性、利差、利润与合规成本；竞争与市场势力维度缺席。
+3. **市场影响力（market power）基本没被作为结果变量**。已有结果变量集中在波动、崩盘风险、韧性、利差、利润与合规成本；竞争与市场势力维度缺席。要把这一维度补上，可观测的候选变量包括 Lerner 指数、HHI（存款或贷款市场份额）、以及贷款利差在监管事件前后的结构变化。
 4. **识别仍难**。监管、政策、金融三类不确定性高度重叠，需要外生冲击、高频识别或文本来源拆分。
 
 ## 引用清单（标题 → 支撑的段落）
