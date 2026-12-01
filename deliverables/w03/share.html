@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W3 分享提纲 — 人工智能大模型应用课程作业</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="../../style.css">
+    <style>
+        .say {
+            margin: 14px 0 20px;
+            padding: 16px 20px;
+            background: var(--bg-soft);
+            border-left: 3px solid var(--gold);
+            color: var(--text-secondary);
+            line-height: 1.85;
+        }
+        .say::before {
+            content: "可以这样说";
+            display: block;
+            font-size: 0.72em;
+            letter-spacing: 0.12em;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .mins {
+            display: inline-block;
+            font-size: 0.74em;
+            letter-spacing: 0.06em;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 1px 9px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        .steps { counter-reset: s; list-style: none; padding: 0; }
+        .steps > li {
+            counter-increment: s;
+            position: relative;
+            padding: 14px 0 14px 46px;
+            border-bottom: 1px solid var(--border);
+        }
+        .steps > li::before {
+            content: counter(s);
+            position: absolute; left: 0; top: 14px;
+            width: 28px; height: 28px; line-height: 28px;
+            text-align: center;
+            font-size: 0.8em; font-weight: 700;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+        }
+        .steps > li:last-child { border-bottom: none; }
+        .win { color: var(--ok); font-weight: 700; }
+        .lose { color: var(--wip); font-weight: 700; }
+        @media print {
+            .page-head, .back { display: none; }
+            .say { background: #fff; }
+        }
+    </style>
+</head>
+<body data-page="doc" data-root="../../">
+    <main id="app">
+        <header class="page-head bleed">
+            <div class="eyebrow">W3 · 课堂分享</div>
+            <h1 class="page-title">分享提纲</h1>
+            <p class="page-subtitle">综述生成 skill + 综述定稿 · 6 分钟版</p>
+        </header>
+
+        <article class="doc">
+            <a class="back" href="../../journey.html#w3">← 返回项目之旅</a>
+
+            <blockquote>核心不是「我做了个 skill」，而是「<b>我让 AI 在哪儿停下来等我判断</b>」。全场只讲这一件事，所有细节都为它服务。</blockquote>
+
+            <h2>一、开场<span class="mins">30 秒</span></h2>
+            <p>一句话说清三件事：做了什么、用什么做的、结论是什么。</p>
+            <div class="say">这周我做了两样东西：一个综述生成 skill，和用它写出来的综述初稿。skill 的重点不是自动化，而是<b>三个必须停下来问我的闸口</b>；综述用的是 W2 四源检索的 172 条文献，最后纳入 29 篇，写成六节。</div>
+
+            <h2>二、讲 skill<span class="mins">2 分钟</span></h2>
+
+            <h3>1. 先讲它解决什么问题</h3>
+            <div class="say">直接让 AI 写综述，问题是它会替你决定：留哪些文献、按什么逻辑组织、写到什么程度算合格。这三件事恰恰是研究判断。所以我把它们做成闸口：AI 到闸口必须停，把候选摆出来，等我选。</div>
+
+            <h3>2. 六步分工</h3>
+            <div class="table-wrap"><table>
+                <thead><tr><th>步骤</th><th>谁做</th><th>产出</th></tr></thead>
+                <tbody>
+                    <tr><td>检索</td><td>AI</td><td>候选文献列表</td></tr>
+                    <tr><td>筛选</td><td class="lose">我</td><td>拟纳入 / 待定 / 排除</td></tr>
+                    <tr><td>提取</td><td>AI</td><td>逐篇五行笔记</td></tr>
+                    <tr><td>组织</td><td class="lose">我</td><td>候选大纲二选一</td></tr>
+                    <tr><td>起草</td><td>AI</td><td>分节草稿</td></tr>
+                    <tr><td>审查</td><td class="lose">我</td><td>接受 / 再改一轮</td></tr>
+                </tbody>
+            </table></div>
+
+            <h3>3. 三个闸口，各一句话</h3>
+            <ul>
+                <li><b>G-纳入</b>：AI 给拟纳入/待定/排除，我只负责抽查与改判。</li>
+                <li><b>G-大纲</b>：AI 给两个候选（机制链 vs 按结果变量），我选一个。</li>
+                <li><b>G-终审</b>：四准则打分后，我决定接受、再改一轮、还是只改某几条。</li>
+            </ul>
+
+            <h3>4. 全场最有力的一段：真事</h3>
+            <div class="say">一开始只有 arXiv 的 41 条，我选了 6 篇就开始写了。后来三源补齐，池子变成 172 条、纳入 29 篇，<b>G-纳入 就重开了一次</b>，整篇重写。如果 AI 自己往下跑，它会拿 6 篇的稿子硬写下去——这就是闸口存在的意义。</div>
+            <p>配套展示：<a href="review/memory/decisions.md">decisions.md</a> 里能看到两次 G-纳入 的记录（2026-11-30 与 2026-12-01）。</p>
+
+            <h2>三、讲综述<span class="mins">2 分钟</span></h2>
+
+            <h3>1. 数字链条</h3>
+            <p>arXiv 41 · Google Scholar 40 · Web of Science 48 · NBER 43 → 去重 <b>172 条</b> → 初筛纳入 <b>29 篇</b>（18 篇有摘要，11 篇题名级）。</p>
+
+            <h3>2. 结构</h3>
+            <div class="say">按机制链组织：概念与测量 → 银行行为 → 市场结果 → 溢出 → 缺口。不是按文献一篇篇罗列。</div>
+
+            <h3>3. 挑三个证据讲（讲含义，不念数字）</h3>
+            <ul>
+                <li><b>不确定性有价格</b>：银行主观不确定性从 p25 到 p75，借款成本升逾 10 个基点，约合每年 5 亿欧元。</li>
+                <li><b>「还没落地」的监管就在改变行为</b>：Dodd-Frank 风险权重悬而未决的四年里，小银行利率对冲被抑制；不确定性消除后对冲增加 97%–120%。</li>
+                <li><b>不确定性走信息渠道，不是资产负债表渠道</b>：2023 年美国银行危机沿「业务模式相似性」传染，被 VIX 与 EPU 放大。</li>
+            </ul>
+
+            <h3>4. 缺口（课题的落点）</h3>
+            <ol>
+                <li>监管这一来源没有被单独测量</li>
+                <li>跨国银行个体证据稀缺</li>
+                <li>市场影响力几乎没被当作结果变量</li>
+                <li>识别困难（三类不确定性高度重叠）</li>
+            </ol>
+
+            <h2>四、主动讲一个「没做成」的<span class="mins">30 秒</span></h2>
+            <div class="say">NBER 我接了 43 条，最后一篇都没纳入。不是检索失败：它的精确短语「regulatory uncertainty」全库只有 3 条，它关心的是「监管做了什么」，不是「监管会怎么变」。这个空结果我没硬凑，而是写进了检索页。</div>
+            <p>这一段比多讲两篇文献有用——老师看的是判断，不是数量。</p>
+
+            <h2>五、现场演示路线<span class="mins">2 分钟</span></h2>
+            <ol class="steps">
+                <li><a href="../../journey.html#w3">项目之旅 W3 卡片</a>，点「综述定稿」</li>
+                <li>综述页滚到「闸口状态」表，指 G-纳入 那一行</li>
+                <li>点开 <a href="review/memory/decisions.md">decisions.md</a>，展示决策记录长什么样（时间 / 候选 / 决定 / 理由）</li>
+                <li>打开 <a href="skill/review-gen.html">review-gen skill 说明</a>，指着三个闸口卡收尾</li>
+            </ol>
+            <blockquote>不要现场跑代码，容易翻车。要展示的是产物和判断，不是终端。</blockquote>
+
+            <h2>六、可能被问到的五个问题</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>问题</th><th>怎么答</th></tr></thead>
+                <tbody>
+                    <tr><td>这和直接让 ChatGPT 写有啥区别？</td><td>区别在闸口和留痕：每一次取舍都写在 decisions.md 里，能回溯为什么留这 29 篇。</td></tr>
+                    <tr><td>AI 标注的纳入排除，你抽查了吗？</td><td>如实说抽查了多少条、同意率多少；<b>没抽查就说下周补，别编</b>。</td></tr>
+                    <tr><td>为什么不用 chromadb / 神经句向量？</td><td>这台机器开了应用控制策略，torch 加载被拦（WinError 4551），RAG 改用 TF-IDF + SVD，四步不变但表示能力弱。</td></tr>
+                    <tr><td>29 篇里读过多少全文？</td><td>18 篇有摘要，11 篇只有题名；正文里依据题名的都标了「题名级证据」。</td></tr>
+                    <tr><td>下一步做什么？</td><td>W4 做 gap 分析：把四条缺口变成可检验的假设候选，重点是监管文本的测量方案。</td></tr>
+                </tbody>
+            </table></div>
+
+            <h2>七、时间分配</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>版本</th><th>怎么分</th></tr></thead>
+                <tbody>
+                    <tr><td>3 分钟</td><td>开场 20 秒 + 闸口举一个真实例子 1 分钟 + 综述结构 1 分钟 + 缺口 40 秒</td></tr>
+                    <tr><td>6 分钟</td><td>上面整套，砍掉现场演示</td></tr>
+                    <tr><td>8 分钟</td><td>加 2 分钟演示</td></tr>
+                </tbody>
+            </table></div>
+
+            <h2>收尾一句话</h2>
+            <div class="say">这周的收获不是写出了一篇综述，而是想清楚：<b>AI 可以写，但「信哪些文献、按什么逻辑、够不够格」这三个判断，必须留在人手里。</b></div>
+
+            <h2>相关页面</h2>
+            <ul class="files">
+                <li><a href="review.html">综述定稿</a>　六节正文与闸口状态</li>
+                <li><a href="skill/review-gen.html">review-gen skill</a>　六步流程与三个闸口</li>
+                <li><a href="rag.html">RAG 知识库</a>　检索侧的实现与局限</li>
+                <li><a href="review/memory/decisions.md">decisions.md</a>　闸口决策记录</li>
+            </ul>
+        </article>
+    </main>
+    <script src="../../content.js"></script>
+    <script src="../../site.js"></script>
+</body>
+</html>

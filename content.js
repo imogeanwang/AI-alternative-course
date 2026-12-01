@@ -49,6 +49,7 @@ const PHASES = [
                     { text: "综述定稿（29 篇）", url: "deliverables/w03/review.html" },
                     { text: "最小 RAG 代码", url: "deliverables/w03/rag.html" },
                     { text: "综述生成 skill", url: "deliverables/w03/skill/review-gen.html" },
+                    { text: "分享提纲", url: "deliverables/w03/share.html" },
                 ],
                 reflect: "",
             },
