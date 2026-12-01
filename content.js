@@ -37,7 +37,7 @@ const PHASES = [
                 deliver: "文献检索工具列表（数据库 / API / 工具 / 检索式 / 纳入排除标准）+ 原始文献库",
                 links: [
                     { text: "检索工具列表", url: "deliverables/w02/search-tools.html" },
-                    { text: "原始文献库（129 条）", url: "deliverables/w02/library.html" },
+                    { text: "原始文献库（172 条）", url: "deliverables/w02/library.html" },
                     { text: "多源检索 skill", url: "deliverables/w02/skill/my-paper-search.html" },
                 ],
                 reflect: "",
@@ -120,7 +120,7 @@ const TOOL_MODULES = [
     {
         name: "文献智能", sub: "检索 → 阅读 → 综述",
         tools: [
-            { name: "多源文献检索 skill", self: true, week: "W2", desc: "三源已接入：arXiv、Google Scholar（SerpAPI）、Web of Science（Starter）。合并去重 129 条、29 篇拟纳入，全部入 Zotero；统一入口 --sources，缺 key 时降级不中断，输出带 query / source / retrieved_at 留痕列。", tags: ["Skill", "Python"], repo: "https://github.com/imogeanwang/AI-alternative-course/tree/main/deliverables/w02/skill/my-paper-search", doc: "deliverables/w02/skill/my-paper-search.html" },
+            { name: "多源文献检索 skill", self: true, week: "W2", desc: "四源已接入：arXiv、Google Scholar（SerpAPI）、Web of Science（Starter）、NBER（公开 JSON 端点）。合并去重 172 条、29 篇拟纳入，全部入 Zotero；统一入口 --sources，缺 key 时降级不中断，输出带 query / source / retrieved_at 留痕列。", tags: ["Skill", "Python"], repo: "https://github.com/imogeanwang/AI-alternative-course/tree/main/deliverables/w02/skill/my-paper-search", doc: "deliverables/w02/skill/my-paper-search.html" },
             { name: "个人文献 RAG 知识库", self: true, week: "W3", desc: "41 篇摘要建本地向量库：分词 → TF-IDF → SVD → 余弦检索，纯 numpy 实现；含语义检索与字面包含对照。本机应用控制策略拦截 torch，未使用神经句向量模型。", tags: ["RAG", "Python"], repo: "https://github.com/imogeanwang/AI-alternative-course/tree/main/deliverables/w03/scripts", doc: "deliverables/w03/rag.html" },
             { name: "综述生成 skill（review-gen）", self: true, week: "W3", desc: "六步流程 + 三个闸口（G-纳入 / G-大纲 / G-终审）：AI 干检索、提取、起草、打分，人在闸口裁决；产出文献池、提取笔记、候选大纲、草稿与审查意见。", tags: ["Skill", "人在环路"], repo: "https://github.com/imogeanwang/AI-alternative-course/tree/main/deliverables/w03/skill/review-gen", doc: "deliverables/w03/skill/review-gen.html" },
             { name: "Zotero + Zotero MCP", self: false, week: "W3", desc: "文献管理与智能体直连检索、引用核验。", tags: ["MCP"], repo: "https://github.com/54yyyu/zotero-mcp", doc: "" },

@@ -31,6 +31,7 @@
                     <tr><td>Zotero 本地 API</td><td>文献管理 / 入库</td><td>本地授权（server ID + 临时 key）</td><td>本机无限制</td><td>已接入</td></tr>
                     <tr><td>Google Scholar（SerpAPI）</td><td>第三方 API（JSON）</td><td><code>Serp_API_KEY</code></td><td>约 100 次 / 月</td><td>已接入</td></tr>
                     <tr><td>Web of Science Starter API</td><td>官方 API（JSON）</td><td><code>X-ApiKey</code></td><td>1 次 / 秒、50 次 / 天</td><td>已接入</td></tr>
+                    <tr><td>NBER 公开 JSON 端点</td><td>官网内部接口（JSON）</td><td>无需</td><td>建议 1 次 / 秒</td><td>已接入</td></tr>
                     <tr><td>SSRN / NBER</td><td>网页手工检索</td><td>无</td><td>—</td><td>待补</td></tr>
                 </tbody>
             </table></div>
@@ -63,6 +64,13 @@ AND TS=(bank* OR "banking sector")
 AND PY=2010-2026</code></pre>
             <p><code>TS=</code> 检索主题字段（标题、摘要、关键词），<code>PY=</code> 限出版年。WoS 的语法最接近「正统」的检索式，三个概念块用 AND 连接，同义词用 OR 并在括号里展开，这也是三源里唯一能精确表达纳入排除标准的一套写法。</p>
 
+            <h3>NBER 实际使用的检索式</h3>
+            <pre><code>"regulatory uncertainty"
+"regulatory risk"
+"supervisory uncertainty"
+"bank regulation"</code></pre>
+            <p>NBER 的 <code>q=</code> 是 <b>OR 语义</b>：多写一个词只会让命中变多（实测 "regulatory uncertainty banks" 命中 4,190 条，而加引号的精确短语只有 3 条）。所以这里改成「每条一个精确短语、逐条检索后按题名去重」，用检索精度换覆盖率。<code>"supervisory uncertainty"</code> 全库 0 条，说明 NBER 并没有以这个措辞讨论监管不确定性。</p>
+
             <h3>检索式是怎么试出来的</h3>
             <div class="table-wrap"><table>
                 <thead><tr><th>试过的检索式</th><th>命中数</th><th>判断</th></tr></thead>
@@ -85,7 +93,7 @@ AND PY=2010-2026</code></pre>
             <h2>本轮检索结果</h2>
             <ul>
                 <li>检索时间：2026-11-30（三源同日）</li>
-                <li>命中：arXiv <b>41</b> + Google Scholar <b>40</b> + Web of Science <b>48</b>，去重后 <b>129 条</b></li>
+                <li>命中：arXiv <b>41</b> + Google Scholar <b>40</b> + Web of Science <b>48</b> + NBER <b>43</b>，去重后 <b>172 条</b></li>
                 <li>三个源的检索式各不相同（语法与覆盖不同），分别记录在 <code>data/queries/</code> 下</li>
                 <li>初筛标注按源分成三个文件，合并后写入 <code>screened.csv</code></li>
                 <li>全部条目可在 <a href="library.html">网页版文献库</a> 中按判定筛选、展开摘要、点击标题跳转原文</li>
@@ -93,19 +101,20 @@ AND PY=2010-2026</code></pre>
             </ul>
 
             <h2>初筛结果</h2>
-            <p>按上面的标准对 129 条逐条标注，标注理由写在可核查的 JSON 里（三个源各一份），再用脚本合并成 <code>screened.csv</code>：</p>
+            <p>按上面的标准对 172 条逐条标注，标注理由写在可核查的 JSON 里（四个源各一份），再用脚本合并成 <code>screened.csv</code>：</p>
             <div class="table-wrap"><table>
                 <thead><tr><th>判定</th><th>条数</th><th>说明</th></tr></thead>
                 <tbody>
                     <tr><td>拟纳入</td><td>29</td><td>监管/政策不确定性与银行信贷、风险承担、市场波动直接相关</td></tr>
-                    <tr><td>待定</td><td>24</td><td>方法可参考，或属资产价格但不涉银行（碳市场、商品期货、汇率、加密资产）</td></tr>
-                    <tr><td>拟排除</td><td>76</td><td>能源/气候/农业/企业 ESG/金融科技/区块链等偏题，或只是指数构造与算法方法</td></tr>
+                    <tr><td>待定</td><td>39</td><td>方法可参考，或属资产价格但不涉银行（碳市场、商品期货、汇率、加密资产）</td></tr>
+                    <tr><td>拟排除</td><td>104</td><td>能源/气候/农业/企业 ESG/金融科技/区块链等偏题，或只是指数构造与算法方法</td></tr>
                 </tbody>
             </table></div>
-            <p>三源的适配度差异很明显：</p>
+            <p>四源的适配度差异很明显：</p>
             <ul>
-                <li><b>Web of Science</b> 的 44 条里，前 11 条几乎全部落在本课题上，例如「Lending on hold: Regulatory uncertainty and bank lending standards」（被引 56）、「Regulatory uncertainty and TARP」、「Uncovering the impact of regulatory uncertainty on credit spreads」，但后段开始漂到 fintech / 区块链 / ESG。</li>
+                <li><b>Web of Science</b> 的 48 条里，前 11 条几乎全部落在本课题上，例如「Lending on hold: Regulatory uncertainty and bank lending standards」、「Regulatory uncertainty and TARP」、「Uncovering the impact of regulatory uncertainty on credit spreads」，但后段开始漂到 fintech / 区块链 / ESG。</li>
                 <li><b>Google Scholar</b> 命中面最宽，正题文献多，但只有标题和片段、没有摘要。</li>
+                <li><b>NBER</b> 反而是最有意思的一源：43 条里 15 条被标「待定」，全是「银行监管的影响」类研究（如 Basel Endgame、最优银行监管、跨境审慎政策溢出），但精确短语「regulatory uncertainty」全库只有 3 条——说明 NBER 的工作论文关心监管**做了什么**，而不太关心监管**会怎么变**。这正好印证本课题的缺口：把「监管不确定性」单独拿出来测量，本身就有空间。</li>
                 <li><b>arXiv</b> 覆盖最薄，主题偏量化金融与预印本。</li>
             </ul>
             <p>全部 29 条拟纳入见 <a href="library.html">网页版文献库</a>（可按「拟纳入」筛选）。</p>
@@ -119,33 +128,35 @@ AND PY=2010-2026</code></pre>
                 <li>没配 key 的源自动跳过并提示，其余源照常跑完（降级不中断）</li>
             </ul>
 
-            <h2>三源对比</h2>
+            <h2>四源对比</h2>
             <div class="table-wrap"><table>
-                <thead><tr><th>对比项</th><th>arXiv</th><th>Google Scholar</th><th>Web of Science</th></tr></thead>
+                <thead><tr><th>对比项</th><th>arXiv</th><th>Google Scholar</th><th>Web of Science</th><th>NBER</th></tr></thead>
                 <tbody>
-                    <tr><td>命中数（本次检索式）</td><td>41</td><td>40</td><td>48</td></tr>
-                    <tr><td>有摘要</td><td>41 / 41</td><td>0 / 40（只给片段）</td><td>0 / 48（Starter 不含摘要）</td></tr>
-                    <tr><td>有被引数</td><td>0（不提供）</td><td>23 / 40</td><td>0 / 48（自己申请的 key 不返回被引数）</td></tr>
-                    <tr><td>有 DOI</td><td>少量</td><td>0（需再解析）</td><td>48 / 48</td></tr>
-                    <tr><td>主要覆盖</td><td>预印本，经济与量化金融分类</td><td>综合，含期刊与灰色文献</td><td>正式期刊（SSCI/SCI）</td></tr>
-                    <tr><td>本课题适配度</td><td>低（主题偏薄）</td><td>高（金融监管文献多）</td><td>最高（前段几乎篇篇对题）</td></tr>
+                    <tr><td>命中数（本次检索式）</td><td>41</td><td>40</td><td>48</td><td>43</td></tr>
+                    <tr><td>有摘要</td><td>41 / 41</td><td>0 / 40（只给片段）</td><td>0 / 48（Starter 不含摘要）</td><td>43 / 43</td></tr>
+                    <tr><td>有被引数</td><td>0（不提供）</td><td>23 / 40</td><td>0 / 48（自己申请的 key 不返回被引数）</td><td>0（不提供）</td></tr>
+                    <tr><td>有 DOI</td><td>少量</td><td>0（需再解析）</td><td>48 / 48</td><td>0（无 DOI 字段）</td></tr>
+                    <tr><td>主要覆盖</td><td>预印本，经济与量化金融分类</td><td>综合，含期刊与灰色文献</td><td>正式期刊（SSCI/SCI）</td><td>工作论文（NBER 系列）</td></tr>
+                    <tr><td>本课题适配度</td><td>低（主题偏薄）</td><td>高（金融监管文献多）</td><td>最高（前段几乎篇篇对题）</td><td>低（多为「监管的影响」而非「监管不确定性」）</td></tr>
                 </tbody>
             </table></div>
 
             <h2>附件</h2>
             <ul class="files">
-                <li><a href="library.html">文献库（网页版）</a>　129 条，可按判定筛选、展开摘要、点标题跳原文</li>
+                <li><a href="library.html">文献库（网页版）</a>　172 条，可按判定筛选、展开摘要、点标题跳原文</li>
                 <li><a href="skill/my-paper-search.html">检索 skill 说明</a>　my-paper-search 的触发场景、用法与边界</li>
-                <li><a href="data/screened.csv">screened.csv</a>　三源合并并初筛后的文献库（129 条）</li>
-                <li><a href="data/merged_results.csv">merged_results.csv</a>　三源合并去重后的原始结果（129 条）</li>
+                <li><a href="data/screened.csv">screened.csv</a>　四源合并并初筛后的文献库（172 条）</li>
+                <li><a href="data/merged_results.csv">merged_results.csv</a>　四源合并去重后的原始结果（172 条）</li>
                 <li><a href="data/arxiv_results.csv">arxiv_results.csv</a>　arXiv（41 条）</li>
                 <li><a href="data/scholar_results.csv">scholar_results.csv</a>　Google Scholar（40 条）</li>
                 <li><a href="data/wos_results.csv">wos_results.csv</a>　Web of Science（48 条）</li>
+                <li><a href="data/nber_results.csv">nber_results.csv</a>　NBER 工作论文（43 条）</li>
                 <li><a href="data/screening_labels.json">screening_labels.json</a>　arXiv 的逐条判定</li>
                 <li><a href="data/screening_labels_scholar.json">screening_labels_scholar.json</a>　Google Scholar 的逐条判定</li>
                 <li><a href="data/screening_labels_wos.json">screening_labels_wos.json</a>　Web of Science 的逐条判定</li>
-                <li><a href="data/queries/arxiv.txt">arxiv.txt</a> / <a href="data/queries/scholar.txt">scholar.txt</a> / <a href="data/queries/wos.txt">wos.txt</a>　三源实际使用的检索式</li>
-                <li><a href="scripts/arxiv_search.py">arxiv_search.py</a> / <a href="scripts/scholar_search.py">scholar_search.py</a> / <a href="scripts/wos_search.py">wos_search.py</a>　三个源客户端</li>
+                <li><a href="data/screening_labels_nber.json">screening_labels_nber.json</a>　NBER 的逐条判定</li>
+                <li><a href="data/queries/arxiv.txt">arxiv.txt</a> / <a href="data/queries/scholar.txt">scholar.txt</a> / <a href="data/queries/wos.txt">wos.txt</a> / <a href="data/queries/nber.txt">nber.txt</a>　四源实际使用的检索式</li>
+                <li><a href="scripts/arxiv_search.py">arxiv_search.py</a> / <a href="scripts/scholar_search.py">scholar_search.py</a> / <a href="scripts/wos_search.py">wos_search.py</a> / <a href="scripts/nber_search.py">nber_search.py</a>　四个源客户端</li>
                 <li><a href="scripts/merge_results.py">merge_results.py</a>　多源合并去重</li>
                 <li><a href="scripts/screen.py">screen.py</a>　合并初筛标注</li>
                 <li><a href="scripts/render_library.py">render_library.py</a>　由 CSV 生成文献库页面</li>
