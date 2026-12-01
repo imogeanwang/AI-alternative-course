@@ -48,7 +48,7 @@ def card_html(i, r):
                     <span class="badge {badge}">{esc(label)}</span>
                 </div>
                 <h3 class="lib-card-title">{link}</h3>
-                <p class="lib-card-meta">{esc(short_authors(r.get('authors', '')))} · {esc(r.get('year', ''))} · {esc(r.get('source', ''))}</p>
+                <p class="lib-card-meta">{esc(short_authors(r.get('authors', '')))} · {esc(r.get('year', ''))} · {esc(r.get('sources') or r.get('source', ''))}</p>
                 <p class="lib-card-reason">{esc(r.get('reason', ''))}</p>
                 {details}
             </article>"""
@@ -64,7 +64,7 @@ def main():
         rows = list(csv.DictReader(f))
 
     counts = {k: sum(1 for r in rows if r.get("label") == k) for k in ("拟纳入", "待定", "拟排除")}
-    source = rows[0].get("source", "") if rows else ""
+    sources = sorted({s for r in rows for s in (r.get("sources") or r.get("source") or "").split("、") if s})
     retrieved = rows[0].get("retrieved_at", "") if rows else ""
     today = datetime.date.today().isoformat()
 
@@ -117,7 +117,7 @@ def main():
         <header class="page-head bleed">
             <div class="eyebrow">W2 · 文献库</div>
             <h1 class="page-title">原始文献库</h1>
-            <p class="page-subtitle">来源 {esc(source)} · 检索时间 {esc(retrieved)} · 共 {len(rows)} 条</p>
+            <p class="page-subtitle">来源 {esc("、".join(sources))} · 检索时间 {esc(retrieved)} · 共 {len(rows)} 条</p>
         </header>
 
         <article class="doc doc-wide">

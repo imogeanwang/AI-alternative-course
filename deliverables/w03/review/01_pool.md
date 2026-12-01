@@ -1,6 +1,8 @@
 # 01 · 文献池（G-纳入闸口的输入材料）
 
-来源：W2 检索（arXiv 41 条，检索式见 `../w02/data/queries/arxiv.txt`），初筛标准见 `../w02/search-tools.html`。
+来源：W2 检索。首轮为 arXiv 41 条（检索式见 `../w02/data/queries/arxiv.txt`）；2026-11-30 接入 Google Scholar 后合并去重共 81 条，拟纳入增至 22 篇——本文件记录的是**首轮 arXiv 单源**的文献池，综述初稿基于这 6 篇写成。
+
+> 下一步：G-纳入 会在补入 Google Scholar 文献后重开，届时按 22 篇新池重写 02–04。
 
 ## 判定汇总
 

@@ -47,12 +47,15 @@ def split_authors(raw):
 
 def build_item(row):
     """把 CSV 的一行转成 Zotero preprint 条目。"""
+    aid = (row.get("arxiv_id") or "").strip()
+    src = (row.get("source") or "").strip()
+    repository = "arXiv" if aid else ("Google Scholar" if src == "scholar" else "Preprint")
     item = {
         "itemType": "preprint",
         "title": row.get("title", "").strip(),
         "creators": split_authors(row.get("authors", "")),
-        "repository": "arXiv",
-        "archiveID": row.get("arxiv_id", "").strip(),
+        "repository": repository,
+        "archiveID": aid,
         "url": row.get("url", "").strip(),
         "abstractNote": row.get("abstract", "").strip(),
         "tags": [{"tag": "W2"}, {"tag": row.get("source", "arxiv")}],

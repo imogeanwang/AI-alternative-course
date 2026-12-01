@@ -29,12 +29,12 @@
                 <tbody>
                     <tr><td>arXiv API</td><td>开放 API（Atom XML）</td><td>无需</td><td>建议 1 次 / 3 秒</td><td>已接入</td></tr>
                     <tr><td>Zotero 本地 API</td><td>文献管理 / 入库</td><td>本地授权（server ID + 临时 key）</td><td>本机无限制</td><td>已接入</td></tr>
-                    <tr><td>Google Scholar（SerpAPI）</td><td>第三方 API（JSON）</td><td><code>Serp_API_KEY</code></td><td>约 100 次 / 月</td><td>待接入</td></tr>
+                    <tr><td>Google Scholar（SerpAPI）</td><td>第三方 API（JSON）</td><td><code>Serp_API_KEY</code></td><td>约 100 次 / 月</td><td>已接入</td></tr>
                     <tr><td>Web of Science Starter API</td><td>官方 API（JSON）</td><td><code>X-ApiKey</code></td><td>1 次 / 秒、50 次 / 天</td><td>待接入</td></tr>
                     <tr><td>SSRN / NBER</td><td>网页手工检索</td><td>无</td><td>—</td><td>待补</td></tr>
                 </tbody>
             </table></div>
-            <blockquote>Web of Science 与 Google Scholar 的 key 仍在申请中，到位后按同一检索式补跑，原始文献库会追加这两源的结果。</blockquote>
+            <blockquote>Google Scholar 已于 2026-11-30 接入（SerpAPI），Web of Science 的 key 仍在申请中；到位后按同一思路补跑，原始文献库会追加第三源的结果。</blockquote>
 
             <h2>概念块与检索式</h2>
             <p>把研究问题拆成概念块，再按各库语法拼装检索式：</p>
@@ -52,6 +52,10 @@
             <pre><code>(all:"regulatory uncertainty" OR all:"supervisory uncertainty" OR all:"policy uncertainty")
 AND (cat:q-fin.GN OR cat:econ.GN OR cat:q-fin.RM)</code></pre>
             <p>选择理由：先用完整的题目短语保证相关性，再用 q-fin / econ 分类限定学科范围。加上 <code>all:bank</code> 后命中降到个位数，说明 arXiv 上这个金融题目的文献本身很薄，因此放宽到「不确定性 → 市场」这一层，把银行相关的筛选留给纳入排除标准。</p>
+
+            <h3>Google Scholar 实际使用的检索式</h3>
+            <pre><code>"regulatory uncertainty" bank risk-taking volatility</code></pre>
+            <p>Google Scholar 不支持 WoS 的 <code>TS=</code> 字段前缀，也不支持完整的布尔嵌套，只能用「短语 + 关键词」的表达。选择理由是先用带引号的短语锁定「监管不确定性」，再用 bank / risk-taking / volatility 把范围收到银行与市场结果上。</p>
 
             <h3>检索式是怎么试出来的</h3>
             <div class="table-wrap"><table>
@@ -75,32 +79,24 @@ AND (cat:q-fin.GN OR cat:econ.GN OR cat:q-fin.RM)</code></pre>
             <h2>本轮检索结果</h2>
             <ul>
                 <li>检索时间：2026-11-30</li>
-                <li>命中：<b>41 条</b>（arXiv，去重后仍为 41 条，单源）</li>
-                <li>已全部导入 Zotero 本地库，标签 <code>W2</code> + <code>arxiv</code></li>
+                <li>命中：arXiv <b>41 条</b> + Google Scholar <b>40 条</b>，去重后 <b>81 条</b>（两源没有重复命中）</li>
+                <li>Google Scholar 的 40 条已按标题与摘要片段逐条判读，并写入独立的标注文件 <code>screening_labels_scholar.json</code></li>
                 <li>全部条目可在 <a href="library.html">网页版文献库</a> 中按判定筛选、展开摘要、点击标题跳转原文</li>
-                <li>留痕字段：<code>query</code>（检索式）、<code>source</code>（来源）、<code>retrieved_at</code>（检索时间），外加标题、作者、年份、arXiv ID、DOI、分类、URL、摘要</li>
+                <li>留痕字段：<code>query</code>（检索式）、<code>source</code>（来源）、<code>retrieved_at</code>（检索时间），合并后另有 <code>sources</code> 记录该条目出现在哪些源</li>
             </ul>
 
             <h2>初筛结果</h2>
-            <p>按上面的标准对 41 条逐条标注，标注理由写在可核查的 JSON 里，再用脚本合并成 <code>screened.csv</code>：</p>
+            <p>按上面的标准对 81 条逐条标注，标注理由写在可核查的 JSON 里（arXiv 与 Google Scholar 各一份），再用脚本合并成 <code>screened.csv</code>：</p>
             <div class="table-wrap"><table>
                 <thead><tr><th>判定</th><th>条数</th><th>说明</th></tr></thead>
                 <tbody>
-                    <tr><td>拟纳入</td><td>6</td><td>政策/监管不确定性与股市、银行信贷、金融韧性直接相关</td></tr>
-                    <tr><td>待定</td><td>9</td><td>方法可参考，或属资产价格但不涉银行（如碳市场、商品期货、汇率）</td></tr>
-                    <tr><td>拟排除</td><td>26</td><td>能源/气候/农业/企业 ESG 等偏题，或只是指数构造与算法方法</td></tr>
+                    <tr><td>拟纳入</td><td>22</td><td>监管/政策不确定性与银行信贷、风险承担、市场波动直接相关</td></tr>
+                    <tr><td>待定</td><td>20</td><td>方法可参考，或属资产价格但不涉银行（碳市场、商品期货、汇率、加密资产）</td></tr>
+                    <tr><td>拟排除</td><td>39</td><td>能源/气候/农业/企业 ESG/管理类等偏题，或只是指数构造与算法方法</td></tr>
                 </tbody>
             </table></div>
-            <p>拟纳入的 6 条（arXiv）：</p>
-            <ul>
-                <li>How does economic policy uncertainty comove with stock markets（2021）</li>
-                <li>Preventing crash in stock market: The role of economic policy uncertainty during COVID-19（2020）</li>
-                <li>Monetary Policy, Uncertainty, and Credit Supply（2025）</li>
-                <li>Uncertainty spill-overs: when policy and financial realms overlap（2021）</li>
-                <li>Uncertainty and financial market resilience: Evidence from China（2024）</li>
-                <li>Dynamic Risk in the U.S. Banking System: Sentiment, Policy Shocks, and Spillover Effects（2026）</li>
-            </ul>
-            <blockquote>初筛是 AI 按事先写好的标准标注的，最终由人抽查定稿；改判只需修改 <code>screening_labels.json</code> 后重跑 <code>screen.py</code>。</blockquote>
+            <p>Google Scholar 这一源明显比 arXiv 更贴题——例如「Does Regulatory Uncertainty Increase Credit Supply Volatility? Evidence from Text-Based Analysis and US Lending Data」「In the danger zone! Regulatory uncertainty and voluntary bank capital surpluses」「From uncertainty to banking instability: global evidence」都直接落在本课题的问题上。全部 22 条拟纳入口径见 <a href="library.html">网页版文献库</a>（可按「拟纳入」筛选）。</p>
+            <blockquote>初筛是 AI 按事先写好的标准标注的，最终由人抽查定稿；改判只需修改对应的 <code>screening_labels*.json</code> 后重跑 <code>screen.py</code>。</blockquote>
 
             <h2>检索 skill</h2>
             <p>把脚本封装成可复用 skill <code>my-paper-search</code>：一句话触发，按同一套约定检索、留痕、去重、入库。</p>
@@ -114,24 +110,30 @@ AND (cat:q-fin.GN OR cat:econ.GN OR cat:q-fin.RM)</code></pre>
             <div class="table-wrap"><table>
                 <thead><tr><th>对比项</th><th>arXiv</th><th>Google Scholar</th><th>Web of Science</th></tr></thead>
                 <tbody>
-                    <tr><td>命中数（本次检索式）</td><td>41</td><td>待接入</td><td>待接入</td></tr>
-                    <tr><td>有摘要</td><td>41</td><td>—</td><td>—</td></tr>
-                    <tr><td>有被引数</td><td>0（arXiv 不提供）</td><td>—</td><td>—</td></tr>
-                    <tr><td>主要覆盖</td><td>预印本，经济与量化金融分类</td><td>综合，含灰色文献</td><td>正式期刊（SSCI/SCI）</td></tr>
+                    <tr><td>命中数（本次检索式）</td><td>41</td><td>40</td><td>待接入</td></tr>
+                    <tr><td>有摘要</td><td>41 / 41</td><td>0 / 40（SerpAPI 只给片段）</td><td>—</td></tr>
+                    <tr><td>有被引数</td><td>0（不提供）</td><td>23 / 40</td><td>—</td></tr>
+                    <tr><td>有 DOI</td><td>少量（预印本多无 DOI）</td><td>0（需再查一次 DOI 解析）</td><td>—</td></tr>
+                    <tr><td>主要覆盖</td><td>预印本，经济与量化金融分类</td><td>综合，含期刊与灰色文献</td><td>正式期刊（SSCI/SCI）</td></tr>
+                    <tr><td>本课题适配度</td><td>低（主题偏薄）</td><td>高（金融监管文献多）</td><td>待评估</td></tr>
                 </tbody>
             </table></div>
 
             <h2>附件</h2>
             <ul class="files">
-                <li><a href="library.html">文献库（网页版）</a>　41 条，可按判定筛选、展开摘要、点标题跳原文</li>
+                <li><a href="library.html">文献库（网页版）</a>　81 条，可按判定筛选、展开摘要、点标题跳原文</li>
                 <li><a href="skill/my-paper-search.html">检索 skill 说明</a>　my-paper-search 的触发场景、用法与边界</li>
-                <li><a href="data/screened.csv">screened.csv</a>　初筛标注后的原始数据（含判定与理由）</li>
-                <li><a href="data/arxiv_results.csv">arxiv_results.csv</a>　arXiv 检索原始结果（41 条，含留痕列）</li>
-                <li><a href="data/screening_labels.json">screening_labels.json</a>　逐条判定的原始记录</li>
-                <li><a href="data/queries/arxiv.txt">arxiv.txt</a>　实际使用的 arXiv 检索式</li>
-                <li><a href="scripts/arxiv_search.py">arxiv_search.py</a>　arXiv 检索脚本</li>
-                <li><a href="scripts/screen.py">screen.py</a>　合并初筛标注的脚本</li>
-                <li><a href="scripts/render_library.py">render_library.py</a>　由 CSV 生成文献库页面的脚本</li>
+                <li><a href="data/screened.csv">screened.csv</a>　初筛后的合并文献库（81 条，含判定与理由）</li>
+                <li><a href="data/merged_results.csv">merged_results.csv</a>　两源合并去重后的原始结果</li>
+                <li><a href="data/arxiv_results.csv">arxiv_results.csv</a>　arXiv 检索原始结果（41 条）</li>
+                <li><a href="data/scholar_results.csv">scholar_results.csv</a>　Google Scholar 检索原始结果（40 条）</li>
+                <li><a href="data/screening_labels.json">screening_labels.json</a>　arXiv 的逐条判定</li>
+                <li><a href="data/screening_labels_scholar.json">screening_labels_scholar.json</a>　Google Scholar 的逐条判定</li>
+                <li><a href="data/queries/arxiv.txt">arxiv.txt</a> / <a href="data/queries/scholar.txt">scholar.txt</a>　两源实际使用的检索式</li>
+                <li><a href="scripts/arxiv_search.py">arxiv_search.py</a> / <a href="scripts/scholar_search.py">scholar_search.py</a>　两个源客户端</li>
+                <li><a href="scripts/merge_results.py">merge_results.py</a>　多源合并去重</li>
+                <li><a href="scripts/screen.py">screen.py</a>　合并初筛标注</li>
+                <li><a href="scripts/render_library.py">render_library.py</a>　由 CSV 生成文献库页面</li>
                 <li><a href="scripts/zotero_import.py">zotero_import.py</a>　检索结果导入 Zotero 的脚本</li>
                 <li><a href="skill/my-paper-search/SKILL.md">SKILL.md</a>　skill 源文件</li>
             </ul>

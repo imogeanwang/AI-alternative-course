@@ -19,25 +19,31 @@ from collections import Counter
 from pathlib import Path
 
 DEFAULT_OUT = Path(__file__).resolve().parent.parent / "data" / "screened.csv"
-KEEP = ["query", "source", "retrieved_at", "title", "authors", "year", "arxiv_id",
-        "doi", "url", "abstract", "label", "reason"]
+KEEP = ["key", "sources", "source", "query", "retrieved_at", "title", "authors", "year",
+        "doi", "arxiv_id", "url", "abstract", "venue", "cited_by", "label", "reason"]
 
 
 def main():
     ap = argparse.ArgumentParser(description="合并初筛标注")
-    ap.add_argument("--csv", required=True, help="原始检索结果 CSV")
-    ap.add_argument("--labels", required=True, help="标注 JSON（arxiv_id -> label/reason）")
+    ap.add_argument("--csv", required=True, help="原始检索结果 CSV（单源或已合并）")
+    ap.add_argument("--labels", required=True, nargs="+",
+                    help="标注 JSON（key 或 arxiv_id -> label/reason），可给多个，后给的覆盖先给的")
     ap.add_argument("--out", default=str(DEFAULT_OUT), help="输出 screened.csv")
     args = ap.parse_args()
 
-    labels = json.loads(Path(args.labels).read_text(encoding="utf-8"))
+    labels = {}
+    for path in args.labels:
+        labels.update(json.loads(Path(path).read_text(encoding="utf-8")))
     with open(args.csv, encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
 
     out_rows = []
     for row in rows:
-        key = (row.get("arxiv_id") or "").strip()
-        mark = labels.get(key)
+        key = (row.get("key") or "").strip()
+        aid = (row.get("arxiv_id") or "").strip()
+        # 兼容三种写法：合并后的 key（arxiv:xxx）、裸 arXiv ID、DOI/题名键
+        candidates = [key, aid, key.split(":", 1)[-1] if ":" in key else ""]
+        mark = next((labels[c] for c in candidates if c and c in labels), None)
         if mark is None:
             mark = {"label": "待定", "reason": "未标注（请人工补判）"}
         out_rows.append({**row, **mark})
