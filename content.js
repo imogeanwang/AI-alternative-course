@@ -30,7 +30,7 @@ const PHASES = [
                     { text: "六步验收报告", url: "deliverables/w01/index.html" },
                     { text: "AGENTS.md", url: "deliverables/w01/index.html#agents" },
                 ],
-                reflect: "",
+                reflect: "环境验收最难的其实不是装软件，而是让「脚本认可的版本」和「我实际在用的版本」都站得住：课程要求 3.13、我装的是 3.15，最后选择在卡片上如实标注版本，而不是改脚本骗过检查。另一个收获是工具要能被验证——把自己的助手加进检测清单，比临时装一个课程示范的工具更贴近真实工作流。",
             },
             {
                 no: "W2", title: "文献检索 — 检索工具与策略", status: "done",
@@ -40,7 +40,7 @@ const PHASES = [
                     { text: "原始文献库（172 条）", url: "deliverables/w02/library.html" },
                     { text: "多源检索 skill", url: "deliverables/w02/skill/my-paper-search.html" },
                 ],
-                reflect: "",
+                reflect: "四源检索让我发现 NBER 和 arXiv 根本不问同一个问题：arXiv 关心方法，NBER 关心监管做了什么，Google Scholar 才接近我关心的那个问题。172 条里只留 29 篇，删掉的远多于留下的——这比「找到多少篇」更能说明检索策略是否有效。",
             },
             {
                 no: "W3", title: "文献综述 — RAG 知识库 + AI 综述", status: "done",
