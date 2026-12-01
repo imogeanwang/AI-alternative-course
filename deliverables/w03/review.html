@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>综述初稿 — 人工智能大模型应用课程作业</title>
+    <title>综述二稿 — 人工智能大模型应用课程作业</title>
     <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png?v=2">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
     <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
@@ -13,88 +13,137 @@
     <main id="app">
         <header class="page-head bleed">
             <div class="eyebrow">W3 · 文献综述</div>
-            <h1 class="page-title">综述初稿</h1>
-            <p class="page-subtitle">监管不确定性、银行行为与市场结果：一个结构化的文献速览</p>
+            <h1 class="page-title">综述二稿</h1>
+            <p class="page-subtitle">监管不确定性、银行行为与市场结果：四源证据的地图</p>
         </header>
 
         <article class="doc">
             <a class="back" href="../../journey.html#w3">← 返回项目之旅</a>
 
-            <h2>怎么做出来的</h2>
-            <p>用自己设计的 <code>review-gen</code> skill，按「检索 → 筛选 → 提取 → 组织 → 生成 → 审查」六步推进。其中三个是人工闸口，AI 到闸口必须停下等裁决：</p>
+            <h2>这一版和上一版的区别</h2>
+            <p>一稿只用了 arXiv 的 6 篇。W2 补齐三源后（Google Scholar、Web of Science、NBER），证据池扩到 <b>29 篇</b>，这一版按新池重写，并分节标注了哪些结论来自摘要、哪些只能来自题名。</p>
+            <div class="table-wrap"><table>
+                <thead><tr><th>项</th><th>一稿</th><th>二稿</th></tr></thead>
+                <tbody>
+                    <tr><td>来源</td><td>arXiv 单源</td><td>arXiv + Google Scholar + Web of Science + NBER</td></tr>
+                    <tr><td>合并检索</td><td>41 条</td><td>172 条（去重后）</td></tr>
+                    <tr><td>拟纳入</td><td>6 篇</td><td>29 篇</td></tr>
+                    <tr><td>有摘要</td><td>6 / 6</td><td>18 / 29（其余 11 篇为「题名级证据」）</td></tr>
+                </tbody>
+            </table></div>
+
+            <h2>闸口状态</h2>
             <div class="table-wrap"><table>
                 <thead><tr><th>闸口</th><th>要裁决什么</th><th>状态</th></tr></thead>
                 <tbody>
-                    <tr><td>G-纳入</td><td>6 篇拟纳入的文献池对不对、缺哪个分支</td><td>沿用 W2 初筛，待你抽查</td></tr>
-                    <tr><td>G-大纲</td><td>机制链（A）还是方法链（B）</td><td><b>待裁决</b>，AI 推荐 A</td></tr>
-                    <tr><td>G-引用</td><td>抽 3 条引用回原文核对</td><td>3 条全部成立</td></tr>
-                    <tr><td>G-终审</td><td>接受初稿，还是按 5 条建议再改一轮</td><td><b>待裁决</b></td></tr>
+                    <tr><td>G-纳入</td><td>29 篇的池子对不对、缺哪个分支</td><td>已按 29 篇重写，<b>待你抽查</b></td></tr>
+                    <tr><td>G-大纲</td><td>机制链（A）还是按结果变量组织（B）</td><td><b>待裁决</b>，AI 推荐 A</td></tr>
+                    <tr><td>G-引用</td><td>抽 3 条回原文核对</td><td>3 条全部成立</td></tr>
+                    <tr><td>G-终审</td><td>接受，还是按 5 条建议再改</td><td><b>待裁决</b></td></tr>
                 </tbody>
             </table></div>
-            <blockquote>这一页是初稿，不是终稿：两个待裁决的闸口还没走完，所以正文按推荐的大纲 A 先写出来给你看，裁决后再定稿。</blockquote>
 
-            <h2>证据池（6 篇）</h2>
+            <h2>证据池分布</h2>
             <div class="table-wrap"><table>
-                <thead><tr><th>年份</th><th>作者</th><th>标题</th></tr></thead>
+                <thead><tr><th>来源</th><th>检索命中</th><th>拟纳入</th></tr></thead>
                 <tbody>
-                    <tr><td>2021</td><td>Shao, Yang, Zhou</td><td>How does economic policy uncertainty comove with stock markets</td></tr>
-                    <tr><td>2020</td><td>Dai, Xiong, Liu, Huynh, Sun</td><td>Preventing crash in stock market: The role of economic policy uncertainty during COVID-19</td></tr>
-                    <tr><td>2025</td><td>Vansteenberghe</td><td>Monetary Policy, Uncertainty, and Credit Supply</td></tr>
-                    <tr><td>2021</td><td>Bacchiocchi, Dragomirescu-Gaina</td><td>Uncertainty spill-overs: when policy and financial realms overlap</td></tr>
-                    <tr><td>2024</td><td>Wei, Jiang, Zhou</td><td>Uncertainty and financial market resilience: Evidence from China</td></tr>
-                    <tr><td>2026</td><td>Wang, Huang, Sua, Ortiz, Roan, Alidaee</td><td>Dynamic Risk in the U.S. Banking System</td></tr>
+                    <tr><td>arXiv</td><td>41</td><td>6</td></tr>
+                    <tr><td>Google Scholar</td><td>40</td><td>16</td></tr>
+                    <tr><td>Web of Science</td><td>48</td><td>7</td></tr>
+                    <tr><td>NBER</td><td>43</td><td>0</td></tr>
                 </tbody>
             </table></div>
+            <p>NBER 一条都没纳入：它的 43 篇里 15 篇是「银行监管的影响」类研究（Basel Endgame、最优银行监管、跨境审慎政策溢出），精确短语「regulatory uncertainty」全库仅 3 条。这不是检索没做好，而是 NBER 的问题意识不同——它关心监管<strong>做了什么</strong>，不太关心监管<strong>会怎么变</strong>。</p>
 
-            <blockquote>W2 后来补齐了三源（arXiv + Google Scholar + Web of Science，2026-11-30），合并去重后拟纳入从 6 篇增至 29 篇。本初稿写于首轮 6 篇证据池，因此这一版是「arXiv 单源」的版本；G-纳入 会在补入 Scholar 与 WoS 文献后重开，届时按新池重写。</blockquote>
+            <details>
+                <summary>29 篇证据池清单（点开）</summary>
+                <div class="table-wrap"><table>
+                    <thead><tr><th>#</th><th>年份</th><th>来源</th><th>标题</th></tr></thead>
+                    <tbody>
+                        <tr><td>3</td><td>2025</td><td>arXiv</td><td>Monetary Policy, Uncertainty, and Credit Supply</td></tr>
+                        <tr><td>4</td><td>2021</td><td>arXiv</td><td>Uncertainty spill-overs: when policy and financial realms overlap</td></tr>
+                        <tr><td>14</td><td>2026</td><td>Scholar</td><td>Regulatory Uncertainty: Asset Allocation and Asset Pricing</td></tr>
+                        <tr><td>7</td><td>2015</td><td>Scholar</td><td>The role of regulatory credibility in effective bank regulation</td></tr>
+                        <tr><td>29</td><td>2020</td><td>WoS</td><td>The impact of financial regulation policy uncertainty on bank profits and risk</td></tr>
+                        <tr><td>21</td><td>2016</td><td>Scholar</td><td>Responding to regulatory uncertainty: Evidence from Basel III</td></tr>
+                        <tr><td>18</td><td>2025</td><td>Scholar</td><td>Does Regulatory Uncertainty Increase Credit Supply Volatility?</td></tr>
+                        <tr><td>24</td><td>2016</td><td>WoS</td><td>Lending on hold: Regulatory uncertainty and bank lending standards</td></tr>
+                        <tr><td>9</td><td>2026</td><td>Scholar</td><td>When Banks Face Uncertainty: Credit Allocation, Risk-Taking, and Financial Resilience</td></tr>
+                        <tr><td>17</td><td>2019</td><td>Scholar</td><td>In the danger zone! Regulatory uncertainty and voluntary bank capital surpluses</td></tr>
+                        <tr><td>28</td><td>2021</td><td>WoS</td><td>Disproportionate costs of uncertainty: Small bank hedging and Dodd-Frank</td></tr>
+                        <tr><td>23</td><td>2024</td><td>WoS</td><td>Is the mispricing of bank earnings related to financial regulation uncertainty?</td></tr>
+                        <tr><td>26</td><td>2025</td><td>WoS</td><td>Compliance Risk and Regulatory Uncertainty in Taiwan</td></tr>
+                        <tr><td>27</td><td>2018</td><td>WoS</td><td>Uncovering the impact of regulatory uncertainty on credit spreads</td></tr>
+                        <tr><td>25</td><td>2025</td><td>WoS</td><td>Regulatory uncertainty and TARP</td></tr>
+                        <tr><td>1</td><td>2021</td><td>arXiv</td><td>How does economic policy uncertainty comove with stock markets</td></tr>
+                        <tr><td>2</td><td>2020</td><td>arXiv</td><td>Preventing crash in stock market: EPU during COVID-19</td></tr>
+                        <tr><td>5</td><td>2024</td><td>arXiv</td><td>Uncertainty and financial market resilience: Evidence from China</td></tr>
+                        <tr><td>6</td><td>2026</td><td>arXiv</td><td>Dynamic Risk in the U.S. Banking System</td></tr>
+                        <tr><td>15</td><td>2026</td><td>Scholar</td><td>Host country political uncertainty and risk in Chinese state-owned commercial banks</td></tr>
+                        <tr><td>8</td><td>2025</td><td>Scholar</td><td>Economic Policy Uncertainty and the Firm-Bank Nexus</td></tr>
+                        <tr><td>10</td><td>2026</td><td>Scholar</td><td>From uncertainty to banking instability: global evidence</td></tr>
+                        <tr><td>11</td><td>—</td><td>Scholar</td><td>How does economic policy uncertainty affect US banks? OTC vs organized</td></tr>
+                        <tr><td>12</td><td>2026</td><td>Scholar</td><td>The role of uncertainty, regulatory and economic environment and quantitative tightening</td></tr>
+                        <tr><td>13</td><td>2017</td><td>Scholar</td><td>Regulatory complexity and policy uncertainty: headwinds of our own making</td></tr>
+                        <tr><td>16</td><td>2026</td><td>Scholar</td><td>Volatility dynamics under political and regulatory uncertainty</td></tr>
+                        <tr><td>19</td><td>2024</td><td>Scholar</td><td>Uncertainty and the transmission of monetary policy via bank liquidity creation</td></tr>
+                        <tr><td>20</td><td>2023</td><td>Scholar</td><td>Does economic policy uncertainty affect bank profitability?</td></tr>
+                        <tr><td>22</td><td>2026</td><td>Scholar</td><td>Bank Regulation, Bail-In, Capital and Valuation Under Uncertainty</td></tr>
+                    </tbody>
+                </table></div>
+            </details>
 
             <h2>1　引言</h2>
-            <p>金融监管的变化本身就是一种不确定性来源：规则修订、检查节奏、资本与流动性要求、处置框架的调整，都会改变银行对未来的判断。现有文献大多用经济政策不确定性（EPU）作为统一代理，讨论其对资产价格与实体经济的冲击，但很少把「监管」这一维度单独拎出来，也很少同时观察银行个体行为与市场层面结果。本速览按「测量 → 银行渠道 → 溢出 → 市场结果 → 缺口」的机制链整理六篇文献，目的是定位本课题可以站进去的位置。</p>
+            <p>监管变化本身就是不确定性来源：规则怎么设计、什么时候落地、怎么解释、执行到什么程度，都会改变银行对未来的判断。这类不确定性与一般的经济政策不确定性（EPU）不同——后者关心财政、货币、贸易政策的整体摇摆，前者专门针对「规则本身」。本速览按「概念与测量 → 银行行为 → 市场结果 → 溢出 → 缺口」组织，目的是给本课题定位。</p>
 
-            <h2>2　测量：先能分开，才谈得上测准</h2>
-            <p>不确定性的测量有两条思路：一是用文本频率构造指数，优点是跨国可比，缺点是难以区分不确定性的来源；二是用模型或文本方法重新估计指数。就本课题而言，更关键的不是指数精度，而是<b>能否把不同来源分开</b>。Bacchiocchi 与 Dragomirescu-Gaina（2021）用幅度限制识别多国 global VAR，把政策不确定性与金融不确定性作为两类冲击分离出来，并发现两类冲击的跨境溢出特征不同。这说明「来源可分离」在方法上是成立的，也就为单独刻画监管不确定性留出了空间。</p>
+            <h2>2　概念与测量：先把「监管」从「政策」里分出来</h2>
+            <p>近两年最直接的努力是把概念讲清楚。有工作论文把监管不确定性定义为「关于监管的设计、时点、实施、解释与执行的不确定性，它直接改变现金流、可行行动、制度约束与市场预期」，并据此建立资产配置与资产定价框架（《Regulatory Uncertainty: Asset Allocation and Asset Pricing》）。</p>
+            <p>另一条线是「可信度」：以受监管的布朗运动建模的研究表明，当监管干预可信且成本足够低时，银行体系的波动可以显著下降而不损失生产率（《The role of regulatory credibility in effective bank regulation》）。这提示：监管不确定性的对立面不是「没有监管」，而是「监管可预期」。</p>
+            <p>测量上有三条路：现成指数（Baker 等的 FRPU 指数 + 4,760 家银行的 call reports，《The impact of financial regulation policy uncertainty on bank profits and risk》）、事件窗口（巴塞尔 III 从讨论到实施跨越数年，《Responding to regulatory uncertainty: Evidence from Basel III》）、文本度量（用文本构造监管不确定性再用美国贷款数据检验，《Does Regulatory Uncertainty Increase Credit Supply Volatility?》——题名级证据，摘要不可得）。第三条与本课题拟采用的年报与监管文件文本分析最接近。</p>
 
-            <h2>3　银行渠道：不确定性经由银行的信念与定价进入信贷条件</h2>
-            <p>Vansteenberghe（2025）把银行对通胀的主观预测分歧引入 Monti-Klein 垄断银行模型，并用法国 AnaCredit 贷款级数据估计。结果显示：主观不确定性上升与信念不对称都会推高平均放款利率、并使利率分布右偏，对融资约束企业的影响更大；指标从 25 分位升到 75 分位，平均借款成本上升超过 10 个基点，约合非金融企业每年多付 5 亿欧元。值得注意的是，银行之间的<b>预测分歧</b>（disagreement）影响较弱，起作用的更多是单个银行自身的主观不确定性与不对称。这提示：不确定性不是抽象的「坏消息」，而是通过银行的信念、风险厌恶与定价行为进入信贷条件。</p>
+            <h2>3　银行行为：先变定价与配给，再变资本与对冲</h2>
+            <p><b>信贷端</b>：法国 AnaCredit 贷款级数据发现，银行对通胀的主观预测分歧与信念不对称会推高平均放款利率、使分布右偏，对融资约束企业影响更大；p25→p75 平均借款成本升逾 10 个基点，约合每年多付 5 亿欧元（《Monetary Policy, Uncertainty, and Credit Supply》）。监管不确定性对放款标准的直接影响也有专门证据（《Lending on hold》，题名级）。一篇综述性框架把机制归为四类：等待的期权价值、对不确定性敏感的贷款定价与配给、预防性资产负债表管理、制度条件下的风险承担（《When Banks Face Uncertainty》）。</p>
+            <p><b>资本与对冲</b>：监管不确定性会推高银行自愿资本缓冲（《In the danger zone!》，题名级）；巴塞尔 III 的证据显示银行在规则仍在讨论时就游说并调整业务模式与报表（《Responding to regulatory uncertainty》）；Dodd-Frank 时期风险权重长期未定，限制了小银行的利率对冲——不确定性成本移除后，小银行对冲增加 97%–120%，抵押贷款证券化收入增加 65.2%（《Disproportionate costs of uncertainty》）。</p>
 
-            <h2>4　溢出：不确定性的空间维度</h2>
-            <p>两篇文献从不同层次刻画溢出的空间结构。Bacchiocchi 与 Dragomirescu-Gaina（2021）发现国内不确定性冲击跨境后会形成新的放大机制，且欧洲央行对金融不确定性的反应更强但更不持久、对政策不确定性反而更主动。Wang 等（2026）则把镜头拉到银行个体：2023 年美国银行业危机中，风险并未沿直接的资产负债关联传导，而是沿「业务模式感知相似性」传导——SVB、FRC、WAL 是主要净发出方，被视作同类的银行成为显著净接收方，且溢出被 VIX 与 EPU 显著放大。两篇合起来说明：不确定性冲击的空间维度（跨境、跨行）与时间维度同样重要。</p>
+            <h2>4　市场结果：成本上升与下行风险</h2>
+            <p>三国比较发现领先滞后关系并不一致：中国 EPU 驱动股市，英美则股市领先，且关系对极端事件敏感（《How does economic policy uncertainty comove with stock markets》）。EPU 上升显著推高美国股市崩盘风险，疫情后更强（《Preventing crash in stock market》）。换成金融市场韧性后，中国市场的韧性呈事件驱动特征，外汇市场是主要溢出源，地缘政治与经贸政策不确定性负向显著（《Uncertainty and financial market resilience》）。</p>
+            <p>定价与信息层面：监管过程的不确定性加剧投资者意见分歧，延迟银行盈余公告的股价反应，表现为盈余错误定价（《Is the mispricing of bank earnings…》）；台湾的四个案例则显示，监管不确定性与合规风险的成本可能远超「满足监管要求」本身（《Compliance Risk and Regulatory Uncertainty in Taiwan》）。</p>
 
-            <h2>5　市场结果：方向一致，结构各异</h2>
-            <p>三篇文献都指向「不确定性上升对应更高的下行风险」，但传导方向与市场结构有关。Shao 等（2021）用对称热最优路径方法发现：中国的 EPU 驱动股市，英国与美国则是股市领先，且领先滞后关系对极端事件反应显著。Dai 等（2020）用 GARCH-S 估计日度偏度作为崩盘风险代理，发现 EPU 上升显著推高美国股市崩盘风险，疫情暴发后这一关系更强。Wei 等（2024）把结果变量换成金融市场韧性，发现中国金融市场韧性呈事件驱动特征，外汇市场是溢出的主要发出方，地缘政治风险、经济与贸易政策不确定性、中美关系紧张对总体韧性有显著负向影响，而气候政策不确定性的作用较弱。三篇的差异提醒：同一类不确定性在不同市场结构下的「谁领先、谁承压」并不相同。</p>
+            <h2>5　溢出：跨境与跨行</h2>
+            <p>欧洲的证据把政策不确定性与金融不确定性分开识别，发现两类冲击都有显著跨境溢出，国内冲击跨境后还会出现新的放大机制（《Uncertainty spill-overs》）。银行体系内部更像「信息传染」：2023 年美国银行业危机中，风险沿「业务模式感知相似性」传导，SVB、FRC、WAL 是主要净发出方，溢出被 VIX 与 EPU 放大（《Dynamic Risk in the U.S. Banking System》）。跨境层面还有中资银行海外分支的证据：东道国政治不确定性影响风险暴露，双边关系起调节作用（《Host country political uncertainty…》）。</p>
 
-            <h2>6　缺口：本课题可以站的位置</h2>
+            <h2>6　缺口</h2>
             <ol>
-                <li><b>监管维度没有被单独测量</b>。现有指数把财政、货币、贸易、监管混在一起；要回答「监管不确定性」的问题，需要用监管官方文件与银行年报做文本，把这一来源抽出来。</li>
-                <li><b>跨国银行个体证据稀缺</b>。现有银行渠道研究多为单一国家（法国贷款级数据）或单一事件窗口（2023 年美国银行业危机），缺少跨国银行面板。</li>
-                <li><b>市场影响力（market power）维度基本缺席</b>。现有结果变量集中在波动、崩盘风险、韧性与信贷价格，竞争与市场势力没有被直接检验。</li>
-                <li><b>识别仍是难点</b>。政策与金融不确定性高度重叠，需要外生冲击或高频识别策略来分离。</li>
+                <li><b>监管维度的测量仍靠现成指数或事件窗口</b>。FRPU 把「监管」混在一篮子政策里；文本度量还没做成跨国可比的常规工具。</li>
+                <li><b>跨国银行个体证据稀缺</b>。现有证据分散在法国贷款数据、越南银行面板、台湾案例、美国 call reports 与事件窗口，缺跨国银行面板。</li>
+                <li><b>市场影响力几乎没被作为结果变量</b>。已有结果变量集中在波动、崩盘、韧性、利差、利润与合规成本。</li>
+                <li><b>识别仍难</b>。监管、政策、金融三类不确定性高度重叠，需要外生冲击、高频识别或文本来源拆分。</li>
             </ol>
-            <p>本课题拟用各国银行间数据、银行年报文本与各国监管官方文件文本，正是针对缺口 1 与 2；把市场影响力纳入结果变量，则对应缺口 3。</p>
+            <p>本课题拟用各国银行间数据、银行年报文本与各国监管官方文件文本，正对缺口 1、2；把市场影响力纳入结果变量，对缺口 3。</p>
 
-            <h2>审查意见（G-终审的输入）</h2>
+            <h2>审查意见</h2>
             <div class="table-wrap"><table>
                 <thead><tr><th>准则</th><th>分数</th><th>依据</th></tr></thead>
                 <tbody>
-                    <tr><td>完整性</td><td>3</td><td>四段都覆盖，但测量一节只靠一篇文献撑；「监管」与「通胀预期」之间缺过渡</td></tr>
-                    <tr><td>透明性</td><td>4</td><td>检索式、41 条初筛、6 篇纳入都可回溯，但「为什么只留 6 篇」还可以更明确</td></tr>
-                    <tr><td>清晰性</td><td>4</td><td>按机制链推进，不是逐篇罗列；第 4、5 节之间少一句衔接</td></tr>
-                    <tr><td>贡献性</td><td>3</td><td>四个缺口清楚，但缺口与研究设计的对应还偏概括</td></tr>
+                    <tr><td>完整性</td><td>4</td><td>五段都有证据；仍缺「市场影响力」一支，但已作为缺口写清</td></tr>
+                    <tr><td>透明性</td><td>4</td><td>四源、172→29 的筛选链条可回溯；题名级证据有标注</td></tr>
+                    <tr><td>清晰性</td><td>5</td><td>机制链推进，测量与行为两节分工明确</td></tr>
+                    <tr><td>贡献性</td><td>4</td><td>四个缺口具体，与数据与文本方案对应</td></tr>
                 </tbody>
             </table></div>
-            <p>修改建议：①第 2 节补「证据池内没有专门测监管不确定性的文献」的限定；②第 3 节交代「通胀预期不确定性 → 监管不确定性」的跳跃；③第 4 节末补溢出到市场结果的衔接；④第 5 节补样本期限定；⑤第 6 节缺口 3 补一个可观测的结果变量（如 Lerner 指数、HHI、贷款利差）。</p>
+            <p>改进建议：①§2 补三条测量路线的可比性对比；②§3 强调「提案期 vs 实施期」；③§4 把利润与风险分开写；④§5 补溢出到市场结果的衔接；⑤§6 缺口 3 给出可观测变量（Lerner 指数、HHI、贷款利差）。</p>
 
             <h2>附件</h2>
             <ul class="files">
-                <li><a href="review/01_pool.md">01_pool.md</a>　文献池（6 纳入 / 9 待定 / 26 排除）</li>
-                <li><a href="review/02_notes.md">02_notes.md</a>　6 篇逐篇提取笔记</li>
+                <li><a href="review/01_pool.md">01_pool.md</a>　29 篇证据池与摘要可得性</li>
+                <li><a href="review/02_notes.md">02_notes.md</a>　18 篇有摘要的提取笔记</li>
                 <li><a href="review/03_outline.md">03_outline.md</a>　两个候选大纲与推荐</li>
-                <li><a href="review/04_draft.md">04_draft.md</a>　五节草稿（markdown 源）</li>
-                <li><a href="review/05_review.md">05_review.md</a>　四准则审查与修改建议</li>
+                <li><a href="review/04_draft.md">04_draft.md</a>　六节草稿（markdown 源）</li>
+                <li><a href="review/05_review.md">05_review.md</a>　四准则审查与建议</li>
                 <li><a href="review/memory/decisions.md">decisions.md</a>　闸口决策记录</li>
-                <li><a href="review/PROGRESS.md">PROGRESS.md</a>　各阶段状态与下一步</li>
-                <li><a href="skill/review-gen.html">review-gen skill 说明</a>　六步流程、三个闸口与写作纪律</li>
-                <li><a href="skill/review-gen/SKILL.md">review-gen/SKILL.md</a>　skill 定义源文件</li>
+                <li><a href="review/PROGRESS.md">PROGRESS.md</a>　阶段状态</li>
+                <li><a href="data/abstracts.json">abstracts.json</a>　29 篇的摘要可得性记录</li>
+                <li><a href="skill/review-gen.html">review-gen skill 说明</a>　流程与闸口设计</li>
             </ul>
         </article>
     </main>

@@ -1,0 +1,263 @@
+{
+  "doi:10.1016/j.physa.2022.127745": {
+    "title": "How does economic policy uncertainty comove with stock markets: New evidence from symmetric thermal optimal path method",
+    "year": "2021",
+    "sources": "arxiv",
+    "doi": "10.1016/j.physa.2022.127745",
+    "abstract": "We revisit the dynamic relationship between domestic economic policy uncertainty and stock markets using the symmetric thermal optimal path (TOPS) method. We observe different interaction patterns in emerging and developed markets. Economic policy uncertainty drives the stock market in China, while stock markets play a leading role in the UK and the US. Meanwhile, the lead-lag relationship of the three countries reacts significantly to extreme events. Our findings have important implications for investors and policy makers.",
+    "abstract_from": "source",
+    "cited_by": ""
+  },
+  "doi:10.1186/s40854-021-00248-y": {
+    "title": "Preventing crash in stock market: The role of economic policy uncertainty during COVID-19",
+    "year": "2020",
+    "sources": "arxiv",
+    "doi": "10.1186/s40854-021-00248-y",
+    "abstract": "This paper investigates the impact of economic policy uncertainty (EPU) on the crash risk of US stock market during the COVID-19 pandemic. To this end, we use the GARCH-S (GARCH with skewness) model to estimate daily skewness as a proxy for the stock market crash risk. The empirical results show the significantly negative correlation between EPU and stock market crash risk, indicating the aggravation of EPU increase the crash risk. Moreover, the negative correlation gets stronger after the global COVID-19 outbreak, which shows the crash risk of the US stock market will be more affected by EPU during the pandemic.",
+    "abstract_from": "source",
+    "cited_by": ""
+  },
+  "arxiv:2512.12255v1": {
+    "title": "Monetary Policy, Uncertainty, and Credit Supply",
+    "year": "2025",
+    "sources": "arxiv",
+    "doi": "",
+    "abstract": "This paper investigates how dispersion in banks' subjective inflation forecasts is a channel of the transmission of monetary policy to credit supply. We extend the Monti-Klein model of monopolistic banking by incorporating risk aversion, subjective beliefs, and ambiguity aversion. The model predicts that greater inflation uncertainty or asymmetry in beliefs raises equilibrium loan rates and amplifies credit rationing. Using AnaCredit loan-level data for France, we estimate finite-mixture density regressions that allow for latent heterogeneity in loan pricing. Empirically, we find that higher subjective uncertainty and asymmetry both increase average lending rates and skew their distribution, disproportionately affecting financially constrained firms in the right tail. Quantitatively, moving from the 25th to the 75th percentile of our indicators raises average borrowing costs by more than 10 basis points, which translates into roughly 0.5 billion euros of additional annual interest expenses for non-financial corporations. By contrast, forecast disagreement has a weaker and less systematic effect. Taken together, these results show that uncertainty and asymmetry in inflation expectations are independent and powerful drivers of credit conditions, underscoring their importance for understanding monetary policy transmission through the banking sector.",
+    "abstract_from": "source",
+    "cited_by": ""
+  },
+  "arxiv:2102.06404v1": {
+    "title": "Uncertainty spill-overs: when policy and financial realms overlap",
+    "year": "2021",
+    "sources": "arxiv",
+    "doi": "",
+    "abstract": "No matter its source, financial- or policy-related, uncertainty can feed onto itself, inflicting the real economic sector, altering expectations and behaviours, and leading to identification challenges in empirical applications. The strong intertwining between policy and financial realms prevailing in Europe, and in Euro Area in particular, might complicate the problem and create amplification mechanisms difficult to pin down. To reveal the complex transmission of country-specific uncertainty shocks in a multi-country setting, and to properly account for cross-country interdependencies, we employ a global VAR specification for which we adapt an identification approach based on magnitude restrictions. Once we separate policy uncertainty from financial uncertainty shocks, we find evidence of important cross-border uncertainty spill-overs. We also uncover a new amplification mechanism for domestic uncertainty shocks, whose true nature becomes more blurred once they cross the national boundaries and spill over to other countries. With respect to ECB policy reactions, we reveal stronger but less persistent responses to financial uncertainty shocks compared to policy uncertainty shocks. This points to ECB adopting a more (passive or) accommodative stance towards the former, but a more pro-active stance towards the latter shocks, possibly as an attempt to tame policy uncertainty spill-overs and prevent the fragmentation of the Euro Area financial markets.",
+    "abstract_from": "source",
+    "cited_by": ""
+  },
+  "arxiv:2409.18422v3": {
+    "title": "Uncertainty and financial market resilience: Evidence from China",
+    "year": "2024",
+    "sources": "arxiv",
+    "doi": "",
+    "abstract": "Financial market resilience reflects the ability of a financial market to withstand external shocks and to recover from them, while its measurement has yet to be standardized. Accordingly, this paper quantifies the adaptability and recoverability of China's total financial market and five key sub-markets as both proxy indicators of their resilience. The results highlight the event-driven nature of China's financial market resilience and reveal a strong correlation between the two indicators, which is more pronounced in the stock and bond markets. Using the Diebold-Yilmaz connectedness approach, we further examine volatility spillovers among resilience of sub-markets and identify the foreign exchange market as a major transmitter of spillovers, whereas the stock and bulk commodity markets primarily act as net recipients of spillovers. Moreover, we analyze the impacts of five China-related uncertainties on financial market resilience. Overall, geopolitical risks, economic and trade policy uncertainty, and U.S.-China tensions exert significant negative impacts on total market resilience, while the effect of climate policy uncertainty remains less pronounced. Importantly, the impacts of different uncertainties exhibit heterogeneity across resilience of sub-markets. Our findings not only enrich the resilience measurement of financial market but also provide new evidence to inform targeted risk management and policy design aimed at strengthening financial system's resilience.",
+    "abstract_from": "source",
+    "cited_by": ""
+  },
+  "arxiv:2601.01783v1": {
+    "title": "Dynamic Risk in the U.S. Banking System: An Analysis of Sentiment, Policy Shocks, and Spillover Effects",
+    "year": "2026",
+    "sources": "arxiv",
+    "doi": "",
+    "abstract": "The 2023 U.S. banking crisis propagated not through direct financial linkages but through a high-frequency, information-based contagion channel. This paper moves beyond exploration analysis to test the \"too-similar-to-fail\" hypothesis, arguing that risk spillovers were driven by perceived similarities in bank business models under acute interest rate pressure. Employing a Time-Varying Parameter Vector Autoregression (TVP-VAR) model with 30-day rolling windows, a method uniquely suited for capturing the rapid network shifts inherent in a panic, we analyze daily stock returns for the four failed institutions and a systematically selected peer group of surviving banks vulnerable to the same risks from March 18, 2022, to March 15, 2023. Our results provide strong evidence for this contagion channel: total system connectedness surged dramatically during the crisis peak, and we identify SIVB, FRC, and WAL as primary net transmitters of risk while their perceived peers became significant net receivers, a key dynamic indicator of systemic vulnerability that cannot be captured by asset-by-asset analysis. We further demonstrate that these spillovers were significantly amplified by market sentiment (as measured by the VIX) and economic policy uncertainty (EPU). By providing a clear conceptual framework and robust empirical validation, our findings confirm the persistence of systemic risks within the banking network and highlight the importance of real-time monitoring in strengthening financial stability.",
+    "abstract_from": "source",
+    "cited_by": ""
+  },
+  "title:the role of regulatory credibility in effective bank regulation": {
+    "title": "The role of regulatory credibility in effective bank regulation",
+    "year": "2015",
+    "sources": "scholar",
+    "doi": "https://doi.org/10.1016/j.jbankfin.2014.03.018",
+    "abstract": "This paper develops a model of regulated Brownian motion with an endogenous profit term to analyze the role of regulatory credibility on the stability and productivity of the banking system. We show that when regulatory intervention is perfect and costless, the volatility of the system can be substantially reduced with no loss of productivity. In fact, perfect credibility can actually reduce the volatility of intrinsically risky banking systems below the volatility of intrinsically less risky systems as banks anticipate intervention and mitigate their investment behaviour accordingly. However, when the credibility of the regime is weakened because of increased uncertainty stemming from regulation, such as random costs or imperfect timing of regulatory intervention, both the stability and productivity of the financial system are impaired. Importantly, we find that in the presence of regulatory costs and imperfect credibility, there is no universal optimal intervention policy rule. The optimal regulatory system depends on the regulator's level of absolute risk aversion.",
+    "abstract_from": "openalex",
+    "cited_by": 20
+  },
+  "title:economic policy uncertainty and the firm bank nexus investment liquidity and bank risk taking under uncertainty": {
+    "title": "Economic Policy Uncertainty and the Firm-Bank Nexus: Investment, Liquidity, and Bank Risk-Taking Under Uncertainty",
+    "year": "2025",
+    "sources": "scholar",
+    "doi": "https://doi.org/10.2139/ssrn.5403852",
+    "abstract": "",
+    "abstract_from": "",
+    "cited_by": 0
+  },
+  "title:when banks face uncertainty credit allocation risk taking and financial resilience": {
+    "title": "When Banks Face Uncertainty: Credit Allocation, Risk-Taking, and Financial Resilience",
+    "year": "2026",
+    "sources": "scholar",
+    "doi": "https://doi.org/10.5281/zenodo.24454730",
+    "abstract": "This paper develops an integrated framework for understanding how uncertainty influences bank credit allocation, risk-taking, and financial resilience. Drawing on theoretical and empirical research on economic policy, macroeconomic, monetary, regulatory, and geopolitical uncertainty, it identifies four interrelated mechanisms: the option value of waiting, uncertainty-sensitive loan pricing and rationing, precautionary balance-sheet management, and institutionally conditioned risk-taking. The literature generally indicates that heightened uncertainty reduces loan approvals and credit growth, raises borrowing costs, delays loan disbursement, and shifts lending toward more transparent borrowers, safer sectors, and less uncertain locations. Banks also respond by increasing liquidity holdings, adjusting funding structures, strengthening capital positions, and modifying provisioning practices. While these measures may enhance individual bank resilience, synchronized credit retrenchment can weaken aggregate resilience by constraining financing for viable firms and reinforcing economic downturns. The relationship between uncertainty and risk-taking is non-linear, reflecting interactions with interest rates, liquidity conditions, capitalization, competition, market power, and prior crisis experience. Cross-country evidence further suggests that regulatory and supervisory frameworks, macroprudential buffers, institutional quality, digitalization, and international diversification influence whether uncertainty is absorbed or transmitted through the banking system. The paper reconciles divergent findings by distinguishing individual bank risk from systemic covariance and static solvency from dynamic intermediation capacity. It highlights the importance of usable capital and liquidity buffers, predictable policy frameworks, and monitoring mechanisms that limit harmful credit reallocation while maintaining lending to viable borrowers.",
+    "abstract_from": "openalex",
+    "cited_by": 0
+  },
+  "title:from uncertainty to banking instability global evidence": {
+    "title": "From uncertainty to banking instability: global evidence",
+    "year": "2026",
+    "sources": "scholar",
+    "doi": "https://doi.org/10.1057/s41261-026-00316-2",
+    "abstract": "",
+    "abstract_from": "",
+    "cited_by": 5
+  },
+  "title:how does economic policy uncertainty affect us banks over the counter versus organized markets": {
+    "title": "How does economic policy uncertainty affect US banks? Over-the-counter versus organized markets",
+    "year": "",
+    "sources": "scholar",
+    "doi": "https://doi.org/10.2139/ssrn.6428112",
+    "abstract": "",
+    "abstract_from": "",
+    "cited_by": 0
+  },
+  "title:the role of uncertainty regulatory and economic environment and quantitative tightening in banks performance": {
+    "title": "The role of uncertainty, regulatory and economic environment and quantitative tightening in banks' performance",
+    "year": "2026",
+    "sources": "scholar",
+    "doi": "https://doi.org/10.1002/ijfe.3128",
+    "abstract": "This study analyses the implications of uncertainty, the regulatory and economic environment, and the monetary policy regime for bank performance. Employing multiple indicators of bank performance and underlying explanatory factors, we used a novel set of empirical approaches including Fixed Effects, Random Effects, Panel Fully Modified Least Squares (FMOLS), Panel Dynamic Least Squares (DOLS), and the Generalised Method of Moments (GMM). Considering the data of both developed (G7) and emerging (E7) economies from 2001 to 2020, our results reveal that uncertainty, leverage, capital adequacy, monetary policy, economic growth, inflation and the exchange rate have significant implications for various aspects of bank performance. We also find significant differences between the developed and developing economies' banking sector performance. In the context of uncertainty, the findings have vital implications for the banking sector in emerging and advanced economies, monetary and prudential policymakers, and stakeholders of financial stability.",
+    "abstract_from": "openalex",
+    "cited_by": 11
+  },
+  "title:regulatory complexity and policy uncertainty headwinds of our own making": {
+    "title": "Regulatory complexity and policy uncertainty: headwinds of our own making",
+    "year": "2017",
+    "sources": "scholar",
+    "doi": "https://doi.org/10.2139/ssrn.2723980",
+    "abstract": "",
+    "abstract_from": "",
+    "cited_by": 69
+  },
+  "title:regulatory uncertainty asset allocation and asset pricing": {
+    "title": "Regulatory Uncertainty: Asset Allocation and Asset Pricing",
+    "year": "2026",
+    "sources": "scholar",
+    "doi": "https://doi.org/10.1007/s41471-026-00257-6",
+    "abstract": "Regulatory uncertainty is a central channel through which policy affects financial decisions. We develop a programmatic conceptual framework for studying regulatory uncertainty in asset allocation and asset pricing. We define regulatory uncertainty as uncertainty about the design, timing, implementation, interpretation, and enforcement of regulations that directly shape cash flows, feasible actions, institutional constraints, and market expectations. This perspective distinguishes regulatory uncertainty from broader economic policy uncertainty by focusing on regulations, regulatory parameters, and enforcement practices rather than on policy uncertainty in general. The framework identifies four main entry points into financial models: cash-flow dynamics, beliefs and learning, regulatory constraints including tax constraints, and intermediary capital and liquidity constraints. It also clarifies when regulatory uncertainty is merely reflected in expected cash flows and when it commands a risk premium. We illustrate the framework in selected domains in which regulatory uncertainty is economically important: financial regulation, climate policy, taxation, and insurance. We thereby provide a common language for connecting theoretical modeling, measurement, and empirical analysis of regulatory uncertainty and for deriving implications for investors, firms, intermediaries, and regulators.",
+    "abstract_from": "openalex",
+    "cited_by": 0
+  },
+  "title:host country political uncertainty and risk in chinese state owned commercial banks the moderating role of bilateral relations": {
+    "title": "Host country political uncertainty and risk in Chinese state-owned commercial banks: the moderating role of bilateral relations",
+    "year": "2026",
+    "sources": "scholar",
+    "doi": "https://doi.org/10.1108/ijoem-02-2025-0229",
+    "abstract": "Purpose The stability of state-owned Chinese commercial banks, as global systemically important banks (G-SIBs), plays a crucial role in maintaining financial stability in developing economies. However, limited research has focused on these banks. This study examines the overseas branches of state-owned Chinese commercial banks, focusing on how political uncertainty in host countries affects their risk exposure and how bilateral political and trade relations influence this relationship. Design/methodology/approach The research is based on data from 47 overseas branches of six major state-owned banks across 22 countries from 2013 to 2022. Panel regression models are used to assess the impact of political uncertainty in host countries on bank risk as well as the moderating effects of bilateral political and trade relations. An instrumental variables approach combined with propensity score matching is applied to address potential endogeneity. Findings The results show that high levels of political uncertainty in host countries raise the risk faced by these banks, but strong bilateral political ties can help reduce this impact. In contrast, close bilateral trade ties tend to amplify the effect, driven by the client-following behaviour of Chinese banks. Research limitations/implications This paper offers a fresh perspective on risk management in multinational banking. It examines how bilateral political and trade relations affect bank risk levels, enhancing understanding of cross-border banking risks. By applying the “relative gains theory”, the study expands the view of how political uncertainty shapes international banking. However, limitations remain. First, limited financial disclosures restrict the scope of risk indicators, making it hard to capture diverse risks. Second, as most overseas branches are state-owned, the sample lacks ownership diversity, limiting comparisons under similar political uncertainty. Practical implications The findings of this paper provide valuable insights for Chinese state-owned commercial banks operating overseas. By understanding the moderating role of bilateral political and trade relations, these banks can enhance their risk management strategies in politically unstable regions. It also helps policymakers and financial institutions to better assess and mitigate the risks associated with political uncertainty in host countries, thereby promoting more stable and efficient international operations. Originality/value First, focusing on state-owned Chinese commercial banks, it explores the impact of political uncertainty in host countries on the risk of state-owned commercial banks, enriching the research on the impact of political uncertainty on the risk of commercial banks. Current research focuses on traditional commercial banks and special types of Islamic banks, while there is a lack of in-depth research on state-owned commercial banks. Second, from the perspective of multinational banks, we analyse the moderating role of bilateral relations between home and host countries in the impact of political uncertainty on bank risk and assess their moderating effects separately.",
+    "abstract_from": "openalex",
+    "cited_by": 3
+  },
+  "title:volatility dynamics under political and regulatory uncertainty investor sentiment and cryptocurrency evidence": {
+    "title": "Volatility dynamics under political and regulatory uncertainty: investor sentiment and cryptocurrency evidence",
+    "year": "2026",
+    "sources": "scholar",
+    "doi": "",
+    "abstract": "",
+    "abstract_from": "",
+    "cited_by": ""
+  },
+  "title:in the dangerzone regulatory uncertainty and voluntary bank capital surpluses": {
+    "title": "In the dangerzone! Regulatory uncertainty and voluntary bank capital surpluses",
+    "year": "2019",
+    "sources": "scholar",
+    "doi": "",
+    "abstract": "",
+    "abstract_from": "",
+    "cited_by": ""
+  },
+  "title:does regulatory uncertainty increase credit supply volatility evidence from text based analysis and us lending data": {
+    "title": "Does Regulatory Uncertainty Increase Credit Supply Volatility? Evidence from Text-Based Analysis and US Lending Data",
+    "year": "2025",
+    "sources": "scholar",
+    "doi": "",
+    "abstract": "",
+    "abstract_from": "",
+    "cited_by": ""
+  },
+  "title:uncertainty and the transmission of monetary policy via bank liquidity creation": {
+    "title": "Uncertainty and the transmission of monetary policy via bank liquidity creation",
+    "year": "2024",
+    "sources": "scholar",
+    "doi": "https://doi.org/10.1108/mf-03-2024-0162",
+    "abstract": "Purpose This paper investigates the moderating role of uncertainty in the impact of monetary policy on bank liquidity creation. Design/methodology/approach Utilizing data from Vietnam spanning 2007–2022, the paper measures uncertainty in the banking industry through the dispersion of shocks to crucial bank-level variables and considers both interest rate- and quantity-based tools of the monetary policy regime. The study regresses economic models using different econometric methods, including the generalized method of moments (GMM) estimator in the main section and the least squares dummy variable corrected (LSDVC) estimator for the robustness check. Findings Monetary expansion enhances banks’ ability to create liquidity, affirming the existence of the bank liquidity creation channel. Further analyses suggest that monetary policy adjustments aimed at regulating bank liquidity creation may be less effective in the presence of higher uncertainty in the banking system. This observation holds for both interest rate- and quantitative-based monetary policy tools, emphasizing the functioning of the monetary policy transmission mechanism through bank liquidity creation and the mitigating effect of uncertainty. Originality/value This study contributes novel insights to the existing literature by presenting the first attempt to explore the dynamics of monetary policy transmission through the bank liquidity creation channel in the context of banking sector uncertainty. Moreover, our contribution extends to examining a multi-tool environment, incorporating both interest rate- and quantitative-based indicators.",
+    "abstract_from": "openalex",
+    "cited_by": 3
+  },
+  "title:does economic policy uncertainty affect bank profitability": {
+    "title": "Does economic policy uncertainty affect bank profitability?",
+    "year": "2023",
+    "sources": "scholar",
+    "doi": "https://doi.org/10.1108/ijmf-04-2022-0177",
+    "abstract": "Purpose Managers are concerned about how the macroeconomic environment affects business profit. Focusing on banks, this study aims to investigate the effect of economic policy uncertainty (EPU) on bank profitability in 22 advanced countries. Design/methodology/approach The study used the panel fixed effect regression methodology to assess the effect of EPU on several measures of bank profitability for 22 advanced countries from 1998 to 2017. The measures of bank profitability are net interest margin, lending-deposit spread, non-interest income (NII) ratio, after-tax return on asset, before-tax return on asset, after-tax return on equity and before-tax return on equity. Findings The findings reveal that high EPU negatively affects bank NII. Real gross domestic product growth rate, nonperforming loans and regulatory capital ratio are negatively related to profitability in times of high EPU. The findings also reveal that high EPU has a positive effect on bank profitability in Asia and the region of the Americas, as these regions witnessed high return on equity in times of high EPU. Practical implications The implication of the findings is that, although EPU has a depressive effect on some indicators of bank profitability, regional characteristics can ameliorate the depressive effects of EPU on bank profitability. Originality/value This study contributes to the literature that examine the economic consequences of EPU on firms. To the best of the authors’ knowledge, this study is among the first to examine how regional characteristics affect the relationship between EPU and bank profitability using cross-country data.",
+    "abstract_from": "openalex",
+    "cited_by": 61
+  },
+  "title:responding to regulatory uncertainty evidence from basel iii": {
+    "title": "Responding to regulatory uncertainty: Evidence from basel iii",
+    "year": "2016",
+    "sources": "scholar",
+    "doi": null,
+    "abstract": "This paper examines how firms respond to proposed regulation. Specifically, we utilize the time period over which banking authorities discussed, adopted, and implemented Basel III to examine how banks responded to the proposed regulatory framework. We find that banks were not only quick to lobby rule makers against the proposal, but that they also simultaneously altered their business models and made strategic financial reporting changes in response to it. We also provide evidence that banks were more likely to make these anticipatory changes when they: 1) benefitted more from signaling an early commitment, or 2) had less uncertainty about whether they would be subjected to the regulation. Taken together, our findings indicate that firms’ incentives lead them to simultaneously respond through multiple channels when faced with regulatory uncertainty.",
+    "abstract_from": "openalex",
+    "cited_by": 5
+  },
+  "title:bank regulation bail in capital and valuation under uncertainty": {
+    "title": "Bank Regulation, Bail-In, Capital and Valuation Under Uncertainty",
+    "year": "2026",
+    "sources": "scholar",
+    "doi": "",
+    "abstract": "",
+    "abstract_from": "",
+    "cited_by": ""
+  },
+  "doi:10.1016/j.jaccpubpol.2024.107180": {
+    "title": "Is the mispricing of bank earnings related to financial regulation uncertainty?",
+    "year": "2024",
+    "sources": "wos",
+    "doi": "10.1016/j.jaccpubpol.2024.107180",
+    "abstract": "We examine the impact of financial regulation policy uncertainty on mispricing of earnings among banks, which are heavily regulated and strongly influenced by such policies. The tension underlying our study stems from two opposing effects. To the extent that economic uncertainty generated by the regulatory process can trigger opinion divergence (rational attention) among investors, it is expected to delay (accelerate) the share price responses to banks’ earnings announcements. Consistent with the dominance of opinion divergence effect, we show that regulatory uncertainty, measured through a news-based index, positively relates to post-earnings-announcement drift, forecast error and dispersion among analysts, and idiosyncratic return volatility. Our identification strategy also confirms that these effects are stronger among banks that are more sensitive to the regulations, i.e., banks with lower capital adequacy. Although financial regulations seek to provide capital market stability, our evidence implies that regulatory uncertainty can invoke negative externalities on market information efficiency.",
+    "abstract_from": "openalex",
+    "cited_by": 4
+  },
+  "doi:10.1016/j.jmoneco.2016.03.011": {
+    "title": "Lending on hold: Regulatory uncertainty and bank lending standards",
+    "year": "2016",
+    "sources": "wos",
+    "doi": "10.1016/j.jmoneco.2016.03.011",
+    "abstract": "",
+    "abstract_from": "",
+    "cited_by": 113
+  },
+  "doi:10.1016/j.jfs.2024.101367": {
+    "title": "Regulatory uncertainty and TARP",
+    "year": "2025",
+    "sources": "wos",
+    "doi": "10.1016/j.jfs.2024.101367",
+    "abstract": "",
+    "abstract_from": "",
+    "cited_by": 4
+  },
+  "doi:10.1142/s0219091525500201": {
+    "title": "Compliance Risk and Regulatory Uncertainty in Taiwan: A Bank Risk Management Perspective",
+    "year": "2025",
+    "sources": "wos",
+    "doi": "10.1142/s0219091525500201",
+    "abstract": "This paper examines the contrasting views of regulators and bankers on risk management in the financial sector, highlighting that regulatory uncertainty and compliance risks can result in costs far exceeding those of meeting regulatory requirements. Four real-world cases illustrate this: (1) the disapproval of the board-elected chairman of Nanshan Life Insurance by the Taiwan Financial Supervisory Commission, (2) regulatory shifts in Taiwan’s insurance sector due to changes in leadership, (3) the US$180 million fine on Mega Bank of Taiwan for noncompliance with U.S. anti-money laundering regulations, and (4) the write-off of Credit Suisse’s CoCo bonds by the Swiss regulator. These cases demonstrate the challenges posed by regulatory actions on financial institutions, highlighting the difficulty of balancing regulatory uncertainty and compliance risks faced by these institutions. The study offers critical insights for policymakers and financial institutions on managing these risks in a highly regulated environment.",
+    "abstract_from": "openalex",
+    "cited_by": 0
+  },
+  "doi:10.1016/j.finmar.2017.11.003": {
+    "title": "Uncovering the impact of regulatory uncertainty on credit spreads: A study of the US covered bond experience",
+    "year": "2018",
+    "sources": "wos",
+    "doi": "10.1016/j.finmar.2017.11.003",
+    "abstract": "",
+    "abstract_from": "",
+    "cited_by": 2
+  },
+  "doi:10.1002/fut.22188": {
+    "title": "Disproportionate costs of uncertainty: Small bank hedging and Dodd-Frank",
+    "year": "2021",
+    "sources": "wos",
+    "doi": "10.1002/fut.22188",
+    "abstract": "Uncertainty in banking regulation may impose widespread economic costs by increasing financial constraints on credit availability. Four years of Dodd‐Frank uncertainty over undecided risk weightings increased regulatory uncertainty for smaller banks, restricting “vanilla” interest rate hedging activities. This paper uses newly reported mortgage banking data as an identification strategy and finds that when costs of uncertainty are removed, small banks hedge 97%–120% more interest rate risk while mortgage securitization income increases by 65.2% compared to large banks. These findings support the need for tailored regulations that consider the higher costs of regulatory uncertainty for smaller banks.",
+    "abstract_from": "openalex",
+    "cited_by": 11
+  },
+  "doi:10.1108/sef-05-2019-0169": {
+    "title": "The impact of financial regulation policy uncertainty on bank profits and risk",
+    "year": "2020",
+    "sources": "wos",
+    "doi": "10.1108/sef-05-2019-0169",
+    "abstract": "Purpose The purpose of this paper is to explore the impact of financial regulation policy uncertainty (FRPU) on bank profit and risk. Design/methodology/approach This study applies dynamic panel techniques and uses the Baker et al. (2016) FRPU index and macroeconomic variables to assess FRPU’s impact on bank profit and risk using Federal Deposit Insurance Corporation call reports from Q1 2000 to Q4 2016 for over 4,760 commercial banks. Findings The effect of FRPU on profitability (Return on Assets [ROA] and Return on Equity [ROE]) and risk (standard deviation of ROA and ROE) produces complex results. FRPU negatively (positively) impacts profits for small and large banks (money center banks). There is a positive impact on FRPU for small and medium-sized banks, with no impact reported for the large and money center banks. Practical implications Findings lead to several implications for financial services regulators, investors and executives as summarized in the conclusion. It is essential to ensure that clear communication channels are open especially to small and medium-sized banks for proper strategic planning, given their greater sensitivity to regulatory uncertainty. Originality/value This paper contributes to the literature as follows. First, it explores the impact of FRPU on bank profits and risk using a novel index introduced by Baker et al. (2016). This news-based continuous measure presents a bank profit modeling approach that differs from traditional event study methodology. Second, a large sample of US commercial banks is used which represents an important departure from banking regulation studies.",
+    "abstract_from": "openalex",
+    "cited_by": 47
+  }
+}
