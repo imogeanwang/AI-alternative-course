@@ -57,3 +57,20 @@ review/
 - **不虚构**：文献池没有的文献不引，摘要没说的结论不写；
 - **不改事实**：润色只改表达，不修改结论强度；
 - **不替人判断**：引用是否成立、终稿是否合格由人定。
+
+## 参考与差异（来源说明）
+
+这个 skill 不是从零发明的，也不是照搬某个现成 skill：
+
+- **命名与任务来自课程**：W3 实验文档 `review-gen-lab.md` 要求「设计人在环路的综述生成 skill（review-gen-lab）」，本 skill 沿用课程的叫法。
+- **架构对照 LiRA**：Go et al., *LiRA: A Multi-Agent Framework for Reliable and Readable Literature Review Generation*, AAAI 2026（[arXiv:2510.05138](https://arxiv.org/abs/2510.05138)；代码 [lira-workflow/auto-review-writing](https://github.com/lira-workflow/auto-review-writing)）。课程文档要求「先有自己的设计，再对照 LiRA」。
+- **同名项目**：GitHub 上另有一个开源项目 `harrylee0412/review-gen`（同样基于 LiRA，提供 review-orchestrator / management-review-writer 等 skill）。本项目独立写成，未复制其代码或提示词；看到同名项目时请注意区分。
+- **本项目的偏离**（对照 LiRA）：
+
+| LiRA | 本项目 |
+|---|---|
+| Reviewer 循环自动完成 | G-终审 由人裁决 |
+| 公开数据集 | 学生自己的四源检索（172 → 29 篇） |
+| 全文文献池 | 18 篇有摘要、11 篇标「题名级证据」 |
+| 自动编排 | 编排纪律写进 SKILL.md，人当编排者 |
+

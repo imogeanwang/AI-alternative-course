@@ -87,6 +87,19 @@
             </div>
             <p>另有 <b>G-引用</b>：每写完一节，抽 3 条引用回查原文，确认正文论点确实被该文献支撑——这是防幻觉的训练点。</p>
 
+            <h2>参考与差异</h2>
+            <p>命名与任务来自课程 W3 的实验文档（要用「人在环路的综述生成 skill」），架构对照 LiRA：Go et al., <i>LiRA: A Multi-Agent Framework for Reliable and Readable Literature Review Generation</i>, AAAI 2026（<a href="https://arxiv.org/abs/2510.05138" target="_blank" rel="noopener">arXiv:2510.05138</a> · <a href="https://github.com/lira-workflow/auto-review-writing" target="_blank" rel="noopener">代码</a>）。</p>
+            <blockquote>GitHub 上另有一个同名开源项目 <code>harrylee0412/review-gen</code>（同样基于 LiRA）。本 skill 是独立写的，没有复制它的代码或提示词；看到同名项目时请注意区分。</blockquote>
+            <div class="table-wrap"><table>
+                <thead><tr><th>LiRA</th><th>本项目</th></tr></thead>
+                <tbody>
+                    <tr><td>Reviewer 循环自动完成</td><td>G-终审 由人裁决</td></tr>
+                    <tr><td>公开数据集</td><td>自己的四源检索（172 → 29 篇）</td></tr>
+                    <tr><td>全文文献池</td><td>18 篇有摘要、11 篇标「题名级证据」</td></tr>
+                    <tr><td>自动编排</td><td>编排纪律写进 SKILL.md，人当编排者</td></tr>
+                </tbody>
+            </table></div>
+
             <h2>输出目录</h2>
             <div class="sk-tree">review/
 ├── PROGRESS.md            当前阶段与下一步，支持续跑
