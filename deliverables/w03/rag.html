@@ -14,91 +14,70 @@
         <header class="page-head bleed">
             <div class="eyebrow">W3 · 文献综述</div>
             <h1 class="page-title">RAG 知识库</h1>
-            <p class="page-subtitle">41 篇摘要 → 向量 → 检索：四步手写</p>
+            <p class="page-subtitle">73 篇摘要 → 向量 → 检索：四步手写</p>
         </header>
 
         <article class="doc">
             <a class="back" href="../../journey.html#w3">← 返回项目之旅</a>
 
-            <h2>做了什么</h2>
-            <p>课程的第二节课是「手写最小 RAG」。这一页记录的是检索这一半：把 W2 检索到的 41 篇文献摘要切成可检索的文本，向量化，存成本地索引，再用自然语言问题查询。</p>
+            <h2>这次换了语料</h2>
+            <p>一稿的库是基于「监管不确定性」的 41 篇；课题转向 iMaPP 之后，语料换成 W2 新检索里<b>有摘要的 73 篇</b>（NBER 45 + arXiv 47 去重后，加上少量补齐的）。</p>
             <div class="table-wrap"><table>
                 <thead><tr><th>步骤</th><th>做法</th><th>结果</th></tr></thead>
                 <tbody>
-                    <tr><td>① 语料</td><td>从 <code>screened.csv</code> 抽摘要，保留标题 / 作者 / 年份 / 判定</td><td>41 篇</td></tr>
-                    <tr><td>② 向量化</td><td>分词 → TF-IDF 加权 → SVD 降维</td><td>584 个词 → 41 维向量</td></tr>
-                    <tr><td>③ 存库</td><td><code>rag_db/index.npz</code> + 词表 + 文档元数据</td><td>本地文件，重启不丢</td></tr>
-                    <tr><td>④ 检索</td><td>问题投影到同一空间 → 余弦相似度 → top-k</td><td>见下方运行记录</td></tr>
+                    <tr><td>① 语料</td><td>从宏观审慎库抽有摘要的文献</td><td>73 篇</td></tr>
+                    <tr><td>② 向量化</td><td>分词 → TF-IDF → SVD 降维</td><td>750 个词 → 73 维</td></tr>
+                    <tr><td>③ 存库</td><td><code>rag_db/index.npz</code> + 词表 + 元数据</td><td>本地文件</td></tr>
+                    <tr><td>④ 检索</td><td>问题投影 → 余弦相似度 → top-k</td><td>见下方记录</td></tr>
                 </tbody>
             </table></div>
 
-            <h2>为什么不是 sentence-transformers + ChromaDB</h2>
-            <p>不是没试。这台电脑开着 Windows 的<b>应用控制策略</b>（Smart App Control），它只允许加载受信任的二进制文件，实测拦下了三类依赖：</p>
-            <ul>
-                <li><code>torch</code>：安装成功，导入时报 <code>OSError: [WinError 4551] 应用程序控制策略已阻止此文件</code>，加载 <code>torch_python.dll</code> 失败；</li>
-                <li><code>onnxruntime</code>：Python 3.15 没有可用的 wheel；</li>
-                <li><code>chroma-hnswlib</code>：PyPI 上只有到 cp311 的 Windows 轮子，3.15 需要现场用 MSVC 编译。</li>
-            </ul>
-            <p>所以改用只用 numpy 的 TF-IDF + SVD（潜在语义分析，LSA）实现向量化。它同样走完「切分 → 向量化 → 存库 → 检索」四步，只是表示能力弱于神经句向量——这一点下面的检索记录会自己暴露出来。</p>
-            <blockquote>取舍说明白：这不是「用更好的模型效果一定更好」的问题，而是本机执行环境不允许加载未签名的推理库。如果要严格按课程用 <code>sentence-transformers</code>，需要换一台没开应用控制策略的电脑，或在 3.13 环境里重装整套依赖。</blockquote>
+            <h2>为什么还是纯 numpy</h2>
+            <p>这台机器开着 Windows 应用控制策略，<code>torch</code> 加载被拦（<code>WinError 4551</code>），<code>onnxruntime</code> 在 3.15 没有 wheel，<code>chroma-hnswlib</code> 只到 cp311。所以继续用 TF-IDF + SVD（LSA），四步不变，但表示能力弱于神经句向量——下面的检索记录会自己暴露这一点。</p>
 
-            <h2>检索运行记录</h2>
-            <p>四组真实查询，原样记录（含一组失败的）：</p>
+            <h2>检索记录</h2>
 
-            <h3>① 命中准确</h3>
-            <pre><code>$ python rag_demo.py --query "policy uncertainty increases stock market crash risk"
-语义检索：「policy uncertainty increases stock market crash risk」
+            <h3>① 命中了目标（叙事法）</h3>
+            <pre><code>$ python rag_demo.py --query "narrative approach to identify policy shocks"
+  [1] 相似度 0.6640 · 2020 · 拟纳入
+      The Macroeconomic Effects of Macroprudential Policy: Evidence from a Narrative Approach
+  [2] 相似度 0.3336 · 2024 · 拟排除
+      Transition Risk: Sources and Policy Responses</code></pre>
 
-  [1] 相似度 0.8547 · 2020 · 拟纳入
-      Preventing crash in stock market: The role of economic policy uncertainty during COVID-19
-  [2] 相似度 0.5984 · 2024 · 拟排除
-      "Digitwashing": The Gap between Words and Deeds in Digital Transformation…
-  [3] 相似度 0.3219 · 2021 · 拟纳入
-      How does economic policy uncertainty comove with stock markets…
+            <h3>② 命中了传导机制</h3>
+            <pre><code>$ python rag_demo.py --query "LTV limits and credit growth"
+  [1] 相似度 0.6259 · 2025 · 拟排除
+      The Interaction Between Domestic Monetary Policy and Macroprudential Policy in Israel
+  [2] 相似度 0.5578 · 2020 · 拟纳入
+      The Anatomy of the Transmission of Macroprudential Policies</code></pre>
 
-  字面包含「policy uncertainty increases stock market crash risk」：0 条</code></pre>
-
-            <h3>② 命中银行渠道</h3>
-            <pre><code>$ python rag_demo.py --query "bank credit supply and inflation uncertainty"
-  [1] 相似度 0.8458 · 2025 · 拟纳入
-      Monetary Policy, Uncertainty, and Credit Supply
-  [2] 相似度 0.5097 · 2025 · 拟排除
-      Mitigating Financial Frictions in Agriculture: A Framework for Stablecoin Adoption</code></pre>
-
-            <h3>③ 命中银行溢出</h3>
-            <pre><code>$ python rag_demo.py --query "risk spillover among banks during a crisis"
-  [1] 相似度 0.6770 · 2026 · 拟纳入
-      Dynamic Risk in the U.S. Banking System: An Analysis of Sentiment, Policy Shocks…
-  [2] 相似度 0.4350 · 2020 · 拟纳入
-      Preventing crash in stock market…</code></pre>
-
-            <h3>④ 失败的一组（如实记录）</h3>
-            <pre><code>$ python rag_demo.py --query "regulatory uncertainty and bank risk taking"
-  [1] 相似度 0.6096 · 2020 · 拟排除
-      Feed-in Tariff Contract Schemes and Regulatory Uncertainty
-  [2] 相似度 0.5080 · 2026 · 拟排除
-      Optimal collective investment under regulatory uncertainty
-  [3] 相似度 0.4364 · 2025 · 待定
-      Narratives to Numbers: Large Language Models and Economic Policy Uncertainty</code></pre>
-            <p>这组把「监管不确定性」找对了，但「bank / risk taking」没起作用——因为摘要里出现 <code>bank</code> 的文献本来就少，词权重抵消不了前两个词组的优势。这正是「检索是 RAG 的核心瓶颈」的现场证据：语料里没有的词，再好的模型也找不出来。</p>
+            <h3>③ 失败的一组（如实记录）</h3>
+            <pre><code>$ python rag_demo.py --query "how is macroprudential policy intensity measured"
+  [1] 相似度 0.5572 · 2018 · 拟排除
+      Macroprudential Policy with Leakages
+  [2] 相似度 0.4540 · 2023 · 拟排除
+      Policy Packages and Policy Space: Lessons from COVID-19
+  [3] 相似度 0.3634 · 2026 · 拟排除
+      Fiscal Policy and Transition Risk</code></pre>
+            <p>这组没找到该找的：问「强度怎么测」，返回的是「泄漏」「政策空间」「财政转型风险」。原因很清楚——LSA 靠词共现，「intensity」「measured」这些词在摘要里出现得少，而「macroprudential」「policy」出现得多，权重被后者带偏。</p>
 
             <h2>三个观察问题</h2>
 
-            <h3>1. 语义检索 vs 关键词检索差在哪</h3>
-            <p>用整句提问时，字面包含永远是 0 条——没人会把「policy uncertainty increases stock market crash risk」原样写进摘要。向量检索不看整句是否出现，而是把问题拆成带权重的词，再和每篇文献的向量比方向。实验里的差别很清楚：第 ① 组字面 0 条，向量检索把崩盘风险那篇排到 0.85 相似度。</p>
+            <h3>1. 语义检索 vs 关键词检索</h3>
+            <p>用整句提问时，字面包含永远 0 条（没人把问题原样写进摘要），但向量检索仍能按词权重找到相关篇——第 ① 组就是这样找到叙事法那篇的。反过来，第 ③ 组说明它也救不了措辞偏离语料的情况。</p>
 
             <h3>2. 向量里的数字代表什么</h3>
-            <p>SVD 把「文档 × 词」的稀疏矩阵压成 41 维：每一维是所有词的一个线性组合（一个潜在语义方向），但不像神经句向量那样有可解释的语义轴。两个文档向量越接近，说明它们在「哪些词一起出现」上越相似。也正因为是词共现驱动，同义不同词的能力有限——第 ④ 组就是例子。</p>
+            <p>SVD 把「文档 × 词」压成 73 维：每维是所有词的线性组合（潜在语义方向），不像神经句向量那样有可解释的语义轴。两个向量越近，说明「哪些词一起出现」越相似。</p>
 
-            <h3>3. 换成 bge-small-zh 会怎样</h3>
-            <p>这次没法验证：换模型需要 <code>sentence-transformers</code>，而它依赖的 torch 在 3.15 上被应用控制策略拦住。可以确定的是一旦换模型必须删库重建——不同模型产出的向量不能混用，这也是为什么脚本里 <code>--build</code> 是显式的，不会悄悄复用旧索引。</p>
+            <h3>3. 换更强的模型会怎样</h3>
+            <p>这次仍然做不到：torch 被系统策略拦住。可以确定的是换模型必须删库重建（不同模型的向量不能混用），脚本里 <code>--build</code> 是显式的，不会悄悄复用旧索引。</p>
 
             <h2>附件</h2>
             <ul class="files">
-                <li><a href="scripts/rag_demo.py">rag_demo.py</a>　建库与检索脚本（numpy 实现）</li>
+                <li><a href="scripts/rag_demo.py">rag_demo.py</a>　建库与检索脚本</li>
                 <li><a href="scripts/build_corpus.py">build_corpus.py</a>　从 W2 的 screened.csv 生成语料</li>
-                <li><a href="data/corpus.json">corpus.json</a>　41 篇语料（标题 / 作者 / 年份 / 摘要）</li>
-                <li><a href="data/rag_runs.md">rag_runs.md</a>　四组检索的完整运行记录</li>
+                <li><a href="data/corpus.json">corpus.json</a>　73 篇语料</li>
+                <li><a href="data/rag_runs.md">rag_runs.md</a>　三组检索的完整记录</li>
             </ul>
         </article>
     </main>

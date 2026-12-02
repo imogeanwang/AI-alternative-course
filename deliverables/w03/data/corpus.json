@@ -1,412 +1,732 @@
 [
   {
-    "id": "paper_00",
-    "title": "Feed-in Tariff Contract Schemes and Regulatory Uncertainty",
-    "authors": "Luciana Barbosa; Cláudia Nunes; Artur Rodrigues; Alberto Sardinha",
-    "year": "2020",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2002.02107v1",
+    "id": "paper_108",
+    "title": "Fiscal Policy and Transition Risk",
+    "authors": "Stefano Carattini; Garth Heutel; Givi Melkadze; Inès Mourelon",
+    "year": "2026",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w35202",
     "label": "拟排除",
-    "text": "This paper presents a novel analysis of two feed-in tariffs (FIT) under market and regulatory uncertainty, namely a sliding premium with cap and floor and a minimum price guarantee. Regulatory uncertainty is modeled with a Poisson process, whereby a jump event may reduce the tariff before the signature of the contract. Using a semi-analytical real options framework, we derive the project value, the optimal investment threshold, and the value of the investment opportunity for these schemes. Taking into consideration the optimal investment threshold, we also compare the two aforementioned FITs with the fixed-price FIT and the fixed-premium FIT, which are policy schemes that have been extensively studied in the literature. Our results show that increasing the likelihood of a jump event lowers the investment threshold for all the schemes; moreover, the investment threshold also decreases when the tariff reduction increases. We also compare the four schemes in terms of the corresponding optimal investment thresholds. For example, we find that the investment threshold of the sliding premium is lower than the minimum price guarantee. This result suggests that the first regime is a better policy than the latter because it accelerates the investment while avoiding excessive earnings to producers."
+    "text": "We study how climate policy can interact with distortionary fiscal policy and potentially lead to transition risk. Using an environmental dynamic stochastic general equilibrium model that features financial frictions and preexisting labor and capital taxes, we simulate a carbon tax and an abatement"
   },
   {
-    "id": "paper_01",
-    "title": "A global economic policy uncertainty index from principal component analysis",
-    "authors": "Peng-Fei Dai; Xiong Xiong; Wei-Xing Zhou",
+    "id": "paper_109",
+    "title": "Transition Risk: Sources and Policy Responses",
+    "authors": "Stefano Carattini; Garth Heutel; Givi Melkadze; Inès Mourelon",
+    "year": "2024",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w33275",
+    "label": "拟排除",
+    "text": "Transition risk the financial stability risk related with decarbonization is a major source of concern. The literature has so far only studied transition risk caused by carbon tax shocks. This paper explores other potential sources of transition risk: two other policy sources subsidies to"
+  },
+  {
+    "id": "paper_110",
+    "title": "Are Swedish House Prices Too High? Why the Price-to-Income Ratio Is a Misleading Indicator",
+    "authors": "Lars E.O. Svensson",
+    "year": "2023",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w31862",
+    "label": "拟排除",
+    "text": "Appropriate indicators of housing valuation are important for macroprudential policy and assessments of risks to financial stability. Overvalued housing may result in a correction and a fall in house prices, which if large could threaten financial and macroeconomic stability. According to ECB (2023)"
+  },
+  {
+    "id": "paper_111",
+    "title": "Global Risk, Non-Bank Financial Intermediation, and Emerging Market Vulnerabilities",
+    "authors": "Anusha Chari",
+    "year": "2023",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w31143",
+    "label": "拟排除",
+    "text": "Over the last two decades, the unprecedented increase in non-bank financial intermediation, particularly open-end mutual funds and ETFs, accounts for nearly half of the external financing flows to emerging markets exceeding cross-border lending by global banks. Evidence suggests that investment fund"
+  },
+  {
+    "id": "paper_112",
+    "title": "Effect of Macroprudential Policies on Sovereign Bond Markets: Evidence from the ASEAN-4 Countries",
+    "authors": "Joshua Aizenman; Gazi Salah. Uddin; Tianqi Luo; Ranadeva Jayasekera; Donghyun Park",
+    "year": "2022",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w30477",
+    "label": "拟排除",
+    "text": "This paper examines whether prudential policies help to reduce sovereign bond vulnerability to global spillover risk in ASEAN-4 countries (Indonesia, Malaysia, the Philippines, and Thailand). We measure sovereign vulnerability within a risk connectedness network among sovereign bonds. The direct"
+  },
+  {
+    "id": "paper_113",
+    "title": "Liquidity Traps, Prudential Policies, and International Spillovers",
+    "authors": "Javier Bianchi; Louphou Coulibaly",
+    "year": "2022",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w30038",
+    "label": "拟排除",
+    "text": "We investigate optimal monetary and macroprudential policies in an open economy with aggregate demand externalities and an occasionally binding zero lower bound constraint. Our analysis highlights that the optimal policy balances output stabilization and capital flow management. When macroprudential"
+  },
+  {
+    "id": "paper_114",
+    "title": "Modeling the Great Recession as a Bank Panic: Challenges",
+    "authors": "Lawrence Christiano; Hüsnü Dalgic; Xiaoming Li",
+    "year": "2022",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w29955",
+    "label": "拟排除",
+    "text": "We highlight two challenges for the notion that a pure panic bank run played an important role in the dynamics in the Great Recession. First, the conclusion depends critically on ruling out any entry of new net worth into a sector experiencing a run. When interpreted as reflecting a cost of entry"
+  },
+  {
+    "id": "paper_115",
+    "title": "Spillovers at the Extremes: The Macroprudential Stance and Vulnerability to the Global Financial Cycle",
+    "authors": "Anusha Chari; Karlye Dilts Stedman; Kristin Forbes",
+    "year": "2022",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w29670",
+    "label": "拟纳入",
+    "text": "The effects of macroprudential policy on portfolio flows vary considerably across the global financial cycle. A tighter ex-ante macroprudential stance amplifies the impact of global risk shocks on bond and equity flows, increasing outflows significantly more during risk-off episodes and increasing"
+  },
+  {
+    "id": "paper_116",
+    "title": "Macroprudential Policies and The Covid-19 Pandemic: Risks and Challenges For Emerging Markets",
+    "authors": "Sebastian Edwards",
+    "year": "2021",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w29441",
+    "label": "拟排除",
+    "text": "This paper deals with COVID and macroprudential regulations in emerging markets. I document the build-up of a sturdy macroprudential structure during 2009-2019, and the relaxation of regulations in 2020-2021, as part of the effort to deal with the sanitary emergency. I show that in every country,"
+  },
+  {
+    "id": "paper_117",
+    "title": "Are Collateral-Constraint Models Ready for Macroprudential Policy Design?",
+    "authors": "Pablo Ottonello; Diego J. Perez; Paolo Varraso",
+    "year": "2021",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w29204",
+    "label": "拟排除",
+    "text": "We study the design of macroprudential policies based on quantitative collateral-constraint models. We show that the desirability of macroprudential policies critically depends on the specific form of collateral used in debt contracts: While inefficiencies arise when current prices affect collateral"
+  },
+  {
+    "id": "paper_118",
+    "title": "Central Bank Policy and the Concentration of Risk: Empirical Estimates",
+    "authors": "Nuno Coimbra; Daisoon Kim; Hélène Rey",
+    "year": "2021",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w28907",
+    "label": "拟排除",
+    "text": "Before the 2008 crisis, the cross-sectional skewness of banks leverage went up and macro risk concentrated in the balance sheets of large banks. Using a model of prot-maximizing banks with heterogeneous Value-at-Risk constraints, we extract the distribution of banks risk-taking parameters from"
+  },
+  {
+    "id": "paper_119",
+    "title": "Household Debt Overhang Did Hardly Cause a Larger Spending Fall during the Financial Crisis in the UK",
+    "authors": "Lars E.O. Svensson",
+    "year": "2021",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w28806",
+    "label": "拟排除",
+    "text": "The debt-overhang hypothesis that households cut back more on their spending in a crisis when they have higher levels of outstanding mortgage debt (Dynan, 2012) seems to be taken for granted by macroprudential authorities in several countries in their policy decisions, as well as by the"
+  },
+  {
+    "id": "paper_120",
+    "title": "Household Debt Overhang Did Hardly Cause a Larger Spending Fall during the Financial Crisis in Australia",
+    "authors": "Lars E.O. Svensson",
+    "year": "2021",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w28776",
+    "label": "拟排除",
+    "text": "The debt-overhang hypothesis that households cut back more on their spending in a crisis when they have higher levels of outstanding mortgage debt (Dynan, 2012) seems to be taken for granted by macroprudential authorities in several countries in their policy decisions, as well as by the"
+  },
+  {
+    "id": "paper_121",
+    "title": "The Mortgage Piggy Bank: Building Wealth through Amortization",
+    "authors": "Asaf Bernstein; Peter Koudijs",
+    "year": "2021",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w28574",
+    "label": "拟排除",
+    "text": "Mortgage amortization schedules are among the largest savings plans in the world (e.g. U.S. households contribute hundreds of billions of dollars annually to these mortgage piggy banks). However, little is known about their effects on wealth accumulation. Ex-ante, effects are unclear. It depends on"
+  },
+  {
+    "id": "paper_122",
+    "title": "Climate Policy, Financial Frictions, and Transition Risk",
+    "authors": "Stefano Carattini; Garth Heutel; Givi Melkadze",
+    "year": "2021",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w28525",
+    "label": "拟排除",
+    "text": "We study climate and macroprudential policies in an economy with financial frictions. Using a dynamic stochastic general equilibrium model featuring both a pollution market failure and a market failure in the financial sector, we explore transition risk whether ambitious climate policy can lead to"
+  },
+  {
+    "id": "paper_123",
+    "title": "The Macroeconomics of Financial Speculation",
+    "authors": "Alp Simsek",
+    "year": "2021",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w28426",
+    "label": "拟排除",
+    "text": "I review the literature on financial speculation driven by belief disagreements from a macro- economics perspective. To highlight unifying themes, I develop a stylized macroeconomic model that embeds several mechanisms. With short-selling constraints, speculation can generate over- valuation and"
+  },
+  {
+    "id": "paper_124",
+    "title": "Answering the Queen: Machine Learning and Financial Crises",
+    "authors": "Jeremy Fouliard; Michael Howell; Hélène Rey; Vania Stavrakeva",
+    "year": "2021",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w28302",
+    "label": "拟排除",
+    "text": "Financial crises cause economic, social and political havoc. Macroprudential policies are gaining traction but are still severely under-researched compared to monetary and fiscal policy. We use the general framework of sequential predictions, also called online machine learning, to forecast crises"
+  },
+  {
+    "id": "paper_125",
+    "title": "Foreign Currency Borrowing of Corporations as Carry Trades: Evidence from India",
+    "authors": "Viral V. Acharya; Siddharth Vij",
+    "year": "2020",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w28096",
+    "label": "拟排除",
+    "text": "We establish that macroprudential policies limiting capital flows can curb risks arising from corporate foreign currency borrowing in emerging markets. Using detailed firm-level data from India, we show that propensity to issue foreign currency debt for the same firm is higher when the difference in"
+  },
+  {
+    "id": "paper_126",
+    "title": "The Macroeconomic Effects of Macroprudential Policy: Evidence from a Narrative Approach",
+    "authors": "Diego Rojas; Carlos A. Vegh; Guillermo Vuletin",
+    "year": "2020",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w27687",
+    "label": "拟纳入",
+    "text": "We analyze the macroeconomic effects of macroprudential policy in the form of legal reserve requirements in three Latin American countries (Argentina, Brazil, and Uruguay). To correctly identify innovations in changes in legal reserve requirements, we develop a narrative approach based on"
+  },
+  {
+    "id": "paper_127",
+    "title": "Credit Booms, Financial Crises and Macroprudential Policy",
+    "authors": "Mark Gertler; Nobuhiro Kiyotaki; Andrea Prestipino",
+    "year": "2020",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w27481",
+    "label": "拟排除",
+    "text": "We develop a model of banking crises which Is consistent with two important features of the data: First, banking crises are usually preceded by credit booms. Second, credit booms often do not result in a crisis. That is, there are \"good\" booms as well as \"bad\" booms in the language of Gorton and"
+  },
+  {
+    "id": "paper_128",
+    "title": "The Anatomy of the Transmission of Macroprudential Policies",
+    "authors": "Viral V. Acharya; Katharina Bergant; Matteo Crosignani; Tim Eisert; Fergal J. McCann",
+    "year": "2020",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w27292",
+    "label": "拟纳入",
+    "text": "We analyze how regulatory constraints on household leveragein the form of loan-to-income and loan-to-value limitsaffect residential mortgage credit and house prices as well as other asset classes not directly targeted by the limits. Supervisory loan level data suggest that mortgage credit is"
+  },
+  {
+    "id": "paper_129",
+    "title": "A Fisherian Approach to Financial Crises: Lessons from the Sudden Stops Literature",
+    "authors": "Javier Bianchi; Enrique G. Mendoza",
+    "year": "2020",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w26915",
+    "label": "拟排除",
+    "text": "Sudden Stops are financial crises defined by a large, sudden current-account reversal. They occur in both advanced and emerging economies and result in deep recessions, collapsing asset prices, and real exchange-rate depreciations. They are preceded by economic expansions, current-account deficits,"
+  },
+  {
+    "id": "paper_130",
+    "title": "Deterministic Debt Cycles in Open Economies with Flow Collateral Constraints",
+    "authors": "Stephanie Schmitt-Grohé; Martín Uribe",
+    "year": "2020",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w26613",
+    "label": "拟排除",
+    "text": "This paper establishes the existence of deterministic cycles in infinite-horizon open economy models with a flow collateral constraint. It shows that for plausible parameter configurations, the economy has a unique equilibrium exhibiting deterministic cycles in which periods of debt growth are"
+  },
+  {
+    "id": "paper_131",
+    "title": "Capital Controls: A Survey of the New Literature",
+    "authors": "Alessandro Rebucci; Chang Ma",
     "year": "2019",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/1907.05049v2",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w26558",
     "label": "拟排除",
-    "text": "This paper constructs a global economic policy uncertainty index through the principal component analysis of the economic policy uncertainty indices for twenty primary economies around the world. We find that the PCA-based global economic policy uncertainty index is a good proxy for the economic policy uncertainty on a global scale, which is quite consistent with the GDP-weighted global economic policy uncertainty index. The PCA-based economic policy uncertainty index is found to be positively related with the volatility and correlation of the global financial market, which indicates that the stocks are more volatile and correlated when the global economic policy uncertainty is higher. The PCA-based global economic policy uncertainty index performs slightly better because the relationship between the PCA-based uncertainty and market volatility and correlation is more significant."
+    "text": "This paper reviews selected post-Global Financial Crisis theoretical and empirical contributions on capital controls and identifies three theoretical motives for the use of this policy tools: pecuniary externalities in models of financial crises, aggregate demand externalities in new-Keynesian"
   },
   {
-    "id": "paper_02",
-    "title": "The impact of economic policy uncertainties on the volatility of European carbon market",
-    "authors": "Peng-Fei Dai; Xiong Xiong; Toan Luu Duc Huynh; Jiqiang Wang",
-    "year": "2020",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2007.10564v2",
-    "label": "待定",
-    "text": "The European Union Emission Trading Scheme is a carbon emission allowance trading system designed by Europe to achieve emission reduction targets. The amount of carbon emission caused by production activities is closely related to the socio-economic environment. Therefore, from the perspective of economic policy uncertainty, this article constructs the GARCH-MIDAS-EUEPU and GARCH-MIDAS-GEPU models for investigating the impact of European and global economic policy uncertainty on carbon price fluctuations. The results show that both European and global economic policy uncertainty will exacerbate the long-term volatility of European carbon spot return, with the latter having a stronger impact when the change is the same. Moreover, the volatility of the European carbon spot return can be forecasted better by the predictor, global economic policy uncertainty. This research can provide some implications for market managers in grasping carbon market trends and helping participants control the risk of fluctuations in carbon allowances."
-  },
-  {
-    "id": "paper_03",
-    "title": "Visibility graph analysis of economy policy uncertainty indices",
-    "authors": "Peng-Fei Dai; Xiong Xiong; Wei-Xing Zhou",
-    "year": "2020",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2007.12880v1",
+    "id": "paper_132",
+    "title": "A Macroprudential Theory of Foreign Reserve Accumulation",
+    "authors": "Fernando Arce; Julien Bengui; Javier Bianchi",
+    "year": "2019",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w26236",
     "label": "拟排除",
-    "text": "Uncertainty plays an important role in the global economy. In this paper, the economic policy uncertainty (EPU) indices of the United States and China are selected as the proxy variable corresponding to the uncertainty of national economic policy. By adopting the visibility graph algorithm, the four economic policy uncertainty indices of the United States and China are mapped into complex networks, and the topological properties of the corresponding networks are studied. The Hurst exponents of all the four indices are within $\\left[0.5,1\\right]$, which implies that the economic policy uncertainty is persistent. The degree distributions of the EPU networks have power-law tails and are thus scale-free. The average clustering coefficients of the four EPU networks are high and close to each other, while these networks exhibit weak assortative mixing. We also find that the EPU network in United States based on daily data shows the small-world feature since the average shortest path length increases logarithmically with the network size such that $L\\left(N\\right)=0.626\\ln N+0.405$. Our research highlights the possibility to study the EPU from the view angle of complex networks."
+    "text": "This paper proposes a theory of foreign reserves as macroprudential policy. We study an open economy model of financial crises, in which pecuniary externalities lead to overborrowing, and show that by accumulating international reserves, the government can achieve the constrained-efficient"
   },
   {
-    "id": "paper_04",
-    "title": "Study on the impact of trade policy uncertainty on the performance of enterprise ESG performance",
-    "authors": "Hanqin Chen; Ye Lu; Huaqin Huang",
+    "id": "paper_133",
+    "title": "Prudential Monetary Policy",
+    "authors": "Ricardo J. Caballero; Alp Simsek",
+    "year": "2019",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w25977",
+    "label": "拟排除",
+    "text": "Should monetary policymakers raise interest rates during a boom to rein in financial excesses? We theoretically investigate this question using an aggregate demand model with asset price booms and financial speculation. In our model, monetary policy affects financial stability through its impact on"
+  },
+  {
+    "id": "paper_134",
+    "title": "Macroprudential Policy with Leakages",
+    "authors": "Julien Bengui; Javier Bianchi",
+    "year": "2018",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w25048",
+    "label": "拟排除",
+    "text": "The outreach of macroprudential policies is likely limited in practice by imperfect regulation enforcement, whether due to shadow banking, regulatory arbitrage, or other regulation circumvention schemes. We study how such concerns affect the design of optimal regulatory policy in a workhorse model"
+  },
+  {
+    "id": "paper_135",
+    "title": "Strategic Commitments to Decarbonize: The Role of Large Firms, Common Ownership, and Governments",
+    "authors": "Viral V. Acharya; Robert F. Engle III; Olivier Wang",
     "year": "2025",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2502.01640v1",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w33335",
     "label": "拟排除",
-    "text": "Trade policy uncertainty has become a significant feature of today's global economy. While its impact on free trade is evident, its microeconomic effects remain open to debate. This study explores the influence of trade policy uncertainty on corporate ESG performance and its underlying mechanisms, using data from A-share listed companies in China from 2010 to 2020. The findings reveal that increased trade policy uncertainty significantly and robustly enhances corporate ESG performance. Heterogeneity analysis indicates that high-tech enterprises are better equipped to improve their ESG performance in response to trade policy uncertainty. Furthermore, strengthening internal controls and appointing CEOs with environmental backgrounds also help firms seize the opportunities arising from trade policy uncertainty. In terms of mechanisms, trade policy uncertainty intensifies industry competition, compelling firms to enhance their ESG performance to gain market share. Additionally, it stimulates green technological innovation, further optimizing ESG outcomes. Therefore, efforts should focus on improving the ESG standards system, establishing ESG incentive policies, increasing the transparency and predictability of trade policies, and promoting corporate green development to advance national sustainable development goals."
+    "text": "We study how government policies and corporate commitments to decarbonize interact under two externalities: environmental damages and green innovation spillovers. Unconstrained carbon taxes and innovation subsidies could achieve first-best outcomes, but when government policies face constraints,"
   },
   {
-    "id": "paper_05",
-    "title": "Optimal collective investment under regulatory uncertainty",
-    "authors": "An Chen; Christian Laudagé; Shihao Zhu",
-    "year": "2026",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2610.32959v1",
+    "id": "paper_136",
+    "title": "Policy Packages and Policy Space: Lessons from COVID-19",
+    "authors": "Katharina Bergant; Kristin Forbes",
+    "year": "2023",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w31254",
     "label": "拟排除",
-    "text": "We study optimal collective investment subject to a Value-at-Risk (VaR)-type constraint that accounts for uncertainty about future regulatory requirements. The constraint incorporates several possible wealth thresholds and imposes a minimum weighted average probability of meeting them. We characterize the optimal terminal wealth, which combines regions of constant wealth at regulatory thresholds with Merton-type investment regions. Unlike a classical VaR constraint with only one threshold, our formulation generates protection against several thresholds. For two possible thresholds, we identify when both are protected and when protection concentrates on the larger one. Numerical results show that the regulatory constraint can substantially reshape the optimal payoff and generate large welfare losses relative to unconstrained investment when the required compliance probability is high, even the smaller wealth threshold is high, or initial capital is limited. In heterogeneous investor pools, welfare losses depend strongly on the composition of the risk aversions and the Pareto weights governing risk sharing. Losses are particularly pronounced when highly risk-averse investors dominate the pool. Moreover, investors with smaller capital contributions can bear disproportionately large shares of the total welfare loss, while larger contributors may bear less than their capital-proportional share. Thus, regulatory uncertainty not only reduces aggregate welfare but can also create substantial disparities in how its costs are distributed among investors."
+    "text": "This paper uses the onset of COVID-19 to examine how countries construct their policy packages in response to a severe negative shock. We use several new datasets to track the use of a large variety of policy tools: announced fiscal stimulus (both above- and below-the-line), monetary policy (through"
   },
   {
-    "id": "paper_06",
-    "title": "Narratives to Numbers: Large Language Models and Economic Policy Uncertainty",
-    "authors": "Ethan Hartley",
-    "year": "2025",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2511.17866v3",
+    "id": "paper_137",
+    "title": "Stress Relief?: Funding Structures and Resilience to the Covid Shock",
+    "authors": "Kristin Forbes; Christian Friedrich; Dennis Reinhardt",
+    "year": "2023",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w31255",
+    "label": "拟排除",
+    "text": "This paper explores the relationship between different funding structuresincluding the source, instrument, currency, and counterparty location of fundingand the extent of financial stress experienced in different countries and sectors during the sharp risk-off shock in early 2020 when Covid-19"
+  },
+  {
+    "id": "paper_138",
+    "title": "Collective Moral Hazard and the Interbank Market",
+    "authors": "Levent Altinoglu; Joseph E. Stiglitz",
+    "year": "2022",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w29807",
+    "label": "拟排除",
+    "text": "The concentration of risk within the financial system leads to systemic instability. We propose a theory to explain the structure of the financial system and show how it alters the risk taking incentives of financial institutions when the government optimally intervenes during crises. By issuing"
+  },
+  {
+    "id": "paper_139",
+    "title": "Central Bank Digital Currencies and The Emerging Markets: The Currency Substitution Challenge",
+    "authors": "Sebastian Edwards",
+    "year": "2021",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w29489",
+    "label": "拟排除",
+    "text": "In this paper, I discuss the implications for emerging countries of the adoption of central bank digital currencies (CBDCs) in advanced jurisdictions, such as the United States, the United Kingdom, and the Euro Zone. The analysis identifies benefits as well as costs. Among the former, one of the"
+  },
+  {
+    "id": "paper_140",
+    "title": "The Aftermath of Debt Surges",
+    "authors": "M. Ayhan Kose; Franziska L. Ohnsorge; Carmen M. Reinhart; Kenneth S. Rogoff",
+    "year": "2021",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w29266",
+    "label": "拟排除",
+    "text": "Debt in emerging market and developing economies (EMDEs) is at its highest level in half a century. In about nine out of 10 EMDEs, debt is higher now than it was in 2010 and, in half of the EMDEs, debt is more than 30 percentage points of gross domestic product higher. Historically, elevated debt"
+  },
+  {
+    "id": "paper_141",
+    "title": "Predicting Consumer Default: A Deep Learning Approach",
+    "authors": "Stefania Albanesi; Domonkos F. Vamossy",
+    "year": "2019",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w26165",
+    "label": "拟排除",
+    "text": "We develop a model to predict consumer default based on deep learning. We show that the model consistently outperforms standard credit scoring models, even though it uses the same data. Our model is interpretable and is able to provide a score to a larger class of borrowers relative to standard"
+  },
+  {
+    "id": "paper_142",
+    "title": "Deadly Embrace: Sovereign and Financial Balance Sheets Doom Loops",
+    "authors": "Emmanuel Farhi; Jean Tirole",
+    "year": "2016",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w21843",
+    "label": "拟排除",
+    "text": "The recent unravelling of the Eurozone's financial integration raised concerns about feedback loops between sovereign and banking insolvency. This paper provides a theory of the feedback loop that allows for both domestic bailouts of the banking system and sovereign debt forgiveness by international"
+  },
+  {
+    "id": "paper_143",
+    "title": "Macroprudential Policy in a World of High Capital Mobility: Policy Implications from an Academic Perspective",
+    "authors": "Charles Engel",
+    "year": "2015",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w20951",
+    "label": "拟排除",
+    "text": "The paper explicates the issues raised for macroprudential regulation in a global economy with high capital mobility. The study surveys the recent literature and aims to translate the academic rationale for such policies, in which market imperfections lead to external effects that require policy"
+  },
+  {
+    "id": "paper_144",
+    "title": "Capital Controls or Macroprudential Regulation?",
+    "authors": "Anton Korinek; Damiano Sandri",
+    "year": "2015",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w20805",
+    "label": "拟排除",
+    "text": "We examine the effectiveness of capital controls versus macroprudential regulation in reducing financial fragility in a small open economy model in which there is excessive borrowing because of externalities associated with financial crises and contractionary exchange rate depreciations. We find"
+  },
+  {
+    "id": "paper_145",
+    "title": "The Macroeconomics of Shadow Banking",
+    "authors": "Alan Moreira; Alexi Savov",
+    "year": "2014",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w20335",
+    "label": "拟排除",
+    "text": "We build a macroeconomic model that centers on liquidity transformation in the financial sector. Intermediaries maximize liquidity creation by issuing securities that are money-like in normal times but become illiquid in a crash when collateral is scarce. We call this process shadow banking. A rise"
+  },
+  {
+    "id": "paper_146",
+    "title": "How does macroprudential regulation change bank credit supply?",
+    "authors": "Anil K. Kashyap; Dimitrios P. Tsomocos; Alexandros P. Vardoulakis",
+    "year": "2014",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w20165",
     "label": "待定",
-    "text": "We study the implications of adopting machine-generated data in economic analysis. Rather than taking the data-generating process as given and correcting estimates econometrically, we evaluate how upstream modeling and researcher choices shape downstream estimates. Revisiting the Economic Policy Uncertainty index, we find that large language models fine-tuned on human audit labels identify nearly twice as many auditor-flagged articles as keyword-based alternatives and are robust to noisy text and linguistic drift. Varying classifier, threshold, and aggregation choices produces substantial differences not only in performance but in what the index captures, reshaping the relationship between policy uncertainty and returns."
+    "text": "We analyze a variant of the Diamond-Dybvig (1983) model of banking in which savers can use a bank to invest in a risky project operated by an entrepreneur. The savers can buy equity in the bank and save via deposits. The bank chooses to invest in a safe asset or to fund the entrepreneur. The bank"
   },
   {
-    "id": "paper_07",
-    "title": "Shifting Correlations: How Trade Policy Uncertainty Alters stock-T bill Relationships",
-    "authors": "Demetrio Lacava",
+    "id": "paper_147",
+    "title": "Macroprudential Regulation Versus Mopping Up After the Crash",
+    "authors": "Olivier Jeanne; Anton Korinek",
+    "year": "2013",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w18675",
+    "label": "拟排除",
+    "text": "We study the interplay of optimal ex-ante (macroprudential) and ex-post (monetary or fiscal stimulus) measures to respond to systemic financial crises in a tractable model of fire sales. We find that it is generally optimal to use both, rejecting the Greenspan doctrine to only intervene ex post."
+  },
+  {
+    "id": "paper_148",
+    "title": "The Differential Impacts of Critical Mineral Prices and Oil Prices on the Economy",
+    "authors": "Adrien Concordel; Phuong Ho; Christopher R. Knittel",
     "year": "2026",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2603.25285v1",
-    "label": "待定",
-    "text": "This paper examines how trade policy uncertainty influences the correlation between U.S. stock indices and short-term government bonds. The objective is to assess whether policy-related shocks, especially those linked to trade tensions, alter the traditional stock-T bill relationship and its implications for investors. We extend the Dynamic Conditional Correlation (DCC) framework by incorporating exogenous variables to account for external shocks. Three specifications are analyzed: one using the Trade Policy Uncertainty (TPU) index, one including a dummy variable reflecting presidential-cycle effects, and one combining both through an interaction term. The analysis is based on daily data for major U.S. stock indices and the 3-month Treasury bill. Results indicate that trade policy uncertainty exerts a significant effect on stock-T bill correlations. Moreover, its influence becomes stronger under specific political conditions, suggesting that political agendas can amplify the impact of trade-related shocks on financial markets. Crucially, augmenting the DCC framework with trade-policy-related variables improves also the economic relevance of correlation forecasts. Therefore, this study contributes to the literature by explicitly integrating policy-related uncertainty into correlation modeling through an augmented DCC framework. The findings provide new insights for portfolio allocation and risk management in environments characterized by heightened trade tensions."
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w34847",
+    "label": "拟排除",
+    "text": "This paper compares the impacts of critical mineral price and oil price on an economy in a unified neoclassical growth model. Unlike oil price shocks, which affect the cost of utilizing existing capital (e.g., cars), critical mineral price shocks influence the cost of creating new capital (e.g.,"
   },
   {
-    "id": "paper_08",
-    "title": "Weak Supervision in Analysis of News: Application to Economic Policy Uncertainty",
-    "authors": "Paul Trust; Ahmed Zahran; Rosane Minghim",
+    "id": "paper_149",
+    "title": "The Macroprudential Role of Stock Markets",
+    "authors": "Kyriakos T. Chousakos; Gary B. Gorton; Guillermo Ordoñez",
+    "year": "2020",
+    "source": "nber",
+    "url": "https://www.nber.org/papers/w27113",
+    "label": "拟排除",
+    "text": "A financial crisis is an event of sudden information acquisition about the collateral backing short-term debt in credit markets. When investors see a financial crisis coming, however, they react by more intensively acquiring information about firms in stock markets, revealing those that are weaker,"
+  },
+  {
+    "id": "paper_150",
+    "title": "A multi-asset, agent-based approach applied to DeFi lending protocol modelling",
+    "authors": "Amit Chaudhary; Daniele Pinna",
     "year": "2022",
     "source": "arxiv",
-    "url": "https://arxiv.org/abs/2209.05383v2",
+    "url": "https://arxiv.org/abs/2211.08870",
     "label": "拟排除",
-    "text": "The need for timely data analysis for economic decisions has prompted most economists and policy makers to search for non-traditional supplementary sources of data. In that context, text data is being explored to enrich traditional data sources because it is easy to collect and highly abundant. Our work focuses on studying the potential of textual data, in particular news pieces, for measuring economic policy uncertainty (EPU). Economic policy uncertainty is defined as the public's inability to predict the outcomes of their decisions under new policies and future economic fundamentals. Quantifying EPU is of great importance to policy makers, economists, and investors since it influences their expectations about the future economic fundamentals with an impact on their policy, investment and saving decisions. Most of the previous work using news articles for measuring EPU are either manual or based on a simple keyword search. Our work proposes a machine learning based solution involving weak supervision to classify news articles with regards to economic policy uncertainty. Weak supervision is shown to be an efficient machine learning paradigm for applying machine learning models in low resource settings with no or scarce training sets, leveraging domain knowledge and heuristics. We further generated a weak supervision based EPU index that we used to conduct extensive econometric analysis along with the Irish macroeconomic indicators to validate whether our generated index foreshadows weaker macroeconomic performance"
+    "text": "We assess the market risk of the DeFi lending protocols using a multi-asset agent-based model to simulate ensembles of users subject to price-driven liquidation risk. Our multi-asset methodology shows that the protocol's systemic risk is small under stress and that enough collateral is always present to underwrite active loans. Our simulations use a wide variety of historical data to model market volatility and run the agent-based simulation to show that even if all the assets like ETH, BTC and MATIC increase their hourly volatility by more than ten times, the protocol carries less than 0.1\\% default risk given suggested protocol parameter values for liquidation loan-to-value ratio and liquidation incentives."
   },
   {
-    "id": "paper_09",
-    "title": "How does economic policy uncertainty comove with stock markets: New evidence from symmetric thermal optimal path method",
-    "authors": "Ying-Hui Shao; Yan-Hong Yang; Wei-Xing Zhou",
-    "year": "2021",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2106.04421v2",
-    "label": "拟纳入",
-    "text": "We revisit the dynamic relationship between domestic economic policy uncertainty and stock markets using the symmetric thermal optimal path (TOPS) method. We observe different interaction patterns in emerging and developed markets. Economic policy uncertainty drives the stock market in China, while stock markets play a leading role in the UK and the US. Meanwhile, the lead-lag relationship of the three countries reacts significantly to extreme events. Our findings have important implications for investors and policy makers."
-  },
-  {
-    "id": "paper_10",
-    "title": "Wasserstein Index Generation Model: Automatic Generation of Time-series Index with Application to Economic Policy Uncertainty",
-    "authors": "Fangzhou Xie",
-    "year": "2019",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/1908.04369v4",
-    "label": "拟排除",
-    "text": "I propose a novel method, the Wasserstein Index Generation model (WIG), to generate a public sentiment index automatically. To test the model`s effectiveness, an application to generate Economic Policy Uncertainty (EPU) index is showcased."
-  },
-  {
-    "id": "paper_11",
-    "title": "Examining the Effect of Monetary Policy and Monetary Policy Uncertainty on Cryptocurrencies Market",
-    "authors": "Mohammadreza Mahmoudi",
+    "id": "paper_151",
+    "title": "Toxic Liquidation Spirals",
+    "authors": "Jakub Warmuz; Amit Chaudhary; Daniele Pinna",
     "year": "2023",
     "source": "arxiv",
-    "url": "https://arxiv.org/abs/2311.10739v1",
+    "url": "https://arxiv.org/abs/2212.07306",
     "label": "拟排除",
-    "text": "This study investigates the influence of monetary policy and monetary policy uncertainties on Bitcoin returns, utilizing monthly data of BTC, and MPU from July 2010 to August 2023, and employing the Markov Switching Means VAR (MSM-VAR) method. The findings reveal that Bitcoin returns can be categorized into two distinct regimes: 1) regime 1 with low volatility, and 2) regime 2 with high volatility. In both regimes, an increase in MPU leads to a decline in Bitcoin returns: -0.028 in regime 1 and -0.44 in regime 2. This indicates that monetary policy uncertainty exerts a negative influence on Bitcoin returns during both downturns and upswings. Furthermore, the study explores Bitcoin's sensitivity to Federal Open Market Committee (FOMC) decisions."
+    "text": "On November 22nd 2022, the lending platform AAVE v2 (on Ethereum) incurred bad debt resulting from a major liquidation event involving a single user who had borrowed close to \\$40M of CRV tokens using USDC as collateral. This incident has prompted the Aave community to consider changes to its liquidation threshold, and limitations on the number of illiquid coins that can be borrowed on the platform. In this paper, we argue that the bad debt incurred by AAVE was not due to excess volatility in CRV/USDC price activity on that day, but rather a fundamental flaw in the liquidation logic which triggered a toxic liquidation spiral on the platform. We note that this flaw, which is shared by a number of major DeFi lending markets, can be easily overcome with simple changes to the incentives driving liquidations. We claim that halting all liquidations once a user's loan-to-value (LTV) ratio surpasses a certain threshold value can prevent future toxic liquidation spirals and offer substantial improvement in the bad debt that a lending market can expect to incur. Furthermore, we strongly argue that protocols should enact dynamic liquidation incentives and closing factor policies moving forward for optimal management of protocol risk."
   },
   {
-    "id": "paper_12",
-    "title": "Economic Policy Uncertainty Index for Poland: Data, Construction, and Validation",
-    "authors": "Alina M. Landowska; Robert A. Kłopotek; He Zhang",
+    "id": "paper_152",
+    "title": "Interbank Decisions and Margins of Stability: an Agent-Based Stock-Flow Consistent Approach",
+    "authors": "Jessica Reale",
+    "year": "2023",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2306.05860",
+    "label": "拟排除",
+    "text": "This study investigates the functioning of modern payment systems through the lens of banks' maturity mismatch practices, and it examines the effects of banks' refusal to roll over short-term interbank liabilities on financial stability. Within an agent-based stock-flow consistent framework, banks can engage in two segments of the interbank market that differ in maturity, overnight and term. We compare two interbank matching scenarios to assess how bank-specific maturity targets, dependent on the dictates of the Net Stable Funding Ratio, impact the dynamics of the interbank market and the effectiveness of conventional monetary policies. The findings reveal that maturity misalignment between deficit and surplus banks compromises the interbank market's efficiency and increases reliance on the central bank's standing facilities. Monetary policy interest-rate steering practices also become less effective. The study also uncovers a dual stability-based configuration in the banking sector, resembling the segmented European interbank structure. This paper suggests that heterogeneous maturity mismatches between surplus and deficit banks may result in asymmetric funding frictions that might precede credit- and sovereign-risk explanations of interbank tensions. Also, a combined examination of macroprudential tools and rollover-based interbank dynamics can enhance our understanding of how regulatory changes impact the stability of heterogeneous banking sectors."
+  },
+  {
+    "id": "paper_153",
+    "title": "Phase transitions in debt recycling",
+    "authors": "Sabrina Aufiero; Preben Forer; Pierpaolo Vivo; Fabio Caccioli; Silvia Bartolucci",
+    "year": "2025",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2405.19104",
+    "label": "拟排除",
+    "text": "Debt recycling is an aggressive equity extraction strategy that potentially permits faster repayment of a mortgage. While equity progressively builds up as the mortgage is repaid monthly, mortgage holders may obtain another loan they could use to invest on a risky asset. The wealth produced by a successful investment is then used to repay the mortgage faster. The strategy is riskier than a standard repayment plan since fluctuations in the house market and investment's volatility may also lead to a fast default, as both the mortgage and the liquidity loan are secured against the same good. The general conditions of the mortgage holder and the outside market under which debt recycling may be recommended or discouraged have not been fully investigated. In this paper, to evaluate the effectiveness of traditional monthly mortgage repayment versus debt recycling strategies, we build a dynamical model of debt recycling and study the time evolution of equity and mortgage balance as a function of loan-to-value ratio, house market performance, and return of the risky investment. We find that the model has a rich behavior as a function of its main parameters, showing strongly and weakly successful phases - where the mortgage is eventually repaid faster and slower than the standard monthly repayment strategy, respectively - a default phase where the equity locked in the house vanishes before the mortgage is repaid, signalling a failure of the debt recycling strategy, and a permanent re-mortgaging phase - where further investment funds from the lender are continuously secured, but the mortgage is never fully repaid. The strategy's effectiveness is found to be highly sensitive to the initial mortgage-to-equity ratio, the monthly amount of scheduled repayments, and the economic parameters at the outset. The analytical results are corroborated with numerical simulations with excellent agreement."
+  },
+  {
+    "id": "paper_154",
+    "title": "A data-driven econo-financial stress-testing framework to estimate the effect of supply chain networks on financial systemic risk",
+    "authors": "Jan Fialkowski; Christian Diem; András Borsos; Stefan Thurner",
+    "year": "2025",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2502.17044",
+    "label": "拟排除",
+    "text": "Supply chain disruptions constitute an often underestimated risk for financial stability. As in financial networks, systemic risks in production networks arises when the local failure of one firm impacts the production of others and might trigger cascading disruptions that affect significant parts of the economy. Here, we study how systemic risk in production networks translates into financial systemic risk through a mechanism where supply chain contagion leads to correlated bank-firm loan defaults. We propose a financial stress-testing framework for micro- and macro-prudential applications that features a national firm level supply chain network in combination with interbank network layers. The model is calibrated by using a unique data set including about 1 million firm-level supply links, practically all bank-firm loans, and all interbank loans in a small European economy. As a showcase we implement a real COVID-19 shock scenario on the firm level. This model allows us to study how the disruption dynamics in the real economy can lead to interbank solvency contagion dynamics. We estimate to what extent this amplifies financial systemic risk. We discuss the relative importance of these contagion channels and find an increase of interbank contagion by 70% when production network contagion is present. We then examine the financial systemic risk firms bring to banks and find an increase of up to 28% in the presence of the interbank contagion channel. This framework is the first financial systemic risk model to take agent-level dynamics of the production network and shocks of the real economy into account which opens a path for directly, and event-driven understanding of the dynamical interaction between the real economy and financial systems."
+  },
+  {
+    "id": "paper_155",
+    "title": "Optimal macroprudential policy with preemptive bailouts",
+    "authors": "Aliaksandr Zaretski",
+    "year": "2025",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2504.04636",
+    "label": "拟排除",
+    "text": "I study the optimal regulation of a financial sector where individual banks face self-enforcing constraints countering their default incentives. The constrained-efficient social planner can improve over the unregulated equilibrium in two dimensions. First, by internalizing the impact of banks' portfolio decisions on the prices of assets and liabilities that affect the enforcement constraints. Second, by redistributing future net worth from new entrants to surviving banks, which increases the current forward-looking value of all banks, relaxing their enforcement constraints and decreasing the probability of banking crises. The latter can be accomplished with systemic preemptive bailouts that are time consistent and unambiguously welfare improving. Unregulated banks can be both overleveraged and underleveraged depending on the state of the economy, thus macroprudential policy requires both taxes and subsidies, while minimum bank capital requirements are generally ineffective."
+  },
+  {
+    "id": "paper_156",
+    "title": "Financial Regulation and AI: A Faustian Bargain?",
+    "authors": "Christopher Clayton; Antonio Coppola",
+    "year": "2025",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2507.18747",
+    "label": "拟排除",
+    "text": "We examine whether and how granular, real-time predictive models should be integrated into central banks' macroprudential toolkit. First, we develop a tractable framework that formalizes the tradeoff regulators face when choosing between implementing models that forecast systemic risk accurately but have uncertain causal content and models with the opposite profile. We derive the regulator's optimal policy in a setting in which private portfolios react endogenously to the regulator's model choice and policy rule. We show that even purely predictive models can generate welfare gains for a regulator, and that predictive precision and knowledge of causal impacts of policy interventions are complementary. Second, we introduce a deep learning architecture tailored to financial holdings data--a graph transformer--and we discuss why it is optimally suited to this problem. The model learns vector embedding representations for both assets and investors by explicitly modeling the relational structure of holdings, and it attains state-of-the-art predictive accuracy in out-of-sample forecasting tasks including trade prediction."
+  },
+  {
+    "id": "paper_157",
+    "title": "Measuring the Macroeconomic and Financial Stability of Bangladesh",
+    "authors": "Faruque Ahamed; Md Ataur Rahman Chowdhury",
+    "year": "2025",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2507.20340",
+    "label": "拟排除",
+    "text": "This study constructs an Aggregate Financial Stability Index (AFSI) for Bangladesh to evaluate the systemic health and resilience of the countrys financial system during the period from 2016 to 2024. The index incorporates 19 macrofinancial indicators across four key sectors Real Sector, Financial and Monetary Sector, Fiscal Sector and External Sector. Using a normalized scoring approach and equal weighting scheme, sub-indices were aggregated to form a comprehensive measure of financial stability. The findings indicate that while the Real and Fiscal sectors demonstrated modest improvements in FY2024, overall financial stability deteriorated, largely due to poor performance in the Financial and Monetary Sector and continued weakness in the External Sector. Key stress indicators include rising non-performing loans, declining capital adequacy ratios, weak capital market performance, growing external debt, and shrinking foreign exchange reserves. The study highlights the interconnectedness of macro-financial sectors and the urgent need for structural reforms, stronger regulatory oversight, and enhanced macroprudential policy coordination. The AFSI framework developed in this paper offers an early warning tool for policymakers and contributes to the literature on financial stability measurement in emerging economies."
+  },
+  {
+    "id": "paper_158",
+    "title": "The Interaction Between Domestic Monetary Policy and Macroprudential Policy in Israel",
+    "authors": "Jonathan Benchimol; Inon Gamrasni; Michael Kahn; Sigal Ribon; Yossi Saadon; Noam Ben-Ze'ev; Asaf Segal; Yitzchak Shizgal",
+    "year": "2025",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2508.07082",
+    "label": "拟排除",
+    "text": "The global financial crisis (GFC) triggered the use of macroprudential policies imposed on the banking sector. Using bank-level panel data for Israel for the period 2004-2019, we find that domestic macroprudential measures changed the composition of bank credit growth but did not affect the total credit growth rate. Specifically, we show that macroprudential measures targeted at the housing sector moderated housing credit growth but tended to increase business credit growth. We also find that accommodative monetary policy surprises tended to increase bank credit growth before the GFC. We show that accommodative monetary policy surprises increased consumer credit when interacting with macroprudential policies targeting the housing market. Accommodative monetary policy interacted with nonhousing macroprudential measures to increase total credit."
+  },
+  {
+    "id": "paper_159",
+    "title": "Bailouts and Redistribution",
+    "authors": "Mikayel Sukiasyan",
+    "year": "2025",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2509.10933",
+    "label": "拟排除",
+    "text": "What is the best macroprudential regulation when households differ in their exposure to profits from the financial sector? To answer the question, I study a real business cycle model with household heterogeneity and market incompleteness. In the model, shocks are amplified in states with high leverage, leading to lower investment. I consider the problem of a Ramsey planner who can finance transfers with a distortive tax on labor and levy taxes on the balance sheet components of experts. I show that the optimal tax on capital purchases is zero and the optimal policy relies mostly on a tax on deposit issuance. The latter redistributes between agents by affecting the equilibrium rate on deposits. The welfare gains from optimal policy are due to both redistribution and insurance and are larger the more unequal the initial distribution is. A simple tax rule that targets a level of leverage can achieve most of the welfare gains from optimal policy."
+  },
+  {
+    "id": "paper_160",
+    "title": "Dynamic Spatial Treatment Effects and Network Fragility: Theory and Evidence from the 2008 Financial Crisis",
+    "authors": "Tatsuru Kikuchi",
+    "year": "2025",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2511.08602",
+    "label": "拟排除",
+    "text": "The 2008 financial crisis exposed fundamental vulnerabilities in interconnected banking systems, yet existing frameworks fail to integrate spatial propagation with network contagion mechanisms. This paper develops a unified spatial-network framework to analyze systemic risk dynamics, revealing three critical findings that challenge conventional wisdom. First, banking consolidation paradoxically increased systemic fragility: while bank numbers declined 47.3% from 2007 to 2023, network fragility measured by algebraic connectivity rose 315.8%, demonstrating that interconnectedness intensity dominates institutional count. Second, financial contagion propagates globally with negligible spatial decay (boundary d* = 47,474 km), contrasting sharply with localized technology diffusion (d* = 69 km)--a scale difference of 688 times. Third, traditional difference-in-differences methods overestimate crisis impacts by 73.2% when ignoring network structure, producing severely biased policy assessments. Using bilateral exposure data from 156 institutions across 28 countries (2007-2023) and employing spectral analysis of network Laplacian operators combined with spatial difference-in-differences identification, we document that crisis effects amplified over time rather than dissipating, increasing fragility 68.4% above pre-crisis levels with persistent effects through 2023. The consolidation paradox exhibits near-perfect correlation (R = 0.97) between coupling strength and systemic vulnerability, validating theoretical predictions from continuous spatial dynamics. Policy simulations demonstrate network-targeted capital requirements achieve 11.3x amplification effects versus uniform regulations. These findings establish that accurate systemic risk assessment and macroprudential policy design require explicit incorporation of both spatial propagation and network topology."
+  },
+  {
+    "id": "paper_161",
+    "title": "Institutional Learning and Volatility Transmission in ASEAN Equity Markets: A Network-Integrated Regime-Dependent Approach",
+    "authors": "Junlin Yang",
+    "year": "2025",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2511.19824",
+    "label": "拟排除",
+    "text": "This paper investigates how institutional learning and regional spillovers shape volatility dynamics in ASEAN equity markets. Using daily data for Indonesia, Malaysia, the Philippines, and Thailand from 2010 to 2024, we construct a high-frequency institutional learning index via a MIDAS-EPU approach. Unlike existing studies that treat institutional quality as a static background characteristic, this paper models institutions as a dynamic mechanism that reacts to policy shocks, information pressure, and crisis events. Building on this perspective, we introduce two new volatility frameworks: the Institutional Response Dynamics Model (IRDM), which embeds crisis memory, policy shocks, and information flows; and the Network-Integrated IRDM (N-IRDM), which incorporates dynamic-correlation and institutional-similarity networks to capture cross-market transmission. Empirical results show that institutional learning amplifies short-run sensitivity to shocks yet accelerates post-crisis normalization. Crisis-memory terms explain prolonged volatility clustering, while network interactions improve tail behavior and short-horizon forecasts. Robustness checks using placebo and lagged networks indicate that spillovers reflect a strong regional common factor rather than dependence on specific correlation topologies. Diebold-Mariano and ENCNEW tests confirm that the N-IRDM significantly outperforms baseline GARCH benchmarks. The findings highlight a dual role of institutions and offer policy insights on transparency enhancement, macroprudential communication, and coordinated regional governance."
+  },
+  {
+    "id": "paper_162",
+    "title": "A Roof Over Risk: A House Price-at-Risk Framework for Hungary",
+    "authors": "Tibor Szendrei; Nikolett Vágó; Katalin Varga",
     "year": "2026",
     "source": "arxiv",
-    "url": "https://arxiv.org/abs/2611.05640v1",
+    "url": "https://arxiv.org/abs/2602.18592",
     "label": "拟排除",
-    "text": "We construct a continuous monthly Economic Policy Uncertainty (EPU) index for Poland spanning January 2000 to June 2026, following the newspaper-based Baker-Bloom-Davis (BBD) methodology. The index uses six deep-history Polish newspapers (Rzeczpospolita, Parkiet, Gazeta Wyborcza, Dziennik Gazeta Prawna, Gazeta Polska Codziennie, and Puls Biznesu), scaled by article volume, standardized to unit standard deviation over a fixed 2000-2024 baseline (300 months), averaged across available papers each period, and normalized so the baseline mean equals 100. Because newspapers enter the panel at different dates, a naive expanding-panel average can jump at each entry point from a change in composition rather than real uncertainty. We correct for this using the BBD Appendix A splicing procedure: a backward chain-splice from the richest six-paper anchor panel that matches dispersion via a multiplicative scale factor and matches level via a multiplicative ratio over each overlap window, yielding an index that is level-continuous across all entry points. The index rises sharply during the COVID-19 lockdown, the 2022 energy crisis, and the 2023 change of government, with its largest reaction following the 2016 Brexit referendum -- an external event with major implications for Poland's economic-policy environment. In month-on-month changes, Poland's EPU is moderately correlated with the US (0.26) and global (0.25) EPU indices. Together with the event-based evidence, these modest correlations support our central finding: EPU Index PL captures economic policy uncertainty that is predominantly domestic, driven mainly by developments in Poland's own economic policy rather than merely international spillovers, though international shocks remain relevant insofar as they create uncertainty about Poland's own policy decisions."
+    "text": "This paper develops a House Price-at-Risk framework to examine how housing subsidies, credit conditions, and supply factors influence the distribution of house price growth in Hungary. Using quantile regression with adaptive LASSO variable selection, we identify variables driving downside versus upside risks across multiple horizons. Financial stress dominates the lower tail at short horizons, while unemployment and affordability constraints become the primary drivers of downside risk at longer horizons. Housing subsidies exhibit pro-cyclical characteristics, concentrating significant positive effects on the upper quantiles while leaving the lower tail largely unaffected. Supply-side variables display horizon-dependent sign reversals, with construction permits exerting upward pressure on prices in the short run but moderating them as supply materialises. Uncertainty decomposition reveals persistent left-tail dominance across all horizons. These findings suggest that macroprudential frameworks should account for the distributional effects of housing subsidies, particularly their pro-cyclical influence on house price growth."
   },
   {
-    "id": "paper_13",
-    "title": "Adaptive local VAR for dynamic economic policy uncertainty spillover",
-    "authors": "Niels Gillmann; Ostap Okhrin",
-    "year": "2023",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2302.02808v1",
-    "label": "待定",
-    "text": "The availability of data on economic uncertainty sparked a lot of interest in models that can timely quantify episodes of international spillovers of uncertainty. This challenging task involves trading off estimation accuracy for more timely quantification. This paper develops a local vector autoregressive model (VAR) that allows for adaptive estimation of the time-varying multivariate dependency. Under local, we mean that for each point in time, we simultaneously estimate the longest interval on which the model is constant with the model parameters. The simulation study shows that the model can handle one or multiple sudden breaks as well as a smooth break in the data. The empirical application is done using monthly Economic Policy Uncertainty data. The local model highlights that the empirical data primarily consists of long homogeneous episodes, interrupted by a small number of heterogeneous ones, that correspond to crises. Based on this observation, we create a crisis index, which reflects the homogeneity of the sample over time. Furthermore, the local model shows superiority against the rolling window estimation."
-  },
-  {
-    "id": "paper_14",
-    "title": "Preventing crash in stock market: The role of economic policy uncertainty during COVID-19",
-    "authors": "Peng-Fei Dai; Xiong Xiong; Zhifeng Liu; Toan Luu Duc Huynh; Jianjun Sun",
-    "year": "2020",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2010.01043v2",
-    "label": "拟纳入",
-    "text": "This paper investigates the impact of economic policy uncertainty (EPU) on the crash risk of US stock market during the COVID-19 pandemic. To this end, we use the GARCH-S (GARCH with skewness) model to estimate daily skewness as a proxy for the stock market crash risk. The empirical results show the significantly negative correlation between EPU and stock market crash risk, indicating the aggravation of EPU increase the crash risk. Moreover, the negative correlation gets stronger after the global COVID-19 outbreak, which shows the crash risk of the US stock market will be more affected by EPU during the pandemic."
-  },
-  {
-    "id": "paper_15",
-    "title": "Do COVID-19 and crude oil prices drive the US economic policy uncertainty?",
-    "authors": "Claudiu Albulescu",
-    "year": "2020",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2003.07591v1",
-    "label": "拟排除",
-    "text": "This paper investigates the effect of the novel coronavirus and crude oil prices on the United States (US) economic policy uncertainty (EPU). Using daily data for the period January 21-March 13, 2020, our Autoregressive Distributed Lag (ARDL) model shows that the new infection cases reported at global level, and the death ratio, have no significant effect on the US EPU, whereas the oil price negative dynamics leads to increased uncertainty. However, analyzing the situation outside China, we discover that both new case announcements and the COVID-19 associated death ratio have a positive influence on the US EPU."
-  },
-  {
-    "id": "paper_16",
-    "title": "Spillover effects between climate policy uncertainty, energy markets, and food markets: A time-frequency analysis",
-    "authors": "Ting Zhang; Peng-Fei Li; Wei-Xing Zhou",
-    "year": "2025",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2503.06599v1",
-    "label": "拟排除",
-    "text": "The study examines the return connectedness between climate policy uncertainty (CPU), clean energy, fossil energy, and food markets. Using the time-domain method of Diebold and Yilmaz (2012) and frequency-domain methods of Barun{í}k and K{ř}hl{í}k (2018), we find substantial spillover effects between these markets. Furthermore, high frequency domain is the primary driver of overall connectedness. In addition, CPU is a net contributor of return shocks in the short term, whereas it turns to be a net recipient in the medium and long terms. Across all frequencies, clean energy and oils are consistent net recipients, while meat is a dominant net contributor."
-  },
-  {
-    "id": "paper_17",
-    "title": "Time-frequency co-movements between commodities and economic policy uncertainty across different crises",
-    "authors": "M. Belén Arouxet; Aurelio F. Bariviera; Verónica Pastor; Victoria Vampa",
-    "year": "2023",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2304.05517v1",
-    "label": "待定",
-    "text": "Commodity futures constitute an attractive asset class for portfolio managers. Propelled by their low correlation with other assets, commodities begin gaining popularity among investors, as they allow to capture diversification benefits. After more than two decades of active investing experience, this paper examines the time and frequency of spillovers between Economic Policy Uncertainty (Davis, 2016) and a broad set of commodities. The period under examination goes from December 1997 until April 2022, covering political, economic, and even health crises. We apply a wavelet coherence analysis between time series, in order to shed light on the time-frequency comovements and lead-lag relationships. This research finds a distinct impact on the commodities, depending on the nature of the crisis. In particular, during the global financial crisis and the Covid-19 crisis, comovements are stronger in most commodities."
-  },
-  {
-    "id": "paper_18",
-    "title": "Monetary Policy, Uncertainty, and Credit Supply",
-    "authors": "Eric Vansteenberghe",
-    "year": "2025",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2512.12255v1",
-    "label": "拟纳入",
-    "text": "This paper investigates how dispersion in banks' subjective inflation forecasts is a channel of the transmission of monetary policy to credit supply. We extend the Monti-Klein model of monopolistic banking by incorporating risk aversion, subjective beliefs, and ambiguity aversion. The model predicts that greater inflation uncertainty or asymmetry in beliefs raises equilibrium loan rates and amplifies credit rationing. Using AnaCredit loan-level data for France, we estimate finite-mixture density regressions that allow for latent heterogeneity in loan pricing. Empirically, we find that higher subjective uncertainty and asymmetry both increase average lending rates and skew their distribution, disproportionately affecting financially constrained firms in the right tail. Quantitatively, moving from the 25th to the 75th percentile of our indicators raises average borrowing costs by more than 10 basis points, which translates into roughly 0.5 billion euros of additional annual interest expenses for non-financial corporations. By contrast, forecast disagreement has a weaker and less systematic effect. Taken together, these results show that uncertainty and asymmetry in inflation expectations are independent and powerful drivers of credit conditions, underscoring their importance for understanding monetary policy transmission through the banking sector."
-  },
-  {
-    "id": "paper_19",
-    "title": "Uncertainty spill-overs: when policy and financial realms overlap",
-    "authors": "Emanuele Bacchiocchi; Catalin Dragomirescu-Gaina",
-    "year": "2021",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2102.06404v1",
-    "label": "拟纳入",
-    "text": "No matter its source, financial- or policy-related, uncertainty can feed onto itself, inflicting the real economic sector, altering expectations and behaviours, and leading to identification challenges in empirical applications. The strong intertwining between policy and financial realms prevailing in Europe, and in Euro Area in particular, might complicate the problem and create amplification mechanisms difficult to pin down. To reveal the complex transmission of country-specific uncertainty shocks in a multi-country setting, and to properly account for cross-country interdependencies, we employ a global VAR specification for which we adapt an identification approach based on magnitude restrictions. Once we separate policy uncertainty from financial uncertainty shocks, we find evidence of important cross-border uncertainty spill-overs. We also uncover a new amplification mechanism for domestic uncertainty shocks, whose true nature becomes more blurred once they cross the national boundaries and spill over to other countries. With respect to ECB policy reactions, we reveal stronger but less persistent responses to financial uncertainty shocks compared to policy uncertainty shocks. This points to ECB adopting a more (passive or) accommodative stance towards the former, but a more pro-active stance towards the latter shocks, possibly as an attempt to tame policy uncertainty spill-overs and prevent the fragmentation of the Euro Area financial markets."
-  },
-  {
-    "id": "paper_20",
-    "title": "The impact of external uncertainties on the extreme return connectedness between food, fossil energy, and clean energy markets",
-    "authors": "Ting Zhang; Hai-Chuan Xu; Wei-Xing Zhou",
-    "year": "2025",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2503.06603v1",
-    "label": "拟排除",
-    "text": "We investigate the extreme return connectedness between the food, fossil energy, and clean energy markets using the quantile connectedness approach, which combines the traditional spillover index with quantile regression. Our results show that return connectedness at the tails (57.91% for the right tail and 61.47% for the left tail) is significantly higher than at the median (23.02%). Further-more, dynamic analysis reveals that connectedness fluctuates over time, with notable increases during extreme events. Among these markets, fossil energy market consistently acts as the net receiver, while clean energy market primarily serves as the net transmitter. Additionally, we use linear and nonlinear ARDL models to examine the role of external uncertainties on return connectedness. We find that climate policy uncertainty (CPU), geopolitical risk (GPR), and the COVID-19pandemic significantly impact median connectedness, while economic policy uncertainty (EPU),GPR, and trade policy uncertainty (TPU) are crucial drivers of extreme connectedness. Our findings provide valuable insights for investors and policymakers on risk spillover effects between food and energy markets under both normal and extreme market conditions."
-  },
-  {
-    "id": "paper_21",
-    "title": "A Century of Economic Policy Uncertainty Through the French-Canadian Lens",
-    "authors": "David Ardia; Keven Bluteau; Alaa Kassem",
-    "year": "2021",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2106.05240v2",
-    "label": "拟排除",
-    "text": "A novel token-distance-based triple approach is proposed for identifying EPU mentions in textual documents. The method is applied to a corpus of French-language news to construct a century-long historical EPU index for the Canadian province of Quebec. The relevance of the index is shown in a macroeconomic nowcasting experiment."
-  },
-  {
-    "id": "paper_22",
-    "title": "COVID-19 Induced Economic Uncertainty: A Comparison between the United Kingdom and the United States",
-    "authors": "Ugur Korkut Pata",
-    "year": "2020",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2007.07839v1",
-    "label": "拟排除",
-    "text": "The purpose of this study is to investigate the effects of the COVID-19 pandemic on economic policy uncertainty in the US and the UK. The impact of the increase in COVID-19 cases and deaths in the country, and the increase in the number of cases and deaths outside the country may vary. To examine this, the study employs bootstrap ARDL cointegration approach from March 8, 2020 to May 24, 2020. According to the bootstrap ARDL results, a long-run equilibrium relationship is confirmed for five out of the 10 models. The long-term coefficients obtained from the ARDL models suggest that an increase in COVID-19 cases and deaths outside of the UK and the US has a significant effect on economic policy uncertainty. The US is more affected by the increase in the number of COVID-19 cases. The UK, on the other hand, is more negatively affected by the increase in the number of COVID-19 deaths outside the country than the increase in the number of cases. Moreover, another important finding from the study demonstrates that COVID-19 is a factor of great uncertainty for both countries in the short-term."
-  },
-  {
-    "id": "paper_23",
-    "title": "Navigating the energy trilemma during geopolitical and environmental crises",
-    "authors": "Richard S. J. Tol",
-    "year": "2023",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2301.07671v1",
-    "label": "拟排除",
-    "text": "There are many indicators of energy security. Few measure what really matters -- affordable and reliable energy supply -- and the trade-offs between the two. Reliability is physical, affordability is economic. Russia's latest invasion of Ukraine highlights some of the problems with energy security, from long-term contracts being broken to supposedly secure supplies being diverted to retired power plants being recommissioned to spillovers to other markets. The transition to carbon-free energy poses new challenges for energy security, from a shift in dependence from some resources (coal, oil, gas) to others (rare earths, wind, sunshine) to substantial redundancies in the energy capital stock to undercapitalized energy companies, while regulatory uncertainty deters investment. Renewables improve energy security in one dimension, but worsen it in others, particularly long spells of little wind. Security problems with rare earths and borrowed capital are less pronounced, as stock rather than flow."
-  },
-  {
-    "id": "paper_24",
-    "title": "Uncertainty and financial market resilience: Evidence from China",
-    "authors": "Si-Yao Wei; Kun-Liang Jiang; Wei-Xing Zhou",
-    "year": "2024",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2409.18422v3",
-    "label": "拟纳入",
-    "text": "Financial market resilience reflects the ability of a financial market to withstand external shocks and to recover from them, while its measurement has yet to be standardized. Accordingly, this paper quantifies the adaptability and recoverability of China's total financial market and five key sub-markets as both proxy indicators of their resilience. The results highlight the event-driven nature of China's financial market resilience and reveal a strong correlation between the two indicators, which is more pronounced in the stock and bond markets. Using the Diebold-Yilmaz connectedness approach, we further examine volatility spillovers among resilience of sub-markets and identify the foreign exchange market as a major transmitter of spillovers, whereas the stock and bulk commodity markets primarily act as net recipients of spillovers. Moreover, we analyze the impacts of five China-related uncertainties on financial market resilience. Overall, geopolitical risks, economic and trade policy uncertainty, and U.S.-China tensions exert significant negative impacts on total market resilience, while the effect of climate policy uncertainty remains less pronounced. Importantly, the impacts of different uncertainties exhibit heterogeneity across resilience of sub-markets. Our findings not only enrich the resilience measurement of financial market but also provide new evidence to inform targeted risk management and policy design aimed at strengthening financial system's resilience."
-  },
-  {
-    "id": "paper_25",
-    "title": "Mitigating Financial Frictions in Agriculture: A Framework for Stablecoin Adoption",
-    "authors": "Xinyu Li",
-    "year": "2025",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2507.14970v1",
-    "label": "拟排除",
-    "text": "Persistent financial frictions - including price volatility, constrained credit access, and supply chain inefficiencies - have long hindered productivity and welfare in the global agricultural sector. This paper provides a theoretical and applied analysis of how fiat-collateralized stablecoins, a class of digital currency pegged to a stable asset like the U.S. dollar, can address these long-standing challenges. We develop a farm-level profit maximization model incorporating transaction costs and credit constraints to demonstrate how stablecoins can enhance economic outcomes by (1) reducing the costs and risks of cross-border trade, (2) improving the efficiency and transparency of supply chain finance through smart contracts, and (3) expanding access to credit for smallholder farmers. We analyze key use cases, including parametric insurance and trade finance, while also considering the significant hurdles to adoption, such as regulatory uncertainty and the digital divide. The paper concludes that while not a panacea, stablecoins represent a significant financial technology with the potential to catalyze a paradigm shift in agricultural economics, warranting further empirical investigation and policy support."
-  },
-  {
-    "id": "paper_26",
-    "title": "Spillover Effects of US Monetary Policy on Emerging Markets Amidst Uncertainty",
-    "authors": "Povilas Lastauskas; Anh Dinh Minh Nguyen",
-    "year": "2024",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2402.07266v1",
-    "label": "待定",
-    "text": "This paper examines the impact of US monetary policy tightening on emerging markets, distinguishing between direct and indirect spillover effects using the global vector autoregression with stochastic volatility covering 32 countries. The paper demonstrates that an increase in the US interest rate significantly reduces output for emerging markets, leading to larger, more prolonged, and persistent declines. Such an impact is further intensified by global trade integration, causing a sharper yet slightly quicker rebounding output drop. The spillover effects are significantly amplified when US monetary policy tightening is accompanied by an increase in monetary policy uncertainty. Finally, emerging markets exhibit considerable heterogeneity in their responses to US monetary policy shocks."
-  },
-  {
-    "id": "paper_27",
-    "title": "The quest for explosive bubbles in the Indonesian Rupiah/US exchange rate: Does the uncertainty trinity matter?",
-    "authors": "Abdul Khaliq; Syafruddin Karimi; Werry Darta Taifur; Endrizal Ridwan",
-    "year": "2025",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2505.02869v1",
-    "label": "待定",
-    "text": "The Generalized Supremum Augmented Dickey-Fuller (GSADF) technique is performed to resolve whether the Indonesian Rupiah/US exchange rate has experienced multiple explosive bubbles. The GSADF uncovers that the Indonesian Rupiah/US exchange rate deviates from the fundamental values by six times from January 1985 to September 2023, periodically indicating the presence of numerous explosive behaviors. Once the full-sample period separates into the managed-floating regime and the free-floating regime, the GSADF still detects multiple bubbles. Of particular curiosity on uncertainty trinity, this study underlines that global geopolitical risk negatively drives explosive actions in the ratio of exchange rates for non-traded and traded goods. The global economic policy uncertainty negatively affects speculative bubbles in the exchange rate and the ratio of exchange rates for non-traded. The country's geopolitical risks negatively strike only speculative bubbles in the exchange rate. Further, we find heterogeneity in our results by examining different exchange rate systems. The robustness checks further firmly ascertain across baseline empirical findings."
-  },
-  {
-    "id": "paper_28",
-    "title": "Does the price of strategic commodities respond to U.S. Partisan Conflict?",
-    "authors": "Yong Jiang; Yi-Shuai Ren; Chao-Qun Ma; Jiang-Long Liu; Basil Sharp",
-    "year": "2018",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/1810.08396v2",
-    "label": "拟排除",
-    "text": "A noteworthy feature of U.S. politics in recent years is serious partisan conflict, which has led to intensifying polarization and exacerbating high policy uncertainty. The US is a significant player in oil and gold markets. Oil and gold also form the basis of important strategic reserves in the US. We investigate whether U.S. partisan conflict affects the returns and price volatility of oil and gold using a parametric test of Granger causality in quantiles. The empirical results suggest that U.S. partisan conflict has an effect on the returns of oil and gold, and the effects are concentrated at the tail of the conditional distribution of returns. More specifically, the partisan conflict mainly affects oil returns when the crude oil market is in a bearish state (lower quantiles). By contrast, partisan conflict matters for gold returns only when the gold market is in a bullish scenario (higher quantiles). In addition, for the volatility of oil and gold, the predictability of partisan conflict index virtually covers the entire distribution of volatility."
-  },
-  {
-    "id": "paper_29",
-    "title": "\"Digitwashing\": The Gap between Words and Deeds in Digital Transformation and Stock Price Crash Risk",
-    "authors": "Shutter Zor",
-    "year": "2024",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2403.01360v1",
-    "label": "拟排除",
-    "text": "The contrast between companies' \"fleshy\" promises and the \"skeletal\" performance in digital transformation may lead to a higher risk of stock price crash. This paper selects a sample of Shanghai and Shenzhen A-share listed companies from 2010 to 2021, empirically analyses the specific impact of the gap between words and deeds in digital transformation (GDT) on the stock price crash risk, and explores the possible causes of GDT. We found that GDT significantly increases the stock price crash risk, and this finding is still valid after a series of robustness tests. In a further study, a deeper examination of the causes of GDT reveals that firms' perceptions of economic policy uncertainty significantly increase GDT, and the effect is more pronounced in the sample of loss-making firms. At the same time, the results of the heterogeneity test suggest that investors are more tolerant of state-owned enterprises when they are in the GDT situation. Taken together, we provide a concrete bridge between the two measures of digital transformation - digital text frequency and digital technology share - and offer new insights to enhance capital market stability."
-  },
-  {
-    "id": "paper_30",
-    "title": "Machine learning and economic forecasting: the role of international trade networks",
-    "authors": "Thiago C. Silva; Paulo V. B. Wilhelm; Diego R. Amancio",
-    "year": "2024",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2404.08712v1",
-    "label": "拟排除",
-    "text": "This study examines the effects of de-globalization trends on international trade networks and their role in improving forecasts for economic growth. Using section-level trade data from nearly 200 countries from 2010 to 2022, we identify significant shifts in the network topology driven by rising trade policy uncertainty. Our analysis highlights key global players through centrality rankings, with the United States, China, and Germany maintaining consistent dominance. Using a horse race of supervised regressors, we find that network topology descriptors evaluated from section-specific trade networks substantially enhance the quality of a country's GDP growth forecast. We also find that non-linear models, such as Random Forest, XGBoost, and LightGBM, outperform traditional linear models used in the economics literature. Using SHAP values to interpret these non-linear model's predictions, we find that about half of most important features originate from the network descriptors, underscoring their vital role in refining forecasts. Moreover, this study emphasizes the significance of recent economic performance, population growth, and the primary sector's influence in shaping economic growth predictions, offering novel insights into the intricacies of economic growth forecasting."
-  },
-  {
-    "id": "paper_31",
-    "title": "Electoral Polls and Economic Uncertainty: an Analysis of the Last Two U.S. Presidential Elections",
-    "authors": "Giampiero M. Gallo; Demetrio Lacava; Edoardo Otranto",
+    "id": "paper_163",
+    "title": "A Semi-Structural Model with Household Debt for Israel",
+    "authors": "Alex Ilek; Nimrod Cohen",
     "year": "2026",
     "source": "arxiv",
-    "url": "https://arxiv.org/abs/2601.21534v1",
+    "url": "https://arxiv.org/abs/2603.11013",
     "label": "拟排除",
-    "text": "This paper examines the dynamic relationship between electoral polls and indicators of economic and financial uncertainty during the last two U.S. presidential elections (2020 and 2024). Using daily polling data on Donald Trump and measures such as the Aruoba-Diebold-Scotti Business Conditions Index, the 5-year Breakeven Inflation Rate, the Trade Policy Uncertainty index, and the VIX, we estimate conditional correlation models to capture time-varying interactions. The analysis reveals that in 2020, correlations between polls and uncertainty measures were highly dynamic and event-driven, reflecting the influence of exogenous shocks (COVID-19, oil price collapse) and political milestones (primaries, debates). In contrast, during the 2024 campaign, correlations remained close to zero, stable, and largely unresponsive to shocks, suggesting that entrenched polarization and non-economic events (e.g., assassination attempt, candidate changes) muted the economic channel. The study highlights how the interplay between voter sentiment, financial markets, and uncertainty varies across electoral contexts, offering a methodological contribution through the application of Dynamic Conditional Correlation models to political data and policy-relevant insights on the conditions under which economic fundamentals influence electoral dynamics."
+    "text": "We propose a semi-structural DSGE model for the Israeli economy, as a small open economy, which contains a financial friction in the household sector credit market. Such a friction is reflected in a positive relationship between households' leverage ratio and their interest rate (credit spread) on debt, as evident in the Israeli data. Our main purpose is to evaluate the implications of such a friction on the implementation of monetary policy and macroprudential policy. Our two main findings are: First, it is important that the monetary policy will react also to developments in the credit market, such as credit spread widening, to increase effectiveness in achieving its main goals of stabilizing inflation and real activity. Second, macroprudential policy may increase the sensitivity of households' credit spread to their leverage. Thus, this policy can mitigate or even prevent over-borrowing and reduce the risk of a debt deleveraging crisis. Moreover, in a case of demand weakness and debt deleveraging, in addition to accommodative monetary policy, the macroprudential policy may contribute to stimulating demand due to a corresponding reduction in credit spread."
   },
   {
-    "id": "paper_32",
-    "title": "Decarbonization of financial markets: a mean-field game approach",
-    "authors": "Pierre Lavigne; Peter Tankov",
-    "year": "2023",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2301.09163v2",
-    "label": "拟排除",
-    "text": "We develop a financial market model in which a large population of firms chooses dynamic emission strategies under climate transition risk, interacting with both environmentally concerned and neutral investors. Firms face a trade-off between financial returns and environmental performance, while their decisions are coupled through an equilibrium stochastic discount factor determined by investors' portfolio allocations. The framework is formulated as a mean-field game, for which we establish existence and uniqueness of a Nash equilibrium among firms. We propose a convergent numerical scheme to compute the equilibrium and use it to study how climate transition risk and green-minded investors affect decarbonization dynamics and asset prices. Our results show that uncertainty about future climate risks and policies increases aggregate emissions and widens valuation spreads between green and brown firms. Although environmentally concerned investors can partially offset these effects by raising the cost of capital for high-emission firms and incentivizing emission reductions, policy uncertainty weakens their impact. Even a large share of green-minded investors is insufficient to reverse emission growth when future climate policies are unclear, highlighting the crucial role of credible and predictable climate policy in enabling financial markets to support decarbonization."
-  },
-  {
-    "id": "paper_33",
-    "title": "The Effects of COVID-19 and the Russia-Ukraine War on Inward Foreign Direct Investment",
-    "authors": "MS Hosen; SM Hossain; MN Mia; MR Chowdhury",
-    "year": "2024",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2401.03096v1",
-    "label": "拟排除",
-    "text": "Inward Foreign Direct Investment (IFDI) into Europe and Asian developing countries like Bangladesh is experimentally examined in this study. IFDI in emerging markets has been boosted by global investment and inflow influenced by resource availability and public policy. The economic policy uncertainty on IFDI in 13 countries is explored at a time when the crisis between Russia and Ukraine war is having a global impact. Microeconomic factors affected Gross Domestic Product (GDP) growth, inflation, interest rates, and the currency rate fluctuated with IFDI, which mostly shocked during COVID-19 and the Russia-Ukraine war. With data from the World Bank and the United Nations Conference on Trade and Development (UNCTAD) database, we compile a panel dataset covering 2018-2022. The researchers used a mixture of panel and linear regression analysis using a random effect model. Our findings show that the impact of global rates hurts IFDI in 13 selected countries. There is a correlation between a country's ability to enforce contracts and the amount of Inward FDI it receives. Using the top 13 hosts of incoming FDI flows COVID-19 and Russia-Ukraine wartime series analysis gives valuable information for policymakers in the remaining countries chosen to attract IFDI inflows."
-  },
-  {
-    "id": "paper_34",
-    "title": "Pruned Wasserstein Index Generation Model and wigpy Package",
-    "authors": "Fangzhou Xie",
-    "year": "2020",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2004.00999v3",
-    "label": "拟排除",
-    "text": "Recent proposal of Wasserstein Index Generation model (WIG) has shown a new direction for automatically generating indices. However, it is challenging in practice to fit large datasets for two reasons. First, the Sinkhorn distance is notoriously expensive to compute and suffers from dimensionality severely. Second, it requires to compute a full $N\\times N$ matrix to be fit into memory, where $N$ is the dimension of vocabulary. When the dimensionality is too large, it is even impossible to compute at all. I hereby propose a Lasso-based shrinkage method to reduce dimensionality for the vocabulary as a pre-processing step prior to fitting the WIG model. After we get the word embedding from Word2Vec model, we could cluster these high-dimensional vectors by $k$-means clustering, and pick most frequent tokens within each cluster to form the \"base vocabulary\". Non-base tokens are then regressed on the vectors of base token to get a transformation weight and we could thus represent the whole vocabulary by only the \"base tokens\". This variant, called pruned WIG (pWIG), will enable us to shrink vocabulary dimension at will but could still achieve high accuracy. I also provide a \\textit{wigpy} module in Python to carry out computation in both flavor. Application to Economic Policy Uncertainty (EPU) index is showcased as comparison with existing methods of generating time-series sentiment indices."
-  },
-  {
-    "id": "paper_35",
-    "title": "Dynamic Risk in the U.S. Banking System: An Analysis of Sentiment, Policy Shocks, and Spillover Effects",
-    "authors": "Haibo Wang; Jun Huang; Lutfu S Sua; Jaime Ortiz; Jinshyang Roan; Bahram Alidaee",
+    "id": "paper_164",
+    "title": "Topology as information: Network effects in corporate lending",
+    "authors": "Anna Pirogova; Anna Mancini; Tiziano Squartini; Giulio Cimini",
     "year": "2026",
     "source": "arxiv",
-    "url": "https://arxiv.org/abs/2601.01783v1",
-    "label": "拟纳入",
-    "text": "The 2023 U.S. banking crisis propagated not through direct financial linkages but through a high-frequency, information-based contagion channel. This paper moves beyond exploration analysis to test the \"too-similar-to-fail\" hypothesis, arguing that risk spillovers were driven by perceived similarities in bank business models under acute interest rate pressure. Employing a Time-Varying Parameter Vector Autoregression (TVP-VAR) model with 30-day rolling windows, a method uniquely suited for capturing the rapid network shifts inherent in a panic, we analyze daily stock returns for the four failed institutions and a systematically selected peer group of surviving banks vulnerable to the same risks from March 18, 2022, to March 15, 2023. Our results provide strong evidence for this contagion channel: total system connectedness surged dramatically during the crisis peak, and we identify SIVB, FRC, and WAL as primary net transmitters of risk while their perceived peers became significant net receivers, a key dynamic indicator of systemic vulnerability that cannot be captured by asset-by-asset analysis. We further demonstrate that these spillovers were significantly amplified by market sentiment (as measured by the VIX) and economic policy uncertainty (EPU). By providing a clear conceptual framework and robust empirical validation, our findings confirm the persistence of systemic risks within the banking network and highlight the importance of real-time monitoring in strengthening financial stability."
-  },
-  {
-    "id": "paper_36",
-    "title": "Where do local markets fit in the current European Electricity Market structures?",
-    "authors": "Sergio Potenciano Menci; Laura Andolfi; Rawan Akkouch",
-    "year": "2025",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2504.13919v1",
+    "url": "https://arxiv.org/abs/2603.12417",
     "label": "拟排除",
-    "text": "European electricity markets have been complex since their inception. Policies and technologies advancing renewable integration, consumer empowerment, flexibility, and electrification are reshaping generation and consumption, increasing this complexity. System operators face congestion, voltage management, and redispatch challenges while market actors navigate imbalances and volatility. New market structures, such as energy communities and local flexibility markets, aim to address local energy dynamics and integrate decentralized flexibility. However, their fit within existing market frameworks remains unclear, leading to inconsistent interpretations and regulatory uncertainties. This manuscript presents a graphical classification of local markets, positioning them within electricity procurement (e.g., wholesale) and system operation (e.g., ancillary) services while illustrating their interrelations. Despite their potential, these markets remain in early development, facing regulatory ambiguities, resource limitations, and coordination challenges."
+    "text": "A central challenge in financial economics is understanding how credit networks form under informational noise. We introduce the concept of topological capital, arguing that banks increasingly rely on topological certification, interpreting a borrower's connectivity as a primary proxy for creditworthiness. Using a novel dataset of bank-firm relationships manually extracted from Italian financial statements, we implement a multi-stage empirical framework, benchmarking empirical patterns against a maximum-entropy benchmark, to separate the determinants of credit access from those of loan volumes. Our results indicate that network topology systematically outperforms traditional fundamentals. In the link-formation stage, connectivity breeds further connectivity through an amplified preferential attachment mechanism. In the loan-sizing stage, network strength absorbs the explanatory power of balance-sheet metrics, documenting a profound network substitution effect where topological signals effectively replace physical collateral across all corporate segments. For SMEs, we identify a critical signal divergence: reported debt acts as a risk signal, while network footprint serves as market validation. Furthermore, we reveal a diversification paradox: while firms fragment debt to avoid hold-up risks, over-diversification leads to a complexity penalty that stagnates credit depth and inflates systemic Loss Given Default. Ultimately, our findings signal the twilight of the balance sheet as the primary anchor of corporate lending, calling for a shift toward topological macro-prudential supervision to manage vulnerabilities invisible to traditional bilateral indicators."
   },
   {
-    "id": "paper_37",
-    "title": "An AI-powered Tool for Central Bank Business Liaisons: Quantitative Indicators and On-demand Insights from Firms",
-    "authors": "Nicholas Gray; Finn Lattimore; Kate McLoughlin; Callan Windsor",
-    "year": "2025",
+    "id": "paper_165",
+    "title": "Risk Capacity and Optimal Monetary Policy",
+    "authors": "Rui Sun",
+    "year": "2026",
     "source": "arxiv",
-    "url": "https://arxiv.org/abs/2506.18505v1",
-    "label": "待定",
-    "text": "In a world of increasing policy uncertainty, central banks are relying more on soft information sources to complement traditional economic statistics and model-based forecasts. One valuable source of soft information comes from intelligence gathered through central bank liaison programs -- structured programs in which central bank staff regularly talk with firms to gather insights. This paper introduces a new text analytics and retrieval tool that efficiently processes, organises, and analyses liaison intelligence gathered from firms using modern natural language processing techniques. The textual dataset spans 25 years, integrates new information as soon as it becomes available, and covers a wide range of business sizes and industries. The tool uses both traditional text analysis techniques and powerful language models to provide analysts and researchers with three key capabilities: (1) quickly querying the entire history of business liaison meeting notes; (2) zooming in on particular topics to examine their frequency (topic exposure) and analysing the associated tone and uncertainty of the discussion; and (3) extracting precise numerical values from the text, such as firms' reported figures for wages and prices growth. We demonstrate how these capabilities are useful for assessing economic conditions by generating text-based indicators of wages growth and incorporating them into a nowcasting model. We find that adding these text-based features to current best-in-class predictive models, combined with the use of machine learning methods designed to handle many predictors, significantly improves the performance of nowcasts for wages growth. Predictive gains are driven by a small number of features, indicating a sparse signal in contrast to other predictive problems in macroeconomics, where the signal is typically dense."
-  },
-  {
-    "id": "paper_38",
-    "title": "Most certainly certain? The Impact of Contract for Difference Design on Renewables' Strike Prices and Electricity Market Risks",
-    "authors": "Silke Johanndeiter; Jonas Finke; Justus Heuer",
-    "year": "2025",
-    "source": "arxiv",
-    "url": "https://arxiv.org/abs/2512.17508v1",
+    "url": "https://arxiv.org/abs/2603.21044",
     "label": "拟排除",
-    "text": "Weather, technological and regulatory uncertainties expose actors in highly renewable electricity markets to substantial price and volume risks. Two-way Contracts for Difference (CfDs) can mitigate these risks. They stipulate payments between the government and generators of renewable electricity based on the difference of a strike and a reference price, whose definition and unit of payment differ between CfD designs. We study the effect of three different CfD designs on wind power profit and consumer price volatility under the consideration of uncertain market outcomes in a highly renewable, sector-coupled electricity market. First, we analytically derive optimal strike prices under uncertainty. Second, we numerically determine optimal strike prices based on market expectations retrieved from optimising a set of 36 market scenarios in an energy system model. Third, we study the distribution of ex post market revenues, CfD payments and consumer prices across all 36 scenarios. Compared to purely market-based consumer prices and investor profits, we find all CfDs to significantly reduce volatility. For consumer prices, results show no substantial differences between CfD designs. For investor profits, we identify the highest volatility reduction under a capacity-based CfD with a reference price similar to power plants' individual market revenues. Since such a CfD design is known to diminish the effect of price signals on investment decisions, our results reveal a trade-off between incentivising system-friendliness and reducing investor risk."
+    "text": "We characterize optimal monetary policy when policy endogenously moves risk premia through redistribution across agents who differ in their willingness to bear risk. The analytical core is Marginal Risk Capacity, the covariance of monetary policy exposures with marginal propensities to take risk. This sufficient statistic governs this channel as MPCs govern the consumption channel. MRC enters the Ramsey criterion as a risk premium wedge that breaks divine coincidence, vanishes if and only if macroprudential tools are available, and generates a new inflation bias under discretion. Solving the Ramsey problem globally reveals a risk capacity trap where transmission collapses, and optimal policy preemptively prevents it."
   },
   {
-    "id": "paper_39",
-    "title": "Moment connectedness and driving factors in the energy-food nexus: A time-frequency perspective",
-    "authors": "Yun-Shi Dai; Peng-Fei Dai; Stéphane Goutte; Duc Khuong Nguyen; Wei-Xing Zhou",
+    "id": "paper_166",
+    "title": "Stability and Identification with Optimal Macroprudential Policy Rules",
+    "authors": "Jean-Bernard Chatelain; Kirsten Ralf",
+    "year": "2014",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/1404.3347",
+    "label": "拟排除",
+    "text": "This paper investigates the identification, the determinacy and the stability of ad hoc, \"quasi-optimal\" and optimal policy rules augmented with financial stability indicators (such as asset prices deviations from their fundamental values) and minimizing the volatility of the policy interest rates, when the central bank precommits to financial stability. Firstly, ad hoc and quasi-optimal rules parameters of financial stability indicators cannot be identified. For those rules, non zero policy rule parameters of financial stability indicators are observationally equivalent to rule parameters set to zero in another rule, so that they are unable to inform monetary policy. Secondly, under controllability conditions, optimal policy rules parameters of financial stability indicators can all be identified, along with a bounded solution stabilizing an unstable economy as in Woodford (2003), with determinacy of the initial conditions of non- predetermined variables."
+  },
+  {
+    "id": "paper_167",
+    "title": "Taming the Basel Leverage Cycle",
+    "authors": "Christoph Aymanns; Fabio Caccioli; J. Doyne Farmer; Vincent W. C. Tan",
+    "year": "2015",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/1507.04136",
+    "label": "拟排除",
+    "text": "Effective risk control must make a tradeoff between the microprudential risk of exogenous shocks to individual institutions and the macroprudential risks caused by their systemic interactions. We investigate a simple dynamical model for understanding this tradeoff, consisting of a bank with a leverage target and an unleveraged fundamental investor subject to exogenous noise with clustered volatility. The parameter space has three regions: (i) a stable region, where the system always reaches a fixed point equilibrium; (ii) a locally unstable region, characterized by cycles and chaotic behavior; and (iii) a globally unstable region. A crude calibration of parameters to data puts the model in region (ii). In this region there is a slowly building price bubble, resembling a \"Great Moderation\", followed by a crash, with a period of approximately 10-15 years, which we dub the \"Basel leverage cycle\". We propose a criterion for rating macroprudential policies based on their ability to minimize risk for a given average leverage. We construct a one parameter family of leverage policies that allows us to vary from the procyclical policies of Basel II or III, in which leverage decreases when volatility increases, to countercyclical policies in which leverage increases when volatility increases. We find the best policy depends critically on three parameters: The average leverage used by the bank; the relative size of the bank and the fundamentalist, and the amplitude of the exogenous noise. Basel II is optimal when the exogenous noise is high, the bank is small and leverage is low; in the opposite limit where the bank is large or leverage is high the optimal policy is closer to constant leverage. We also find that systemic risk can be dramatically decreased by lowering the leverage target adjustment speed of the banks."
+  },
+  {
+    "id": "paper_168",
+    "title": "Can banks default overnight? Modeling endogenous contagion on O/N interbank market",
+    "authors": "Paweł Smaga; Mateusz Wiliński; Piotr Ochnicki; Piotr Arendarski; Tomasz Gubiec",
+    "year": "2016",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/1603.05142",
+    "label": "拟排除",
+    "text": "We propose a new model of the liquidity driven banking system focusing on overnight interbank loans. This significant branch of the interbank market is commonly neglected in the banking system modeling and systemic risk analysis. We construct a model where banks are allowed to use both the interbank and the securities markets to manage their liquidity demand and supply as driven by prudential requirements in a volatile environment. The network of interbank loans is dynamic and simulated every day. We show how only the intrasystem cash fluctuations, without any external shocks, may lead to systemic defaults, what may be a symptom of the self-organized criticality of the system. We also analyze the impact of different prudential regulations and market conditions on the interbank market resilience. We confirm that central bank's asset purchase programs, limiting the declines in government bond prices, can successfully stabilize bank's liquidity demand. The model can be used to analyze the interbank market impact of macroprudential tools."
+  },
+  {
+    "id": "paper_169",
+    "title": "DeXposure-FM: A Time-series, Graph Foundation Model for Credit Exposures and Stability on Decentralized Financial Networks",
+    "authors": "Aijie Shu; Wenbin Wu; Gbenga Ibikunle; Fengxiang He",
+    "year": "2026",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2602.03981",
+    "label": "拟排除",
+    "text": "Credit exposure in Decentralized Finance (DeFi) is often implicit and token-mediated, creating a dense web of inter-protocol dependencies. Thus, a shock to one token may result in significant and uncontrolled contagion effects. As the DeFi ecosystem becomes increasingly linked with traditional financial infrastructure through instruments, such as stablecoins, the risk posed by this dynamic demands more powerful quantification tools. We introduce DeXposure-FM, the first time-series, graph foundation model for measuring and forecasting inter-protocol credit exposure on DeFi networks, to the best of our knowledge. Employing a graph-tabular encoder, with pre-trained weight initialization, and multiple task-specific heads, DeXposure-FM is trained on the DeXposure dataset that has 43.7 million data entries, across 4,300+ protocols on 602 blockchains, covering 24,300+ unique tokens. The training is operationalized for credit-exposure forecasting, predicting the joint dynamics of (1) protocol-level flows, and (2) the topology and weights of credit-exposure links. The DeXposure-FM is empirically validated on two machine learning benchmarks; it consistently outperforms the state-of-the-art approaches, including a graph foundation model and temporal graph neural networks. DeXposure-FM further produces financial economics tools that support macroprudential monitoring and scenario-based DeFi stress testing, by enabling protocol-level systemic-importance scores, sector-level spillover and concentration measures via a forecast-then-measure pipeline. Empirical verification fully supports our financial economics tools. The model and code have been publicly available. Model: https://huggingface.co/EVIEHub/DeXposure-FM. Code: https://github.com/EVIEHub/DeXposure-FM."
+  },
+  {
+    "id": "paper_170",
+    "title": "Macroprudential Policy and Downside Risk: Regime-Dependent Effects of Capital Regulation",
+    "authors": "Vivien Czofa; Tibor Szendrei; Katalin Varga",
+    "year": "2026",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2608.14307",
+    "label": "拟排除",
+    "text": "This paper employs a Threshold Bayesian Vector Autoregression (TBVAR) to estimate the regime-dependent macroeconomic effects of capital regulation in Hungary. Using the Factor-based Index of Systemic Stress (FISS) as the threshold variable, the model identifies normal and stress regimes consistent with the occasionally binding constraints literature. The TBVAR offers a practical multivariate alternative to Growth-at-Risk for data-constrained economies. Generalised impulse responses reveal a pronounced asymmetry: releasing regulatory capital during stress raises GDP growth at the peak, with effects persisting for roughly twenty months, while the cost of accumulating capital in the normal regime is economically negligible. These findings are robust to alternative Cholesky orderings, sample periods, and credit variable definitions, providing direct empirical support for the countercyclical operation of the capital buffer."
+  },
+  {
+    "id": "paper_171",
+    "title": "Hierarchical contagions in the interdependent financial network",
+    "authors": "William A. Barnett; Xue Wang; Hai-Chuan Xu; Wei-Xing Zhou",
+    "year": "2022",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2106.14168",
+    "label": "拟排除",
+    "text": "We derive the default cascade model and the fire-sale spillover model in a unified interdependent framework. The interactions among banks include not only direct cross-holding, but also indirect dependency by holding mutual assets outside the banking system. Using data extracted from the European Banking Authority, we present the interdependency network composed of 48 banks and 21 asset classes. For the robustness, we employ three methods, called $\\textit{Anan}$, $\\textit{Hała}$ and $\\textit{Maxe}$, to reconstruct the asset/liability cross-holding network. Then we combine the external portfolio holdings of each bank to compute the interdependency matrix. The interdependency network is much denser than the direct cross-holding network, showing the complex latent interaction among banks. Finally, we perform macroprudential stress tests for the European banking system, using the adverse scenario in EBA stress test as the initial shock. For different reconstructed networks, we illustrate the hierarchical cascades and show that the failure hierarchies are roughly the same except for a few banks, reflecting the overlapping portfolio holding accounts for the majority of defaults. We also calculate systemic vulnerability and individual vulnerability, which provide important information for supervision and relevant management actions."
+  },
+  {
+    "id": "paper_172",
+    "title": "Set-valued intrinsic measures of systemic risk",
+    "authors": "Jana Hlavinova; Birgit Rudloff; Alexander Smirnow",
+    "year": "2023",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2311.14588",
+    "label": "拟排除",
+    "text": "In recent years, it has become apparent that an isolated microprudential approach to capital adequacy requirements of individual institutions is insufficient. It can increase the homogeneity of the financial system and ultimately the cost to society. For this reason, the focus of the financial and mathematical literature has shifted towards the macroprudential regulation of the financial network as a whole. In particular, systemic risk measures have been discussed as a risk measurement and mitigation tool. In this spirit, we adopt a general approach of multivariate, set-valued risk measures and combine it with the notion of intrinsic risk measures. In order to define the risk of a financial position, intrinsic risk measures utilise only internal capital, which is received when part of the currently held assets are sold, instead of relying on external capital. We translate this methodology into the systemic framework and show that systemic intrinsic risk measures have desirable properties such as the set-valued equivalents of monotonicity and quasi-convexity. Furthermore, for convex acceptance sets we derive a dual representation of the systemic intrinsic risk measure. We apply our methodology to a modified Eisenberg-Noe network of banks and discuss the appeal of this approach from a regulatory perspective, as it does not elevate the financial system with external capital. We show evidence that this approach allows to mitigate systemic risk by moving the network towards more stable assets."
+  },
+  {
+    "id": "paper_173",
+    "title": "Playing with Fire? A Mean Field Game Analysis of Fire Sales and Systemic Risk under Regulatory Capital Constraints",
+    "authors": "Rüdiger Frey; Theresa Traxler",
+    "year": "2024",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2406.17528",
+    "label": "拟排除",
+    "text": "We study the impact of regulatory capital constraints on fire sales and financial stability in a large banking system using a mean field game model. In our model banks adjust their holdings of a risky asset via trading strategies with finite trading rate in order to maximize expected profits. Moreover, a bank is liquidated if it violates a stylized regulatory capital constraint. We assume that the drift of the asset value is affected by the average change in the position of the banks in the system. This creates strategic interaction between the trading behavior of banks and thus leads to a game. The equilibria of this game are characterized by a system of coupled PDEs. We solve this system explicitly for a test case without regulatory constraints and numerically for the regulated case. We find that capital constraints can lead to a systemic crisis where a substantial proportion of the banking system defaults simultaneously. Moreover, we discuss proposals from the literature on macroprudential regulation. In particular, we show that in our setup a systemic crisis does not arise if the banking system is sufficiently well capitalized or if improved mechanisms for the resolution of banks violating the risk capital constraints are in place."
+  },
+  {
+    "id": "paper_174",
+    "title": "Pricing and hedging of decentralised lending contracts",
+    "authors": "Lukasz Szpruch; Marc Sabaté Vidales; Tanut Treetanthiploet; Yufei Zhang",
+    "year": "2024",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2409.04233",
+    "label": "拟排除",
+    "text": "We study the loan contracts offered by decentralised loan protocols (DLPs) through the lens of financial derivatives. DLPs, which effectively are clearinghouses, facilitate transactions between option buyers (i.e. borrowers) and option sellers (i.e. lenders). The loan-to-value at which the contract is initiated determines the option premium borrowers pay for entering the contract, and this can be deduced from the non-arbitrage pricing theory. We show that when there are no market frictions, and there is no spread between lending and borrowing rates, it is optimal to never enter the lending contract. Next, by accounting for the spread between rates and transactional costs, we develop a deep neural network-based algorithm for learning trading strategies on the external markets that allow us to replicate the payoff of the lending contracts that are not necessarily optimally exercised. This allows hedge the risk lenders carry by issuing options sold to the borrowers, which can complement (or even replace) the liquidations mechanism used to protect lenders' capital. Our approach can also be used to exploit (statistical) arbitrage opportunities that may arise when DLP allow users to enter lending contracts with loan-to-value, which is not appropriately calibrated to market conditions or/and when different markets price risk differently. We present thorough simulation experiments using historical data and simulations to validate our approach."
+  },
+  {
+    "id": "paper_175",
+    "title": "On-Chain Credit Risk Score in Decentralized Finance",
+    "authors": "Rik Ghosh; Arka Datta; Vidhi Aggarwal; Sudipan Sinha; Rajdeep Sengupta",
     "year": "2025",
     "source": "arxiv",
-    "url": "https://arxiv.org/abs/2510.24174v1",
+    "url": "https://arxiv.org/abs/2412.00710",
     "label": "拟排除",
-    "text": "With escalating macroeconomic uncertainty, the risk interlinkages between energy and food markets have become increasingly complex, posing serious challenges to global energy and food security. This paper proposes an integrated framework combining the GJRSK model, the time-frequency connectedness analysis, and the random forest method to systematically investigate the moment connectedness within the energy-food nexus and explore the key drivers of various spillover effects. The results reveal significant multidimensional risk spillovers with pronounced time variation, heterogeneity, and crisis sensitivity. Return and skewness connectedness are primarily driven by short-term spillovers, kurtosis connectedness is more prominent over the medium term, while volatility connectedness is dominated by long-term dynamics. Notably, crude oil consistently serves as a central transmitter in diverse connectedness networks. Furthermore, the spillover effects are influenced by multiple factors, including macro-financial conditions, oil supply-demand fundamentals, policy uncertainties, and climate-related shocks, with the core drivers of connectedness varying considerably across different moments and timescales. These findings provide valuable insights for the coordinated governance of energy and food markets, the improvement of multilayered risk early-warning systems, and the optimization of investment strategies."
+    "text": "Decentralized Finance (DeFi), a financial ecosystem without centralized controlling organization, has introduced a new paradigm for lending and borrowing. However, its capital efficiency remains constrained by the inability to effectively assess the risk associated with each user/wallet. This paper introduces the 'On-Chain Credit Risk Score (OCCR Score) in DeFi', a probabilistic measure designed to quantify the credit risk associated with a wallet. By analyzing historical real-time on-chain activity as well as predictive scenarios, the OCCR Score may enable DeFi lending protocols to dynamically adjust Loan-to-Value (LTV) ratios and Liquidation Thresholds (LT) based on the risk profile of a wallet. Unlike existing wallet risk scoring models, which rely on heuristic-based evaluations, the OCCR Score offers a more objective and probabilistic approach, aligning closer to traditional credit risk assessment methodologies. This framework can further enhance DeFi's capital efficiency by incentivizing responsible borrowing behavior and optimizing risk-adjusted returns for lenders."
   },
   {
-    "id": "paper_40",
-    "title": "Heterogeneous Responses to the U.S. Narrative Tax Changes: Evidence from the U.S. States",
-    "authors": "Masud Alam",
-    "year": "2021",
+    "id": "paper_176",
+    "title": "Multi-Scale Network Dynamics and Systemic Risk: A Model Context Protocol Approach to Financial Markets",
+    "authors": "Avishek Bhandari",
+    "year": "2025",
     "source": "arxiv",
-    "url": "https://arxiv.org/abs/2107.13678v1",
-    "label": "待定",
-    "text": "This paper investigates the assumption of homogeneous effects of federal tax changes across the U.S. states and identifies where and why that assumption may not be valid. More specifically, what determines the transmission mechanism of tax shocks at the state level? How vital are states' fiscal structures, financial conditions, labor market rigidities, and industry mix? Do these economic and structural characteristics drive the transmission mechanism of the tax changes at the state level at different horizons? This study employs a panel factor-augmented vector autoregression (FAVAR) technique to answer these issues. The findings show that state economies respond homogeneously in terms of employment and price levels; however, they react heterogeneously in real GDP and personal income growth. In most states, these reactions are statistically significant, and the heterogeneity in the effects of tax cuts is significantly related to the state's fiscal structure, manufacturing and financial composition, and the labor market's rigidity. A cross-state regression analysis shows that states with higher tax elasticity, higher personal income tax, strict labor market regulation, and economic policy uncertainties are relatively less responsive to federal tax changes. In contrast, the magnitude of the response in real GDP, personal income, and employment to tax cuts is relatively higher in states with a larger share of finance, manufacturing, lower tax burdens, and flexible credit markets."
+    "url": "https://arxiv.org/abs/2507.08065",
+    "label": "拟排除",
+    "text": "This paper introduces a novel framework for analyzing systemic risk in financial markets through multi-scale network dynamics using Model Context Protocol (MCP) for agent communication. We develop an integrated approach that combines transfer entropy networks, agent-based modeling, and wavelet decomposition to capture information flows across temporal scales implemented in the MCPFM (Model Context Protocol Financial Markets) R package. Our methodology enables heterogeneous financial agents including high-frequency traders, market makers, institutional investors, and regulators to communicate through structured protocols while maintaining realistic market microstructure. The empirical analysis demonstrates that our multi-scale approach reveals previously hidden systemic risk patterns, with the proposed systemic risk index achieving superior early warning capabilities compared to traditional measures. The framework provides new insights for macroprudential policy design and regulatory intervention strategies. The complete implementation is available as an open-source R package at https://github.com/avishekb9/MCPFM to facilitate reproducible research and practical applications."
+  },
+  {
+    "id": "paper_177",
+    "title": "Mapping Crisis-Driven Market Dynamics: A Transfer Entropy and Kramers-Moyal Approach to Financial Networks",
+    "authors": "Pouriya Khalilian; Amirhossein N. Golestani; Mohammad Eslamifar; Mostafa T. Firouzjaee; Javad T. Firouzjaee",
+    "year": "2025",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2507.09554",
+    "label": "拟排除",
+    "text": "Financial markets are dynamic, interconnected systems where local shocks can trigger widespread instability, challenging portfolio managers and policymakers. Traditional correlation analysis often miss the directionality and temporal dynamics of information flow. To address this, we present a unified framework integrating Transfer Entropy (TE) and the N-dimensional Kramers-Moyal (KM) expansion to map static and time-resolved coupling among four major indices: Nasdaq Composite (^IXIC), WTI crude oil (WTI), gold (GC=F), and the US Dollar Index (DX-Y.NYB). TE captures directional information flow. KM models non-linear stochastic dynamics, revealing interactions often overlooked by linear methods. Using daily data from August 11, 2014, to September 8, 2024, we compute returns, confirm non-stationary using a conduct sliding-window TE and KM analyses. We find that during the COVID-19 pandemic (March-June 2020) and the Russia-Ukraine crisis (Feb-Apr 2022), average TE increases by 35% and 28%, respectively, indicating heightened directional flow. Drift coefficients highlight gold-dollar interactions as a persistent safe-haven channel, while oil-equity linkages show regime shifts, weakening under stress and rebounding quickly. Our results expose the shortcomings of linear measures and underscore the value of combining information-theoretic and stochastic drift methods. This approach offers actionable insights for adaptive hedging and informs macro-prudential policy by revealing the evolving architecture of systemic risk."
+  },
+  {
+    "id": "paper_178",
+    "title": "Institutional Differences, Crisis Shocks, and Volatility Structure: A By-Window EGARCH/TGARCH Analysis of ASEAN Stock Markets",
+    "authors": "Junlin Yang",
+    "year": "2025",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2510.16010",
+    "label": "拟排除",
+    "text": "This study examines how institutional differences and external crises shape volatility dynamics in emerging Asian stock markets. Using daily stock index returns for Indonesia, Malaysia, and the Philippines from 2010 to 2024, we estimate EGARCH(1,1) and TGARCH(1,1) models in a by-window design. The sample is split into the 2013 Taper Tantrum, the 2020-2021 COVID-19 period, the 2022-2023 rate-hike cycle, and tranquil phases. Prior work typically studies a single market or a static period; to our knowledge no study unifies institutional comparison with multi-crisis dynamics within one GARCH framework. We address this gap and show that all three markets display strong volatility persistence and fat-tailed returns. During crises both persistence and asymmetry increase, while tail thickness rises, implying more frequent extreme moves. After crises, parameters revert toward pre-shock levels. Cross-country evidence indicates a buffering role of institutional maturity: Malaysias stronger regulatory and information systems dampen amplification and speed recovery, whereas the Philippines thinner market structure prolongs instability. We conclude that crises amplify volatility structures, while institutional robustness governs recovery speed. The results provide policy guidance on transparency, macroprudential communication, and liquidity support to reduce volatility persistence during global shocks."
+  },
+  {
+    "id": "paper_179",
+    "title": "CBDC Stress Test in a Dual-Currency Setting",
+    "authors": "Catalin Dumitrescu",
+    "year": "2025",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2511.13384",
+    "label": "拟排除",
+    "text": "This study explores the potential impact of introducing a Central Bank Digital Currency (CBDC) on financial stability in an emerging dual-currency economy (Romania), where the domestic currency (RON) coexists with the euro. It develops an integrated analytical framework combining econometrics, machine learning, and behavioural modelling. CBDC adoption probabilities are estimated using XGBoost and logistic regression models trained on behavioural and macro-financial indicators rather than survey data. Liquidity stress simulations assess how banks would respond to deposit withdrawals resulting from CBDC adoption, while VAR, MSVAR, and SVAR models capture the macro-financial transmission of liquidity shocks into credit contraction and changes in monetary conditions. The findings indicate that CBDC uptake (co-circulating Digital RON and Digital EUR) would be moderate at issuance, amounting to around EUR 1 billion, primarily driven by digital readiness and trust in the central bank. The study concludes that a non-remunerated, capped CBDC, designed primarily as a means of payment rather than a store of value, can be introduced without compromising financial stability. In dual currency economies, differentiated holding limits for domestic and foreign digital currencies (e.g., Digital RON versus Digital Euro) are crucial to prevent uncontrolled euroisation and preserve monetary sovereignty. A prudent design with moderate caps, non remuneration, and macroprudential coordination can transform CBDC into a digital liquidity buffer and a complementary monetary policy instrument that enhances resilience and inclusion rather than destabilising the financial system."
+  },
+  {
+    "id": "paper_180",
+    "title": "Representation Homogeneity and Systemic Instability in AI-Dominated Financial Markets: A Structural Approach",
+    "authors": "Yimeng Qiu; Qiwei Han",
+    "year": "2026",
+    "source": "arxiv",
+    "url": "https://arxiv.org/abs/2604.22818",
+    "label": "拟排除",
+    "text": "This paper investigates how similarity in the informational representation of market states among Artificial Intelligence (AI) trading agents can generate systemic instability in financial markets. We construct a structural multi-agent market model calibrated using high-frequency microstructural moments. AI agents are modeled through a two-layer decision architecture consisting of a nonlinear representation layer and an adaptive linear readout layer. The representation layer maps raw market states into high-dimensional feature vectors, while the readout layer generates return forecasts that feed into a risk-controlled trading rule. This representation-based microfoundation separates two objects that are often conflated in the literature: representation homogeneity (the degree to which agents encode market states into similar feature spaces) and forecast overlap (the degree to which agents produce similar return predictions). We show theoretically that these two concepts are related but not equivalent, and that representation homogeneity can compress the effective space of forecast disagreement under stress even when predictions appear diverse in normal times. Through controlled factorial experiments that vary representation homogeneity while conditioning on alternative risk-aversion and learning-rate distributions, we hypothesize that increasing representation similarity amplifies synchronization in beliefs and positions, leading to volatility clustering, liquidity stress, and elevated tail risk. Our structural mechanisms suggest that low perceived volatility regimes can endogenously accumulate hidden leverage through position stickiness, which subsequently collapses when shocks trigger synchronized deleveraging. The results provide a structural foundation for macroprudential policies aimed at monitoring and preserving diversity in how AI systems represent and process market information."
   }
 ]

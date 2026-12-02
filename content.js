@@ -46,8 +46,8 @@ const PHASES = [
                 no: "W3", title: "文献综述 — RAG 知识库 + AI 综述", status: "done",
                 deliver: "RAG 知识库 + 综述文稿 + 阶段反思日志（计入阶段成果一）",
                 links: [
-                    { text: "综述定稿（29 篇）", url: "deliverables/w03/review.html" },
-                    { text: "最小 RAG 代码", url: "deliverables/w03/rag.html" },
+                    { text: "综述定稿（25 篇·测量）", url: "deliverables/w03/review.html" },
+                    { text: "RAG 知识库（73 篇）", url: "deliverables/w03/rag.html" },
                     { text: "综述生成 skill", url: "deliverables/w03/skill/review-gen.html" },
                     { text: "分享提纲", url: "deliverables/w03/share.html" },
                 ],

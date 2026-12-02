@@ -14,7 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 W03 = HERE.parent
-CSV = W03.parent / "w02" / "data" / "screened.csv"
+CSV = W03.parent / "w02" / "data" / "macro" / "screened.csv"
 OUT = W03 / "data" / "corpus.json"
 
 

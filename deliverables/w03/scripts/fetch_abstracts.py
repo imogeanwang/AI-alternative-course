@@ -19,7 +19,7 @@ import requests
 
 HERE = Path(__file__).resolve().parent
 W03 = HERE.parent
-CSV = W03.parent / "w02" / "data" / "screened.csv"
+CSV = W03.parent / "w02" / "data" / "screened.csv"  # 可用 --csv 覆盖
 OUT = W03 / "data" / "abstracts.json"
 API = "https://api.openalex.org/works"
 MAILTO = "ai4s-course@example.com"  # 进 OpenAlex 的 polite pool
@@ -88,9 +88,16 @@ def s2_abstract(title, doi):
 
 
 def main():
+    import argparse
     import csv
 
-    rows = [r for r in csv.DictReader(open(CSV, encoding="utf-8-sig")) if r["label"] == "拟纳入"]
+    ap = argparse.ArgumentParser(description="给「拟纳入」文献补摘要")
+    ap.add_argument("--csv", default=str(CSV))
+    ap.add_argument("--out", default=str(OUT))
+    args = ap.parse_args()
+
+    rows = [r for r in csv.DictReader(open(args.csv, encoding="utf-8-sig"))
+            if r.get("label") == "拟纳入"]
     out = {}
     for i, r in enumerate(rows, 1):
         title = (r.get("title") or "").strip()
@@ -123,9 +130,9 @@ def main():
         mark = "✓" if abstract else "✗"
         print(f"[{i}/{len(rows)}] {mark} {title[:70]}")
 
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     have = sum(1 for v in out.values() if v["abstract"])
-    print(f"\n{have}/{len(out)} 条有摘要 → {OUT}")
+    print(f"\n{have}/{len(out)} 条有摘要 → {args.out}")
 
 
 if __name__ == "__main__":
