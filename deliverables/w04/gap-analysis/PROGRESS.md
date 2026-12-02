@@ -10,8 +10,10 @@
 | 合并整理 | 完成 | `20-gaps.md`：20 条 → 11 个单元；伪空白 4、相邻 11、真空白 0 |
 | 侦察 | 完成 | `30-scout.md`：U1/U2/U4/U8/U5 四维 + MVR |
 | 末端闸口 | 完成（两次裁决） | 首次：留 U2/U1/U8；第二次：**主线改为 U1**，U2 降为稳健性 |
-| 研究问题陈述 | 完成（初稿，U1 主线） | `40-research-question.md`，待本人改写定稿 |
-| 假设候选清单 | 完成（待选组合） | `50-hypotheses.md`：H1+H2 并列主假设，H4 异质性，H3 辅助 |
+| 方向调整 | 完成 | 改为 iMaPP 强度测量（`memory/decisions.md` 第三次裁决） |
+| 研究问题陈述 | 完成（iMaPP 方向，本人语气版） | `40-research-question.md` |
+| 补检索 | 完成（arXiv 403） | Scholar 40 + WoS 50 + NBER 45 → 131 条；见 `verify-imapp.md` |
+| 假设候选清单 | 完成（待选组合） | `50-hypotheses.md`：H1 + H2 并列主假设 |
 
 ## 关键结论
 

@@ -50,7 +50,7 @@ def main():
                     seen[key]["sources"].add(src)
                     continue
                 item = {k: (row.get(k) or "").strip() for k in FIELDS}
-                item.update({"key": key, "source": src, "sources": src})
+                item.update({"key": key, "source": src, "sources": {src}})
                 seen[key] = item
                 rows.append(item)
 
