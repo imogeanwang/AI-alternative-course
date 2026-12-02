@@ -17,3 +17,6 @@ __pycache__/
 
 # 论文全文（版权原因不入库），只保留精读笔记
 /deliverables/w04/gap-analysis/papers/
+
+# 课程材料（本地参考，不公开再发布）
+/gap-analysis-lab.md
