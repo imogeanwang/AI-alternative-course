@@ -60,9 +60,13 @@ const PHASES = [
         weeks: "W4 – W5",
         items: [
             {
-                no: "W4", title: "gap 分析与假设候选生成多智能体", status: "todo",
+                no: "W4", title: "gap 分析与假设候选生成多智能体", status: "wip",
                 deliver: "研究问题陈述（含 Gap 证据表与协变量结构）+ 假设候选清单 + 子智能体核验日志与人工修正记录",
-                links: [{ text: "研究问题陈述", url: "" }],
+                links: [
+                    { text: "Gap 证据表", url: "deliverables/w04/index.html#gaps" },
+                    { text: "研究问题陈述", url: "deliverables/w04/index.html#rq" },
+                    { text: "假设候选清单", url: "deliverables/w04/index.html#hyp" },
+                ],
                 reflect: "",
             },
             {

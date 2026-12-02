@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gap 分析与假设候选 — 人工智能大模型应用课程作业</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../_skill.css">
+</head>
+<body data-page="doc" data-root="../../">
+    <main id="app">
+        <header class="page-head bleed">
+            <div class="eyebrow">W4 · 选题与假设</div>
+            <h1 class="page-title">gap 分析与假设候选</h1>
+            <p class="page-subtitle">一条识别链 · 两道质检 · 一个末端闸口</p>
+        </header>
+
+        <article class="doc">
+            <a class="back" href="../../journey.html#w4">← 返回项目之旅</a>
+
+            <h2>方法：工作流由方法论决定</h2>
+            <p>这套系统不是把 W3 的综述 skill 换个 prompt。综述的工作流来自 LiRA（检索→筛选→…→审查，通向「综述成品」），gap 分析的工作流来自 Müller-Bloch &amp; Kranz (2015)（抽取→核验→侦察，通向「经验证的 Gap 证据表」）。机制是通用零件，方法论才是图纸。</p>
+
+            <h2>五个角色</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>角色</th><th>职责</th><th>权限纪律</th></tr></thead>
+                <tbody>
+                    <tr><td><a href="agents/gap-analysis/orchestrator.md">orchestrator</a></td><td>编排识别链 + 管末端闸口 + 必传上下文</td><td>只编排不生成，edit 全 deny</td></tr>
+                    <tr><td><a href="agents/gap-analysis/gap-extractor.md">gap-extractor</a></td><td>六类型标注 + 锚点 + 信号强度，密度制抽取</td><td>只读（池内抽取）</td></tr>
+                    <tr><td><a href="agents/gap-analysis/gap-verifier.md">gap-verifier</a></td><td>三档核验 + 最近邻逐项对比</td><td>只读 + 检索权（池外查证）</td></tr>
+                    <tr><td><a href="agents/gap-analysis/gap-scout.md">gap-scout</a></td><td>四维侦察 + MVR + 贡献类型预判</td><td>只读（评估侧）</td></tr>
+                    <tr><td><a href="agents/gap-analysis/audit-scribe.md">audit-scribe</a></td><td>全程留痕，唯一写工作目录</td><td>只写 <code>gap-analysis/</code></td></tr>
+                </tbody>
+            </table></div>
+            <blockquote>两套系统的角色来源不同：review-gen 的角色是 LiRA 给的，gap-analysis 的角色是 gap 方法论给的。每个角色背后都有一篇文献的理由。</blockquote>
+
+            <h2>语料：三层，缺一层就漏一类信号</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>层</th><th>文件</th><th>主要信号</th></tr></thead>
+                <tbody>
+                    <tr><td>单篇层（密度最高）</td><td><code>corpus/30-notes/</code>（29 篇）</td><td>摘要里的 limitations / future work、“remain unclear”</td></tr>
+                    <tr><td>综述层</td><td>corpus/90-final.md</td><td>「然而 / 尽管如此」转折句</td></tr>
+                    <tr><td>池层</td><td>corpus/10-pool.md（29 篇）</td><td>锚点必须落在这里</td></tr>
+                </tbody>
+            </table></div>
+
+            <h2 id="gaps">结果：从 20 条候选到 11 个单元</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>阶段</th><th>数量</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>抽取</td><td>20 条</td><td>密度制目标 23–44，实际 20（11 篇题名级文献抽不出局限）</td></tr>
+                    <tr><td>核验</td><td>17 条</td><td>伪空白 4 / 相邻 13 / <b>真空白 0</b></td></tr>
+                    <tr><td>合并</td><td>11 单元</td><td>G-01+G-19、G-02+G-08+G-20 等</td></tr>
+                    <tr><td>裁决</td><td>3 保留</td><td>U2 主线、U1 结果变量、U8 扩展</td></tr>
+                </tbody>
+            </table></div>
+
+            <h3>三条教训</h3>
+            <ol>
+                <li><b>池内自证反例</b>：4 条伪空白里有 3 条，反例就藏在 29 篇池里（#10 标题写着 “global evidence”）。抽取阶段缺一道「池内回扫」。</li>
+                <li><b>命题写错比检索不足更常见</b>：说「监管来源没被单列」是错的（Baker–Bloom–Davis 已有 <code>EPUFINREG</code> 分类指数）；说「文本多用新闻」也是错的（Hassan 等 2019, QJE）。</li>
+                <li><b>没有真空白</b>：这个领域已经热到每一格都有人站；能做的只有把残余空间做得更细。</li>
+            </ol>
+
+            <h2 id="rq">研究问题（初稿）</h2>
+            <div class="rq-box" style="margin:16px 0;padding:16px 20px;background:var(--bg-soft);border-left:3px solid var(--gold);color:var(--text-secondary)">
+                在同一组银行样本上，用三种方式测量「监管不确定性」——分类指数、监管事件窗口、文本度量——得到的方向与量级是否一致？如果不一致，分歧来自测量对象、识别策略还是样本覆盖？
+            </div>
+            <p>五个子问题：符号是否一致 → 量级差多少 → 能否归因于测量对象（<code>EPUFINREG</code> 分解）→ 能否归因于识别策略（连续 vs 事件）→ 换成市场势力时分歧是否更大。</p>
+
+            <h3>协变量结构</h3>
+            <div class="table-wrap"><table>
+                <thead><tr><th>角色</th><th>变量</th></tr></thead>
+                <tbody>
+                    <tr><td>因变量（主）</td><td>风险加权资产占比、贷款增长、不良率</td></tr>
+                    <tr><td>因变量（次）</td><td>股票收益波动、崩盘风险（日度偏度）</td></tr>
+                    <tr><td>因变量（扩展）</td><td>HHI、Lerner 指数（U1）</td></tr>
+                    <tr><td>核心自变量</td><td>① FRPU / EPUFINREG 指数 ② 监管事件窗口 ③ 文本度量</td></tr>
+                    <tr><td>控制</td><td>银行：规模、资本充足率、ROA、流动性；宏观：GDP 增速、通胀、政策利率、VIX</td></tr>
+                    <tr><td>固定效应 / 识别</td><td>银行、年份（跨国时国家×年份）；事件窗口提供外生性，指数提供连续性，文本提供来源可分离</td></tr>
+                </tbody>
+            </table></div>
+
+            <h2 id="hyp">假设候选（Co-Scientist 式）</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>#</th><th>假设</th><th>反方批评</th><th>建议</th></tr></thead>
+                <tbody>
+                    <tr><td>H1</td><td>三路线符号一致、量级相近（等效假设）</td><td>「不显著」不等于等效，需要功效与 margin</td><td>零假设</td></tr>
+                    <tr><td><b>H2</b></td><td>指数路线与事件路线符号相反，因指数混入宏观政策</td><td>事件外生性依赖反向因果检验</td><td><b>主假设</b></td></tr>
+                    <tr><td>H3</td><td>文本路线效应最大（捕捉解释/执行）</td><td>文本构造自由度大，可能是研究者自由度</td><td>备选</td></tr>
+                    <tr><td>H4</td><td>分歧随结果变量变化，市场势力上最大</td><td>样本会缩小，功效下降</td><td>扩展</td></tr>
+                    <tr><td>H5</td><td>量级差异来自识别策略而非测量对象</td><td>连续与事件不是同一信息集</td><td>机制检验</td></tr>
+                </tbody>
+            </table></div>
+            <p>建议组合：<b>H2 主假设 + H5 机制检验 + H4 扩展</b>，H1 作基准，H3 暂缓。</p>
+
+            <h2>附件</h2>
+            <ul class="files">
+                <li><a href="gap-analysis/20-gaps.md">20-gaps.md</a>　Gap 证据表（11 单元 + 裁决）</li>
+                <li><a href="gap-analysis/40-research-question.md">40-research-question.md</a>　研究问题陈述（初稿）</li>
+                <li><a href="gap-analysis/50-hypotheses.md">50-hypotheses.md</a>　假设候选与反方批评</li>
+                <li><a href="gap-analysis/30-scout.md">30-scout.md</a>　四维侦察与 MVR</li>
+                <li><a href="gap-analysis/verify-batch1.md">verify-batch1.md</a> / <a href="gap-analysis/verify-batch2.md">verify-batch2.md</a>　两批核验原文</li>
+                <li><a href="gap-analysis/memory/decisions.md">decisions.md</a>　闸口裁决记录</li>
+                <li><a href="gap-analysis/PROGRESS.md">PROGRESS.md</a>　阶段状态</li>
+            </ul>
+        </article>
+    </main>
+    <script src="../../content.js"></script>
+    <script src="../../site.js"></script>
+</body>
+</html>
