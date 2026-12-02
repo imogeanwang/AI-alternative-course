@@ -34,17 +34,28 @@ MAX_PER_REQUEST = 100  # arXiv 建议单次不超过 100 条
 
 
 def fetch(query, max_results, timeout=30, retries=3):
-    """调用 arXiv API，失败时带退避重试，返回原始 XML 文本。"""
+    """调用 arXiv API，失败时带退避重试，返回原始 XML 文本。
+
+    arXiv 的使用条款：单次请求间隔不少于 3 秒；403 通常是 IP 被临时限流，
+    此时重试只会延长封禁，所以 403 直接给出提示、不再重试。
+    """
     params = {
         "search_query": query,
         "start": 0,
         "max_results": min(max_results, MAX_PER_REQUEST),
     }
+    # 带可识别的 UA：arXiv 会拦匿名/默认 UA 的高频请求
+    headers = {"User-Agent": "ai4s-portfolio/1.0 (course project; contact: local)"}
     last_error = None
     for attempt in range(1, retries + 1):
         try:
-            # 交给 requests 编码参数：引号会变成 %22，空格变成 +，arXiv 才认
-            resp = requests.get(API, params=params, timeout=timeout)
+            resp = requests.get(API, params=params, headers=headers, timeout=timeout)
+            if resp.status_code == 403:
+                raise SystemExit(
+                    "arXiv 返回 403：这个出口 IP 被临时限流了。\n"
+                    "  · 处理：换代理节点/直连、或等几小时到 1–2 天；期间别再请求该接口\n"
+                    "  · 备选：OAI-PMH（export.arxiv.org/oai2，不受影响）或 OpenAlex / Semantic Scholar"
+                )
             resp.raise_for_status()
             return resp.text
         except requests.RequestException as exc:  # 网络错误、超时、5xx 都走重试
