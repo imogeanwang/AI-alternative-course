@@ -14,3 +14,6 @@ __pycache__/
 
 # 本地个人脚本，不进仓库
 /启动PDF翻译服务.cmd
+
+# 论文全文（版权原因不入库），只保留精读笔记
+/deliverables/w04/gap-analysis/papers/
