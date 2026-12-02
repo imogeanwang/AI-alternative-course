@@ -35,76 +35,86 @@
                     <tr><td><a href="agents/gap-analysis/audit-scribe.md">audit-scribe</a></td><td>全程留痕，唯一写工作目录</td><td>只写 <code>gap-analysis/</code></td></tr>
                 </tbody>
             </table></div>
-            <blockquote>两套系统的角色来源不同：review-gen 的角色是 LiRA 给的，gap-analysis 的角色是 gap 方法论给的。每个角色背后都有一篇文献的理由。</blockquote>
 
             <h2>语料：三层，缺一层就漏一类信号</h2>
             <div class="table-wrap"><table>
                 <thead><tr><th>层</th><th>文件</th><th>主要信号</th></tr></thead>
                 <tbody>
-                    <tr><td>单篇层（密度最高）</td><td><code>corpus/30-notes/</code>（29 篇）</td><td>摘要里的 limitations / future work、“remain unclear”</td></tr>
-                    <tr><td>综述层</td><td>corpus/90-final.md</td><td>「然而 / 尽管如此」转折句</td></tr>
-                    <tr><td>池层</td><td>corpus/10-pool.md（29 篇）</td><td>锚点必须落在这里</td></tr>
+                    <tr><td>单篇层（密度最高）</td><td><code>corpus/30-notes/</code>（29 篇）</td><td>摘要里的 limitations / future work</td></tr>
+                    <tr><td>综述层</td><td><code>corpus/90-final.md</code></td><td>「然而 / 尽管如此」转折句</td></tr>
+                    <tr><td>池层</td><td><code>corpus/10-pool.md</code>（29 篇）</td><td>锚点必须落在这里</td></tr>
                 </tbody>
             </table></div>
 
-            <h2 id="gaps">结果：从 20 条候选到 11 个单元</h2>
+            <h2 id="gaps">结果：20 条候选 → 11 个单元</h2>
             <div class="table-wrap"><table>
                 <thead><tr><th>阶段</th><th>数量</th><th>说明</th></tr></thead>
                 <tbody>
                     <tr><td>抽取</td><td>20 条</td><td>密度制目标 23–44，实际 20（11 篇题名级文献抽不出局限）</td></tr>
                     <tr><td>核验</td><td>17 条</td><td>伪空白 4 / 相邻 13 / <b>真空白 0</b></td></tr>
                     <tr><td>合并</td><td>11 单元</td><td>G-01+G-19、G-02+G-08+G-20 等</td></tr>
-                    <tr><td>裁决</td><td>3 保留</td><td>U2 主线、U1 结果变量、U8 扩展</td></tr>
+                    <tr><td>裁决</td><td>U1 主线</td><td>U2 降为稳健性，U8 留作扩展</td></tr>
                 </tbody>
             </table></div>
 
             <h3>三条教训</h3>
             <ol>
                 <li><b>池内自证反例</b>：4 条伪空白里有 3 条，反例就藏在 29 篇池里（#10 标题写着 “global evidence”）。抽取阶段缺一道「池内回扫」。</li>
-                <li><b>命题写错比检索不足更常见</b>：说「监管来源没被单列」是错的（Baker–Bloom–Davis 已有 <code>EPUFINREG</code> 分类指数）；说「文本多用新闻」也是错的（Hassan 等 2019, QJE）。</li>
+                <li><b>命题写错比检索不足更常见</b>：说「监管来源没被单列」是错的（已有 <code>EPUFINREG</code> 分类指数）；说「文本多用新闻」也是错的（Hassan 等 2019, QJE）。</li>
                 <li><b>没有真空白</b>：这个领域已经热到每一格都有人站；能做的只有把残余空间做得更细。</li>
             </ol>
 
-            <h2 id="rq">研究问题（初稿）</h2>
+            <h2 id="rq">研究问题（U1 主线）</h2>
             <div class="rq-box" style="margin:16px 0;padding:16px 20px;background:var(--bg-soft);border-left:3px solid var(--gold);color:var(--text-secondary)">
-                在同一组银行样本上，用三种方式测量「监管不确定性」——分类指数、监管事件窗口、文本度量——得到的方向与量级是否一致？如果不一致，分歧来自测量对象、识别策略还是样本覆盖？
+                监管不确定性上升时，银行体系是变得<b>更集中</b>（市场势力上升）还是更分散？如果是更集中，走的是<b>退出</b>、<b>并购</b>，还是<b>定价权</b>渠道？
             </div>
-            <p>五个子问题：符号是否一致 → 量级差多少 → 能否归因于测量对象（<code>EPUFINREG</code> 分解）→ 能否归因于识别策略（连续 vs 事件）→ 换成市场势力时分歧是否更大。</p>
+            <p>五个子问题：是否推高 HHI / Lerner → 渠道是退出、并购还是进入抑制 → 大小银行是否异质（flight to size）→ 被动集中还是主动定价权 → 换测量路线时结论是否稳健。</p>
+
+            <h3>为什么这是空白</h3>
+            <p>现有研究把市场势力当<b>调节变量</b>（Danisman &amp; Tarazi 2024：市场势力越高，EPU 对稳定的负效应越小）；最近一篇把「监管变动」当自变量、把<b>竞争度</b>当因变量（Ferrari &amp; Badunenko 2026，亚洲 8 国银行个体数据）。两者的残余空间正好交汇：<b>把 HHI / Lerner 当作被解释变量</b>，并识别从不确定性到集中度的<b>结构性渠道</b>。</p>
 
             <h3>协变量结构</h3>
             <div class="table-wrap"><table>
                 <thead><tr><th>角色</th><th>变量</th></tr></thead>
                 <tbody>
-                    <tr><td>因变量（主）</td><td>风险加权资产占比、贷款增长、不良率</td></tr>
-                    <tr><td>因变量（次）</td><td>股票收益波动、崩盘风险（日度偏度）</td></tr>
-                    <tr><td>因变量（扩展）</td><td>HHI、Lerner 指数（U1）</td></tr>
-                    <tr><td>核心自变量</td><td>① FRPU / EPUFINREG 指数 ② 监管事件窗口 ③ 文本度量</td></tr>
-                    <tr><td>控制</td><td>银行：规模、资本充足率、ROA、流动性；宏观：GDP 增速、通胀、政策利率、VIX</td></tr>
-                    <tr><td>固定效应 / 识别</td><td>银行、年份（跨国时国家×年份）；事件窗口提供外生性，指数提供连续性，文本提供来源可分离</td></tr>
+                    <tr><td>因变量（市场结构）</td><td>HHI（存款/贷款份额）、CR4、银行数量</td></tr>
+                    <tr><td>因变量（市场势力）</td><td>Lerner 指数、存贷利差</td></tr>
+                    <tr><td>核心自变量</td><td>FRPU / <code>EPUFINREG</code> 指数；监管事件窗口；文本度量</td></tr>
+                    <tr><td>渠道变量</td><td>银行退出率、并购交易数与金额、新设银行数</td></tr>
+                    <tr><td>控制</td><td>银行：规模、资本充足率、ROA、流动性；市场/宏观：集中度初值、GDP、政策利率、VIX</td></tr>
+                    <tr><td>固定效应 / 识别</td><td>市场（国家或地区）、年份；事件窗口提供外生性，退出/并购用事件研究</td></tr>
                 </tbody>
             </table></div>
+
+            <h3>可证伪的预期</h3>
+            <ul>
+                <li>HHI 升、Lerner 平 → 被动集中（退出/并购），不是定价权</li>
+                <li>Lerner 升、HHI 平 → 定价权渠道，结构没变</li>
+                <li>两者都升 → 主动与被动并存，需渠道分解</li>
+                <li>都不显著 → 监管对市场结构没有实质影响（本身是反证）</li>
+            </ul>
 
             <h2 id="hyp">假设候选（Co-Scientist 式）</h2>
             <div class="table-wrap"><table>
                 <thead><tr><th>#</th><th>假设</th><th>反方批评</th><th>建议</th></tr></thead>
                 <tbody>
-                    <tr><td>H1</td><td>三路线符号一致、量级相近（等效假设）</td><td>「不显著」不等于等效，需要功效与 margin</td><td>零假设</td></tr>
-                    <tr><td><b>H2</b></td><td>指数路线与事件路线符号相反，因指数混入宏观政策</td><td>事件外生性依赖反向因果检验</td><td><b>主假设</b></td></tr>
-                    <tr><td>H3</td><td>文本路线效应最大（捕捉解释/执行）</td><td>文本构造自由度大，可能是研究者自由度</td><td>备选</td></tr>
-                    <tr><td>H4</td><td>分歧随结果变量变化，市场势力上最大</td><td>样本会缩小，功效下降</td><td>扩展</td></tr>
-                    <tr><td>H5</td><td>量级差异来自识别策略而非测量对象</td><td>连续与事件不是同一信息集</td><td>机制检验</td></tr>
+                    <tr><td><b>H1</b></td><td>被动集中：不确定性 → 退出 → HHI 上升</td><td>退出记录混淆「被并购」与「注销」；监管宽容可能延缓退出</td><td><b>主假设</b></td></tr>
+                    <tr><td><b>H2</b></td><td>并购集中：不确定性 → 健康银行收购弱势银行 → 集中度上升</td><td>并购内生于对监管的预期，因果方向难定</td><td><b>并列主假设</b></td></tr>
+                    <tr><td>H3</td><td>定价权：不确定性 → Lerner 上升（HHI 不变）</td><td>Lerner 需要边际成本，只能用会计近似，误差大</td><td>辅助证据</td></tr>
+                    <tr><td>H4</td><td>异质性：大银行份额上升（flight to size）</td><td>小银行分组敏感，监管豁免会混淆</td><td>异质性检验</td></tr>
+                    <tr><td>H5</td><td>结构调节：集中度高的市场，不确定性效应更强</td><td>与 Danisman &amp; Tarazi (2024) 重叠</td><td>仅稳健性</td></tr>
                 </tbody>
             </table></div>
-            <p>建议组合：<b>H2 主假设 + H5 机制检验 + H4 扩展</b>，H1 作基准，H3 暂缓。</p>
+            <p>建议组合：<b>H1 + H2 并列主假设（分渠道识别）</b>，H4 做异质性，H3 作辅助证据，H5 仅稳健性。</p>
 
             <h2>附件</h2>
             <ul class="files">
-                <li><a href="gap-analysis/20-gaps.md">20-gaps.md</a>　Gap 证据表（11 单元 + 裁决）</li>
-                <li><a href="gap-analysis/40-research-question.md">40-research-question.md</a>　研究问题陈述（初稿）</li>
+                <li><a href="gap-analysis/20-gaps.md">20-gaps.md</a>　Gap 证据表（11 单元 + 两次裁决）</li>
+                <li><a href="gap-analysis/40-research-question.md">40-research-question.md</a>　研究问题陈述（U1 主线，初稿）</li>
                 <li><a href="gap-analysis/50-hypotheses.md">50-hypotheses.md</a>　假设候选与反方批评</li>
                 <li><a href="gap-analysis/30-scout.md">30-scout.md</a>　四维侦察与 MVR</li>
                 <li><a href="gap-analysis/verify-batch1.md">verify-batch1.md</a> / <a href="gap-analysis/verify-batch2.md">verify-batch2.md</a>　两批核验原文</li>
-                <li><a href="gap-analysis/memory/decisions.md">decisions.md</a>　闸口裁决记录</li>
+                <li><a href="gap-analysis/memory/decisions.md">decisions.md</a>　闸口裁决记录（含主线调整）</li>
                 <li><a href="gap-analysis/PROGRESS.md">PROGRESS.md</a>　阶段状态</li>
             </ul>
         </article>
