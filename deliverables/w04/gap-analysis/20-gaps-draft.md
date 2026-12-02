@@ -1,42 +1,42 @@
-# 20 · Gap 证据表（草稿：抽取完成，核验未做）
+# 20 · Gap 证据表（宏观审慎测量方向 · 抽取稿）
 
-> 状态：**抽取阶段产出**，尚未经过 gap-verifier 三档核验与 gap-scout 四维侦察，也未经人工裁决。
-> 抽取依据：`deliverables/w04/corpus/30-notes/`（29 篇）、`90-final.md`、`10-pool.md`。
-> 密度：29 篇池 → 目标 23–44 条，本批抽取 20 条（信号强度「强」的优先）。
+> 语料：`corpus/`（25 篇池、25 个逐篇笔记、终稿）。
+> 状态：抽取完成，未核验、未侦察、未裁决。
+> 密度目标：25 篇池 × (8–15)/10 ≈ 20–37 条；本批 20 条。
 
 ## 候选清单
 
-| ID | 类型（主/副） | Gap 一句话陈述 | 锚点（池内） | 信号 |
+| ID | 类型（主/副） | Gap 陈述 | 锚点 | 信号 |
 |---|---|---|---|---|
-| G-01 | 知识真空 | 「监管不确定性」从未与「市场势力/集中度」作为结果变量结合检验 | 综述 §6 缺口 3；《The impact of financial regulation policy uncertainty on bank profits and risk》 | 强 |
-| G-02 | 方法冲突 | 三条测量路线（FRPU 指数 / 事件窗口 / 文本）结论不可比，缺同一数据上的对照 | 《…bank profits and risk》《Responding to regulatory uncertainty: Basel III》《Does Regulatory Uncertainty Increase Credit Supply Volatility?》 | 强 |
-| G-03 | 理论应用真空 | 监管可信度理论（受监管布朗运动）只停留在模型，未进入跨国银行实证 | 《The role of regulatory credibility in effective bank regulation》 | 中 |
-| G-04 | 知识真空 | 缺跨国银行个体面板：现有证据分散在法国、越南、台湾、美国各自样本 | 《Monetary Policy, Uncertainty, and Credit Supply》《Uncertainty and the transmission of monetary policy via bank liquidity creation》《Compliance Risk and Regulatory Uncertainty in Taiwan》 | 强 |
-| G-05 | 矛盾证据 | 不确定性对银行风险承担的方向不一致：一边抑制（对冲/资本缓冲），一边推高定价与配给 | 《When Banks Face Uncertainty》《In the danger zone!…》《Disproportionate costs of uncertainty…》 | 中 |
-| G-06 | 评价真空 | 结果变量各自为政（波动/崩盘/韧性/利差/利润/合规成本），缺统一比较框架 | 综述 §4、§5 各节 | 强 |
-| G-07 | 知识真空 | 「监管」来源未单列：FRPU 把财政/货币/贸易/监管混装，无法回答监管单独贡献 | 《The impact of financial regulation policy uncertainty on bank profits and risk》《Regulatory Uncertainty: Asset Allocation and Asset Pricing》 | 强 |
-| G-08 | 方法冲突 | 事件窗口的外生性 vs 连续指数的可比性，两者未在同一问题上被系统比较 | 《Responding to regulatory uncertainty: Basel III》《Disproportionate costs of uncertainty…》《…bank profits and risk》 | 中 |
-| G-09 | 知识真空 | 银行非银化（NBFI）与监管不确定性的关系，池内无实证 | 《Compliance Risk and Regulatory Uncertainty in Taiwan》（监管边界） | 弱 |
-| G-10 | 理论应用真空 | 「业务模式相似性」的信息传染机制未与监管不确定性结合 | 《Dynamic Risk in the U.S. Banking System》 | 中 |
-| G-11 | 知识真空 | 监管不确定性的「解释/执行」维度（定义五维中的后两维）没有被单独测量 | 《Regulatory Uncertainty: Asset Allocation and Asset Pricing》 | 强 |
-| G-12 | 评价真空 | 银行年报文本作为监管不确定性代理几乎没被用；现有文本度量多用新闻 | 《Does Regulatory Uncertainty Increase Credit Supply Volatility?》 | 中 |
-| G-13 | 矛盾证据 | EPU 与股市的领先滞后方向在中英美相反（#1），监管不确定性是否同样如此未检验 | 《How does economic policy uncertainty comove with stock markets》 | 中 |
-| G-14 | 知识真空 | 跨境银行分支层面的监管不确定性研究缺失（现有只做政治不确定性） | 《Host country political uncertainty and risk in Chinese state-owned commercial banks》 | 中 |
-| G-15 | 方法冲突 | 金融韧性度量无统一标准（作者自认），与不确定性指数缺标准接口 | 《Uncertainty and financial market resilience: Evidence from China》 | 中 |
-| G-16 | 知识真空 | 合规成本与监管不确定性成本未被定量分离 | 《Compliance Risk and Regulatory Uncertainty in Taiwan》 | 弱 |
-| G-17 | 理论应用真空 | 期权等待价值（四机制之一）在监管不确定性下未被单独识别 | 《When Banks Face Uncertainty》 | 中 |
-| G-18 | 评价真空 | 样本偏发达国家；新兴市场只有越南面板与台湾个案 | 《Uncertainty and the transmission of monetary policy via bank liquidity creation》《Compliance Risk…Taiwan》 | 强 |
-| G-19 | 知识真空 | 监管不确定性与银行市场势力的交互（利润 → 竞争结构）未被检验 | 《…bank profits and risk》《Does economic policy uncertainty affect bank profitability?》 | 中 |
-| G-20 | 方法冲突 | 摘要级检索与全文级文本测量之间存在粒度差，影响结论可比性 | 《Does Regulatory Uncertainty Increase Credit Supply Volatility?》 | 弱 |
+| G-01 | 知识真空 | 跨国层面没有「强度」变量：iMaPP 只有 ±1，有强度的都是单国/单区域 | 《Digging Deeper》(2019)；综述 §1 | 强 |
+| G-02 | 方法冲突 | 四条测法（±1 / 生命周期赋权 / 多维指数 / 模型）结论不可比，无同一数据上的对照 | 《Assessing…EU》(2024)、《Macroprudential policy actions for India》(2026)、《CESEE》(2020) | 强 |
+| G-03 | 评价真空 | 强度测量的**效度**没有外部验证：没人回答「哪种强度更准」 | 《Effects of MaPP: 6,000 estimates》(2020) | 强 |
+| G-04 | 知识真空 | 文本自动抽取没有被用于宏观审慎强度（现有全是人工编码） | 《Assessing…EU》(2024) 的三维人工编码 | 强 |
+| G-05 | 理论应用真空 | 「法律可执行性」只在 EU 用过，未做跨国推广 | 《Assessing…EU》(2024) | 中 |
+| G-06 | 矛盾证据 | 强度指数把效应放大到约两倍 vs 元分析显示估计差异极大，分歧归因于测量还是模型不明 | 《Assessing…EU》(2024)、《6,000 estimates》(2020) | 中 |
+| G-07 | 知识真空 | 工具间强度不可比（LTV vs CCyB），印度自己声明类别间不可比 | 《India》(2026)、《Borrower- and lender-based》(2022) | 强 |
+| G-08 | 方法冲突 | 事件/叙事识别（外生性好）与连续指数（覆盖广）没有在同一数据上对照 | 《Narrative Approach》(2020)、《Digging Deeper》(2019) | 中 |
+| G-09 | 评价真空 | 「stance（立场）」与「intensity（强度）」混用，缺统一口径 | ECB 2024、Croatia 2024、Romania 2025 | 中 |
+| G-10 | 知识真空 | 公告日 vs 生效日的效应差异缺系统检验（EU 记录了两者但只用其一） | 《Assessing…EU》(2024) | 中 |
+| G-11 | 知识真空 | 新兴市场强度测量稀缺（印度、罗马尼亚各一国） | 《India》(2026)、《Romania》(2025) | 中 |
+| G-12 | 方法冲突 | 半结构模型 stance 与文本强度不可比，两套语言无法对话 | ECB 2024 vs EU 2024 | 弱 |
+| G-13 | 评价真空 | 强度指数的权重敏感性少有人系统做（EU 试了三种权重） | 《Assessing…EU》(2024)、《CESEE》(2020) | 中 |
+| G-14 | 知识真空 | 非银/影子银行渠道的强度效应未被测量 | 《Borrower- and lender-based》(2022) | 弱 |
+| G-15 | 理论应用真空 | 宏观审慎与货币政策的交互研究几乎都用 ±1，强度维度缺席 | 《Interactions between macro-prudential framework》(2019) | 中 |
+| G-16 | 知识真空 | 强度与银行异质性（规模、资本）的交互未被检验 | 《Anatomy of Transmission》(2020) | 弱 |
+| G-17 | 评价真空 | 数据可得性偏差：只有能拿到文件的国家被编码，覆盖与国家选择相关 | 《India》(2026)、《CESEE》(2020) | 中 |
+| G-18 | 矛盾证据 | CESEE 与 EU 对借款人工具效应的量级不一致，原因不明 | 《CESEE》(2020)、《Assessing…EU》(2024) | 弱 |
+| G-19 | 知识真空 | 强度的「时间衰减」（政策效力随实施时间递减）未被建模 | 《Anatomy》(2020)、《Narrative》(2020) | 弱 |
+| G-20 | 方法冲突 | 生命周期权重（印度）与 scope 权重（EU）无法互相验证 | 《India》(2026)、《Assessing…EU》(2024) | 中 |
 
 ## 观察
 
-- 20 条里「强信号」6 条（G-01、G-02、G-04、G-06、G-07、G-11、G-18），集中在**测量**与**结果变量**两处，与 W3 综述 §6 的判断一致。
-- G-01 与 G-19 有重叠（都指向市场势力），核验阶段应合并或判其一。
-- 11 篇「题名级证据」基本没贡献 gap（只有题名，抽不出局限）——这本身是语料层的限制，应记入核验日志。
+- 20 条里 8 条是「强」信号，集中在测量本身（G-01、G-02、G-03、G-04、G-07）。
+- G-01 与 G-03 可能重叠：都在说「没有可比的跨国强度」；核验时看是否合并。
+- 单篇层的局限信号主要来自印度与 EU 两篇（它们的 limitation 段落最完整），其余多为题名级。
 
 ## 下一步
 
-1. gap-verifier 分批核验（每批 10 条）：查最近邻、找反证、给三档判定
-2. gap-scout 对幸存者做四维侦察 + MVR
-3. 末端闸口：人工逐条裁决 → 定稿本表
+1. gap-verifier 分批核验（每批 10 条）
+2. gap-scout 四维侦察 + MVR
+3. 末端闸口人工裁决 → 定稿
