@@ -21,147 +21,97 @@
             <a class="back" href="../../journey.html#w2">← 返回项目之旅</a>
 
             <h2>检索问题</h2>
-            <p>本课题关注金融监管不确定性对市场波动与市场影响力的影响，使用各国银行间数据，并结合银行年报与监管官方文件的文本分析。W2 的检索围绕这一问题的三条线索展开：监管不确定性从哪来、对银行和市场产生什么结果、用什么方法测量。</p>
+            <p>课题从 iMaPP 的宏观审慎政策数据出发：iMaPP 把每个国家每次政策动作记成 <b>+1 / 0 / −1</b>，只有方向、没有强度。所以 W2 检索围绕三件事展开：<b>别人怎么测强度</b>（指数、事件、叙事、文本）、<b>有没有现成数据库</b>、<b>强度测出来之后影响什么</b>。</p>
 
             <h2>检索工具</h2>
             <div class="table-wrap"><table>
                 <thead><tr><th>工具</th><th>类型</th><th>认证</th><th>限额</th><th>状态</th></tr></thead>
                 <tbody>
-                    <tr><td>arXiv API</td><td>开放 API（Atom XML）</td><td>无需</td><td>建议 1 次 / 3 秒</td><td>已接入</td></tr>
-                    <tr><td>Zotero 本地 API</td><td>文献管理 / 入库</td><td>本地授权（server ID + 临时 key）</td><td>本机无限制</td><td>已接入</td></tr>
+                    <tr><td>arXiv API</td><td>开放 API（Atom XML）</td><td>无需</td><td>1 次 / 3 秒</td><td><b>被网络按路径拦截（403）</b></td></tr>
+                    <tr><td>arXiv OAI-PMH</td><td>官方批量协议（XML）</td><td>无需</td><td>1 次 / 3 秒</td><td>已接入（替代方案）</td></tr>
                     <tr><td>Google Scholar（SerpAPI）</td><td>第三方 API（JSON）</td><td><code>Serp_API_KEY</code></td><td>约 100 次 / 月</td><td>已接入</td></tr>
-                    <tr><td>Web of Science Starter API</td><td>官方 API（JSON）</td><td><code>X-ApiKey</code></td><td>1 次 / 秒、50 次 / 天</td><td>已接入</td></tr>
-                    <tr><td>NBER 公开 JSON 端点</td><td>官网内部接口（JSON）</td><td>无需</td><td>建议 1 次 / 秒</td><td>已接入</td></tr>
-                    <tr><td>SSRN</td><td>网页手工检索（无公开 API）</td><td>无</td><td>—</td><td>手工补入（计划 10 篇左右）</td></tr>
+                    <tr><td>Web of Science Starter</td><td>官方 API（JSON）</td><td><code>X-ApiKey</code></td><td>1 次 / 秒、50 次 / 天</td><td>已接入</td></tr>
+                    <tr><td>NBER 公开 JSON 端点</td><td>官网内部接口</td><td>无需</td><td>建议 1 次 / 秒</td><td>已接入</td></tr>
+                    <tr><td>SSRN</td><td>网页手工检索（无公开 API）</td><td>无</td><td>—</td><td>手工补入</td></tr>
                 </tbody>
             </table></div>
-            <blockquote>四源均已接入（2026-11-30）。Web of Science 使用自己申请的 Starter key（额度 1 次/秒、50 次/天），key 只放在本地 <code>.env</code>，不进仓库。</blockquote>
+            <blockquote>arXiv 的 API 路径在当前网络被中间层按 URL 规则拦截（403，且响应没有 Cloudflare 头），换 IP、换 UA 都无效；同一主机的 <code>oai2</code> 通道正常，所以改用 OAI-PMH 收割。</blockquote>
 
-            <h2>概念块与检索式</h2>
-            <p>把研究问题拆成概念块，再按各库语法拼装检索式：</p>
-            <div class="table-wrap"><table>
-                <thead><tr><th>概念块</th><th>关键词（草案）</th></tr></thead>
-                <tbody>
-                    <tr><td>① 监管不确定性</td><td>"regulatory uncertainty"、"supervisory uncertainty"、"policy uncertainty"、Basel、stress test</td></tr>
-                    <tr><td>② 银行</td><td>bank*、banking sector、bank holding compan*</td></tr>
-                    <tr><td>③ 结果变量</td><td>volatilit*、market power、systemic risk、stock return*、risk-taking</td></tr>
-                    <tr><td>④ 文本方法（可选）</td><td>textual analysis、annual report*、10-K、topic model*</td></tr>
-                </tbody>
-            </table></div>
+            <h2>检索式</h2>
+            <pre><code># Google Scholar
+"macroprudential policy" intensity measurement index
 
-            <h3>arXiv 实际使用的检索式</h3>
-            <pre><code>(all:"regulatory uncertainty" OR all:"supervisory uncertainty" OR all:"policy uncertainty")
-AND (cat:q-fin.GN OR cat:econ.GN OR cat:q-fin.RM)</code></pre>
-            <p>选择理由：先用完整的题目短语保证相关性，再用 q-fin / econ 分类限定学科范围。加上 <code>all:bank</code> 后命中降到个位数，说明 arXiv 上这个金融题目的文献本身很薄，因此放宽到「不确定性 → 市场」这一层，把银行相关的筛选留给纳入排除标准。</p>
+# Web of Science（TS= 主题检索，PY= 出版年）
+TS=("macroprudential" OR "macro-prudential")
+AND TS=("intensity" OR "measurement" OR "index" OR "stance" OR "database" OR "iMaPP")
+AND PY=2010-2026
 
-            <h3>Google Scholar 实际使用的检索式</h3>
-            <pre><code>"regulatory uncertainty" bank risk-taking volatility</code></pre>
-            <p>Google Scholar 不支持 WoS 的 <code>TS=</code> 字段前缀，也不支持完整的布尔嵌套，只能用「短语 + 关键词」的表达。选择理由是先用带引号的短语锁定「监管不确定性」，再用 bank / risk-taking / volatility 把范围收到银行与市场结果上。</p>
+# NBER（q= 是 OR 语义，所以每行一个精确短语）
+"macroprudential policy"
+"macroprudential regulation"
+"macroprudential tools"
 
-            <h3>Web of Science 实际使用的检索式</h3>
-            <pre><code>TS=("regulatory uncertainty" OR "supervisory uncertainty" OR "regulatory ambiguity")
-AND TS=(bank* OR "banking sector")
-AND PY=2010-2026</code></pre>
-            <p><code>TS=</code> 检索主题字段（标题、摘要、关键词），<code>PY=</code> 限出版年。WoS 的语法最接近「正统」的检索式，三个概念块用 AND 连接，同义词用 OR 并在括号里展开，这也是三源里唯一能精确表达纳入排除标准的一套写法。</p>
-
-            <h3>NBER 实际使用的检索式</h3>
-            <pre><code>"regulatory uncertainty"
-"regulatory risk"
-"supervisory uncertainty"
-"bank regulation"</code></pre>
-            <p>NBER 的 <code>q=</code> 是 <b>OR 语义</b>：多写一个词只会让命中变多（实测 "regulatory uncertainty banks" 命中 4,190 条，而加引号的精确短语只有 3 条）。所以这里改成「每条一个精确短语、逐条检索后按题名去重」，用检索精度换覆盖率。<code>"supervisory uncertainty"</code> 全库 0 条，说明 NBER 并没有以这个措辞讨论监管不确定性。</p>
-
-            <h3>检索式是怎么试出来的</h3>
-            <div class="table-wrap"><table>
-                <thead><tr><th>试过的检索式</th><th>命中数</th><th>判断</th></tr></thead>
-                <tbody>
-                    <tr><td><code>all:"regulatory uncertainty" AND all:bank</code></td><td>0</td><td>过窄，弃用</td></tr>
-                    <tr><td><code>all:"regulatory uncertainty"</code></td><td>23</td><td>可用，但漏掉「政策不确定性」近义词</td></tr>
-                    <tr><td><code>… AND (all:bank OR all:banks OR all:banking)</code></td><td>5</td><td>过窄，弃用</td></tr>
-                    <tr><td><code>… AND (cat:q-fin.GN OR cat:econ.GN OR cat:q-fin.RM)</code></td><td>41</td><td>采用</td></tr>
-                </tbody>
-            </table></div>
+# arXiv（API 被拦，走 OAI：按分类+日期拉，本地按关键词过滤）
+python deliverables/w02/scripts/arxiv_oai.py --from 2022-01-01 --sets econ q-fin</code></pre>
+            <p>WoS 的语法最接近「正统」检索式，三个概念块（宏观审慎 × 测量/强度 × 年份）用 AND 连接；NBER 的 <code>q=</code> 是 OR，写多个词只会让命中变多，所以拆成多行精确短语再合并；arXiv 只能按分类与日期拉，再在本地过滤——这是这次检索里最花时间的一处妥协。</p>
 
             <h2>纳入与排除标准</h2>
             <ul>
-                <li><b>纳入</b>：2010 年之后；英文；同行评审期刊、知名预印本（arXiv / NBER / SSRN）或工作论文；主题涉及监管（或政策）不确定性，且讨论金融市场、银行行为或资产价格结果。</li>
-                <li><b>排除</b>：新闻报道、博客、政策评论；只谈泛「不确定性」而不涉及监管或银行；无法获取全文；重复记录。</li>
-                <li><b>单列背景文献</b>：2010 年前的奠基性文献（如政策不确定性指数、监管资本理论的经典论文），不计入本次 20 篇的统计。</li>
+                <li><b>纳入</b>：提供宏观审慎政策的<b>测量方法</b>（强度指数、政策立场、叙事识别、文本抽取）、<b>新数据库</b>（iMaPP、MaPPDI、MaPPED 等），或可作为<b>效应量级基准</b>的元分析。</li>
+                <li><b>待定</b>：可能包含动作级数据或可迁移方法，但需读摘要确认（如土耳其非银信贷、贝叶斯分位 VAR）。</li>
+                <li><b>排除</b>：只做「MaPP 有没有用」的效应研究、纯理论模型、与宏观审慎无关的主题（不平等、气候、影子经济等）。</li>
                 <li><b>去重优先级</b>：DOI → arXiv ID → 规范化题名。</li>
             </ul>
 
             <h2>本轮检索结果</h2>
-            <ul>
-                <li>检索时间：2026-11-30（四源同日）</li>
-                <li>命中：arXiv <b>41</b> + Google Scholar <b>40</b> + Web of Science <b>48</b> + NBER <b>43</b>，去重后 <b>172 条</b></li>
-                <li>三个源的检索式各不相同（语法与覆盖不同），分别记录在 <code>data/queries/</code> 下</li>
-                <li>初筛标注按源分成三个文件，合并后写入 <code>screened.csv</code></li>
-                <li>全部条目可在 <a href="library.html">网页版文献库</a> 中按判定筛选、展开摘要、点击标题跳转原文</li>
-                <li>留痕字段：<code>query</code>（检索式）、<code>source</code>（来源）、<code>retrieved_at</code>（检索时间），合并后另有 <code>sources</code> 记录该条目出现在哪些源</li>
-            </ul>
-
-            <h2>初筛结果</h2>
-            <p>按上面的标准对 172 条逐条标注，标注理由写在可核查的 JSON 里（四个源各一份），再用脚本合并成 <code>screened.csv</code>：</p>
             <div class="table-wrap"><table>
-                <thead><tr><th>判定</th><th>条数</th><th>说明</th></tr></thead>
+                <thead><tr><th>源</th><th>原始</th><th>去重后</th><th>备注</th></tr></thead>
                 <tbody>
-                    <tr><td>拟纳入</td><td>29</td><td>监管/政策不确定性与银行信贷、风险承担、市场波动直接相关</td></tr>
-                    <tr><td>待定</td><td>39</td><td>方法可参考，或属资产价格但不涉银行（碳市场、商品期货、汇率、加密资产）</td></tr>
-                    <tr><td>拟排除</td><td>104</td><td>能源/气候/农业/企业 ESG/金融科技/区块链等偏题，或只是指数构造与算法方法</td></tr>
+                    <tr><td>Google Scholar</td><td>60</td><td>55</td><td>只有标题与片段，无摘要</td></tr>
+                    <tr><td>Web of Science</td><td>50</td><td>50</td><td>库内共 405 条，取前 50</td></tr>
+                    <tr><td>NBER</td><td>45</td><td>42</td><td>3 条与 Scholar 重复</td></tr>
+                    <tr><td>arXiv（OAI）</td><td>47</td><td>31</td><td>扫描 26,000 条记录后按关键词命中</td></tr>
+                    <tr><td><b>合计</b></td><td>202</td><td><b>181</b></td><td>全部入 Zotero（标签 <code>W2</code>+<code>macro</code>）</td></tr>
                 </tbody>
             </table></div>
-            <p>四源的适配度差异很明显：</p>
-            <ul>
-                <li><b>Web of Science</b> 的 48 条里，前 11 条几乎全部落在本课题上，例如「Lending on hold: Regulatory uncertainty and bank lending standards」、「Regulatory uncertainty and TARP」、「Uncovering the impact of regulatory uncertainty on credit spreads」，但后段开始漂到 fintech / 区块链 / ESG。</li>
-                <li><b>Google Scholar</b> 命中面最宽，正题文献多，但只有标题和片段、没有摘要。</li>
-                <li><b>NBER</b> 反而是最有意思的一源：43 条里 15 条被标「待定」，全是「银行监管的影响」类研究（如 Basel Endgame、最优银行监管、跨境审慎政策溢出），但精确短语「regulatory uncertainty」全库只有 3 条——说明 NBER 的工作论文关心监管**做了什么**，而不太关心监管**会怎么变**。这正好印证本课题的缺口：把「监管不确定性」单独拿出来测量，本身就有空间。</li>
-                <li><b>arXiv</b> 覆盖最薄，主题偏量化金融与预印本。</li>
-            </ul>
-            <p>全部 29 条拟纳入见 <a href="library.html">网页版文献库</a>（可按「拟纳入」筛选）。</p>
-            <blockquote>初筛是 AI 按事先写好的标准标注的，最终由人抽查定稿；改判只需修改对应的 <code>screening_labels*.json</code> 后重跑 <code>screen.py</code>。</blockquote>
-
-            <h2>检索 skill</h2>
-            <p>把脚本封装成可复用 skill <code>my-paper-search</code>：一句话触发，按同一套约定检索、留痕、去重、入库。</p>
-            <ul>
-                <li><code>SKILL.md</code> 写清触发场景（「检索文献」「查论文」「多源检索」）、工作流程和边界（不做知网、不替人定纳入排除标准）</li>
-                <li><code>scripts/search_all.py</code> 是统一入口，<code>--sources arxiv,scholar,wos</code> 选择数据源</li>
-                <li>没配 key 的源自动跳过并提示，其余源照常跑完（降级不中断）</li>
-            </ul>
+            <p>初筛（两轮）：<b>拟纳入 25 / 待定 7 / 拟排除 149</b>。第一轮按题名、第二轮读摘要与题名并重判；被排除的 149 条没有删除，仍保留在 <code>merged.csv</code> 里。</p>
 
             <h2>四源对比</h2>
             <div class="table-wrap"><table>
-                <thead><tr><th>对比项</th><th>arXiv</th><th>Google Scholar</th><th>Web of Science</th><th>NBER</th></tr></thead>
+                <thead><tr><th>对比项</th><th>Google Scholar</th><th>Web of Science</th><th>NBER</th><th>arXiv（OAI）</th></tr></thead>
                 <tbody>
-                    <tr><td>命中数（本次检索式）</td><td>41</td><td>40</td><td>48</td><td>43</td></tr>
-                    <tr><td>有摘要</td><td>41 / 41</td><td>0 / 40（只给片段）</td><td>0 / 48（Starter 不含摘要）</td><td>43 / 43</td></tr>
-                    <tr><td>有被引数</td><td>0（不提供）</td><td>23 / 40</td><td>0 / 48（自己申请的 key 不返回被引数）</td><td>0（不提供）</td></tr>
-                    <tr><td>有 DOI</td><td>少量</td><td>0（需再解析）</td><td>48 / 48</td><td>0（无 DOI 字段）</td></tr>
-                    <tr><td>主要覆盖</td><td>预印本，经济与量化金融分类</td><td>综合，含期刊与灰色文献</td><td>正式期刊（SSCI/SCI）</td><td>工作论文（NBER 系列）</td></tr>
-                    <tr><td>本课题适配度</td><td>低（主题偏薄）</td><td>高（金融监管文献多）</td><td>最高（前段几乎篇篇对题）</td><td>低（多为「监管的影响」而非「监管不确定性」）</td></tr>
+                    <tr><td>命中数</td><td>60</td><td>50</td><td>45</td><td>47</td></tr>
+                    <tr><td>有摘要</td><td>0（只给片段）</td><td>0</td><td>45 / 45</td><td>47 / 47</td></tr>
+                    <tr><td>有被引数</td><td>部分</td><td>0（当前 key 不返回）</td><td>0</td><td>0</td></tr>
+                    <tr><td>有 DOI</td><td>0</td><td>多数</td><td>部分</td><td>无（有 arXiv ID）</td></tr>
+                    <tr><td>覆盖特点</td><td>最广，含工作论文与期刊</td><td>正式期刊（SSCI/SCI）</td><td>美国工作论文</td><td>预印本，q-fin / econ</td></tr>
+                    <tr><td>本课题适配度</td><td><b>最高</b>（强度类文献多在期刊）</td><td>高（方法类期刊）</td><td>中（偏理论模型）</td><td>低（预印本少）</td></tr>
+                </tbody>
+            </table></div>
+
+            <h2>方法谱系（本课题的坐标系）</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>路线</th><th>怎么做</th><th>代表文献</th><th>局限</th></tr></thead>
+                <tbody>
+                    <tr><td>哑变量累加</td><td>每次动作 ±1，累加成 extensity 指数</td><td>iMaPP（Alam et al. 2019）</td><td>只有方向，没有力度</td></tr>
+                    <tr><td>生命周期赋权</td><td>按引入/调整/范围/维持/退出给固定权重</td><td>MaPPDI / IMaPPII（印度 2026）</td><td>权重是预设的，不随文件变化</td></tr>
+                    <tr><td>多维强度指数</td><td>scope + 量化阈值 + 法律可执行性</td><td>EU 2024 borrower-based indices</td><td>只能覆盖部分工具</td></tr>
+                    <tr><td>半结构模型</td><td>distance-to-tail 测政策立场</td><td>ECB 2024</td><td>依赖模型设定</td></tr>
+                    <tr><td>叙事识别</td><td>从政策文件/公告识别外生动作</td><td>Narrative approach（2020）</td><td>依赖人工阅读</td></tr>
+                    <tr><td><b>文本自动抽取</b></td><td>用 LLM 从原文抽强度维度</td><td><b>尚无（本课题要做）</b></td><td>待验证效度</td></tr>
                 </tbody>
             </table></div>
 
             <h2>附件</h2>
             <ul class="files">
-                <li><a href="library.html">文献库（网页版）</a>　172 条，可按判定筛选、展开摘要、点标题跳原文</li>
-                <li><a href="skill/my-paper-search.html">检索 skill 说明</a>　my-paper-search 的触发场景、用法与边界</li>
-                <li><a href="data/screened.csv">screened.csv</a>　四源合并并初筛后的文献库（172 条）</li>
-                <li><a href="data/merged_results.csv">merged_results.csv</a>　四源合并去重后的原始结果（172 条）</li>
-                <li><a href="data/arxiv_results.csv">arxiv_results.csv</a>　arXiv（41 条）</li>
-                <li><a href="data/scholar_results.csv">scholar_results.csv</a>　Google Scholar（40 条）</li>
-                <li><a href="data/wos_results.csv">wos_results.csv</a>　Web of Science（48 条）</li>
-                <li><a href="data/nber_results.csv">nber_results.csv</a>　NBER 工作论文（43 条）</li>
-                <li><a href="data/screening_labels.json">screening_labels.json</a>　arXiv 的逐条判定</li>
-                <li><a href="data/screening_labels_scholar.json">screening_labels_scholar.json</a>　Google Scholar 的逐条判定</li>
-                <li><a href="data/screening_labels_wos.json">screening_labels_wos.json</a>　Web of Science 的逐条判定</li>
-                <li><a href="data/screening_labels_nber.json">screening_labels_nber.json</a>　NBER 的逐条判定</li>
-                <li><a href="data/queries/arxiv.txt">arxiv.txt</a> / <a href="data/queries/scholar.txt">scholar.txt</a> / <a href="data/queries/wos.txt">wos.txt</a> / <a href="data/queries/nber.txt">nber.txt</a>　四源实际使用的检索式</li>
-                <li><a href="scripts/arxiv_search.py">arxiv_search.py</a> / <a href="scripts/scholar_search.py">scholar_search.py</a> / <a href="scripts/wos_search.py">wos_search.py</a> / <a href="scripts/nber_search.py">nber_search.py</a>　四个源客户端</li>
-                <li><a href="scripts/merge_results.py">merge_results.py</a>　多源合并去重</li>
-                <li><a href="scripts/screen.py">screen.py</a>　合并初筛标注</li>
-                <li><a href="scripts/render_library.py">render_library.py</a>　由 CSV 生成文献库页面</li>
-                <li><a href="scripts/zotero_import.py">zotero_import.py</a>　检索结果导入 Zotero 的脚本</li>
-                <li><a href="skill/my-paper-search/SKILL.md">SKILL.md</a>　skill 源文件</li>
+                <li><a href="library.html">文献库（网页版）</a>　181 条，可按判定筛选</li>
+                <li><a href="skill/my-paper-search.html">检索 skill 说明</a>　my-paper-search 的触发场景与边界</li>
+                <li><a href="data/macro/screened.csv">screened.csv</a>　两轮初筛后的库（181 条）</li>
+                <li><a href="data/macro/merged.csv">merged.csv</a>　四源合并去重（181 条，含被排除的 149 条）</li>
+                <li><a href="data/macro/scholar.csv">scholar.csv</a> / <a href="data/macro/wos.csv">wos.csv</a> / <a href="data/macro/nber.csv">nber.csv</a> / <a href="data/arxiv_oai.csv">arxiv_oai.csv</a>　各源原始结果</li>
+                <li><a href="data/macro/queries/scholar.txt">scholar.txt</a> / <a href="data/macro/queries/wos.txt">wos.txt</a> / <a href="data/macro/queries/nber.txt">nber.txt</a>　检索式</li>
+                <li><a href="scripts/arxiv_oai.py">arxiv_oai.py</a>　OAI-PMH 收割（arXiv API 被拦时的替代）</li>
+                <li><a href="scripts/zotero_sync_macro.py">zotero_sync_macro.py</a>　按标签清理旧库并导入新库</li>
             </ul>
         </article>
     </main>

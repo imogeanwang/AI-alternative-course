@@ -37,10 +37,10 @@ const PHASES = [
                 deliver: "文献检索工具列表（数据库 / API / 工具 / 检索式 / 纳入排除标准）+ 原始文献库",
                 links: [
                     { text: "检索工具列表", url: "deliverables/w02/search-tools.html" },
-                    { text: "原始文献库（172 条）", url: "deliverables/w02/library.html" },
+                    { text: "原始文献库（181 条·宏观审慎）", url: "deliverables/w02/library.html" },
                     { text: "多源检索 skill", url: "deliverables/w02/skill/my-paper-search.html" },
                 ],
-                reflect: "四源检索让我发现 NBER 和 arXiv 根本不问同一个问题：arXiv 关心方法，NBER 关心监管做了什么，Google Scholar 才接近我关心的那个问题。172 条里只留 29 篇，删掉的远多于留下的——这比「找到多少篇」更能说明检索策略是否有效。",
+                reflect: "这次最意外的是 arXiv 的 API 被学校网络按路径拦了——换 IP、换 UA 都没用，最后靠 OAI-PMH 才把数据拿到。另一件事：按题名筛完 93 条「待定」，真正提供测量方法的只有 6 条，大半文献在回答「政策有没有用」，而不是「政策有多强」。",
             },
             {
                 no: "W3", title: "文献综述 — RAG 知识库 + AI 综述", status: "done",
