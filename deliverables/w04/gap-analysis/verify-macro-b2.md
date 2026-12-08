@@ -187,3 +187,325 @@
 3. **Sun, S., Qian, G. & Yu, J. (2024)**，*PBJ* 88: 102565，DOI [10.1016/j.pacfin.2024.102565](https://doi.org/10.1016/j.pacfin.2024.102565)（见批 1 G-04 线索 1）。**[摘要]**
 
 ---
+
+## G-15 · 相邻（前提被文献自己确认；「强度缺席」仍成立，但射程很窄）
+
+**候选原文**：宏观审慎与货币政策的交互研究几乎都用 ±1，强度维度缺席。
+**锚点**：《Interactions between macro-prudential framework》(2019)。
+
+### 池内回扫（25 篇）
+
+- `#16` Kaur, Nathani & Chopra (2019, *DECISION* 46, DOI 10.1007/s40622-019-00203-y)：题名就是「宏观审慎框架与宏观指标的交互」；**摘要不可得，题名级**，无法判断其指数口径与本条前提。
+- `#22`（2015, 罗马尼亚 monetary-macroprudential stance）与 `#18`（2025, 罗马尼亚前瞻规则）是「货币 + 宏观审慎同框」的模型派，但都不是交互效应的跨国实证。
+- 其余池内篇目无货币政策交互项。
+- 结论：池内**无法证实也无法否证**候选前提——这正是「题名级证据」的漏洞，须靠池外。
+
+### 三档结论：**相邻**
+
+池外证据**正面确认**了候选的前提，而且是文献自己写出来的：
+
+1. **IBRN 跨国项目（Bussière, Hills 等，2019/2020）**：交互研究的标准做法是「proxy the stance with **cumulated macroprud actions over 2 years** before the monetary policy surprise」——即把 ±1 累加当立场，再与货币冲击交互，并控制银行规模/Tier1 等异质性。
+2. **MP–MAP interaction 工作论文（econstor 10419/232034, 2021）**：明确写「the index of macroprudential policy (MAP) **intensity** based on the number of measures … **adds (subtracts) 1** if a new measure … tightens (loosens)」——**把「intensity」这个词用在了一个计数指标上**。这是 G-09（术语混用）之外的又一硬证据：不是「强度缺席」，而是「强度被重新定义为计数」。
+3. **Hodula & Tiza Mimun (2025)**：欧元区投资基金的「monetary–macroprudential interplay」，用「macroprudential tightening」的国别数据集 + 状态依赖局部投影；口径仍是收紧事件而非幅度。
+
+### 最近邻逐项对比
+
+| 维度 | 最近邻 A：IBRN（Bussière et al., 2019/2020） | 最近邻 B：MP–MAP interaction WP (2021, econstor) | 本 gap | 差异 |
+|---|---|---|---|---|
+| 研究问题 | 货币冲击 × 宏观审慎立场 → 跨国银行信贷 | 货币政策与宏观审慎的相互反应（MAP 对 GDP/信贷的残差化） | 交互项的**测量口径**：±1 vs 强度 | A/B 都把交互做透了，只是口径是计数 |
+| 测量口径 | 2 年累计 ±1 动作 | 「number of measures」±1 累加的 MAP intensity | scope/阈值/约束力加权的强度 | 强度维度确实缺席——**候选前提成立** |
+| 数据情境 | 多国银行级 | 单国/多国时间序列 | 未指定 | — |
+| 结论 | 交互效应存在且随银行特征变化 | MAP 对货币条件有系统性反应 | — | A/B 证明「换个口径重跑」有边际价值，但增量有限 |
+
+**差异声明**：可站住的差异 = 把交互项的处理变量换成**幅度加权强度**，检验「同样的 100bp 收紧，强度不同 → 交互效应是否非线性」。不可站住的版本 = 「交互研究几乎都用 ±1」这句话本身**不是 gap，而是对现状的正确描述**——用它当 gap 会被反问「所以呢」。本条实质是 G-01/G-02 的一个应用场景，**建议并入 G-01 的收窄版**，不单独计数。
+
+### 检索覆盖说明
+
+- 库/入口：OpenAlex（`macroprudential monetary policy interaction`，395 条；`macroprudential bank heterogeneity`，163 条）、网页检索（NY Fed/IBRN、econstor、CNB、SUERF、BIS）。
+- 关键词：`macroprudential monetary policy interaction`、`MAP intensity index interaction`、`monetary macroprudential interplay investment funds`。
+- 时间范围：不限（命中 2019–2026）。
+- 未覆盖：WoS / Scopus；**未命中**「强度加权 × 货币交互」的实证 → 若人审把命题收窄为这一句，可上调为「候选真空白（待人工抽查）」，但须补一次专门检索（含 CNB/BdF/BoE 工作论文库）。
+
+### 供人工复查的线索
+
+1. **Bussière, M., Hills, R. 等（IBRN, 2019）**，*Overview of IBRN initiative: Interactions between macroprudential and monetary policies*，[NY Fed PDF](https://www.newyorkfed.org/medialibrary/media/research/ibrn/IBRN_Bussiere_IMF_2019-1.pdf)：原话见上。**[全文片段]**
+2. **MP–MAP interaction（2021）**，econstor 工作论文 10419/232034，[PDF](https://www.econstor.eu/bitstream/10419/232034/1/MP-and-MAP-interaction-25March2021.pdf)：图表注原文见上（作者/机构待核）。**[全文片段]**
+3. **Hodula, M. & Tiza Mimun, A. (2025)**，*Investment funds and the monetary-macroprudential policy interplay*，CNB/SUERF Policy Brief 1363，[PDF](https://www.suerf.org/wp-content/uploads/2026/02/SUERF-Policy-Brief-1363_HodulaMimun.pdf)。**[摘要]**
+
+---
+
+## G-16 · 相邻（「未被检验」按字面判死；只剩「强度口径」这一层）
+
+**候选原文**：强度与银行异质性（规模、资本）的交互未被检验。
+**锚点**：《Anatomy of Transmission》(2020)。
+
+### 池内回扫（25 篇）→ 池内已有反例
+
+- `#21` Apergis, Aysan & Bakkar (2022)：摘要明写效应「may vary depending on … **bank' size, TBTF, leverage, liquidity and concentration**」。这就是「宏观审慎 × 银行异质性」的交互检验，只是指数为 GMPI 计数型。
+- `#25` Acharya et al. (2020)：贷款级数据，按受约束/未受约束贷款拆分——异质性在**借款人**侧，不在银行规模/资本侧。
+- `#17`/`#23` Chari et al.：跨国组合流，无银行层。
+- 结论：**池内已有交互设计**，候选的「未被检验」在池内即被否掉一半。
+
+### 三档结论：**相邻**
+
+池外更硬：**Altunbas, Binici & Gambacorta (2018, *JIMF*)** 用 61 个 AE/EME 的银行面板，直接把宏观审慎指数与银行特征相乘（`MP_index × SIZE`、资本、批发性融资），结论是「small, weakly capitalised … react more strongly」。也就是说，「规模、资本 × 宏观审慎」的交互**已经是标准做法**；唯一没做的是把 ±1 指数换成强度指数。
+
+### 最近邻逐项对比
+
+| 维度 | 最近邻 A：Altunbas, Binici & Gambacorta (2018, *JIMF*) | 最近邻 B：Apergis et al. (2022)【池内 #21】 | 本 gap | 差异 |
+|---|---|---|---|---|
+| 研究问题 | 宏观审慎 → 银行风险（EDF/Z-score），按银行特征分组 | 借款人/贷款人工具 → 银行系统性风险，按银行特征分组 | 强度 → 银行异质性反应 | A/B 的交互设计已完备，处理变量是计数指数 |
+| 测量口径 | 聚合宏观审慎指数（Cerutti et al. 型，±1 累加）× SIZE / 资本 / 批发性融资 | GMPI 总量指数拆分 × size/TBTF/leverage/liquidity/concentration | 幅度加权强度 × size/capital | 只有「处理变量的度量精度」这一层差异 |
+| 方法 | 动态面板 / 交互项 | 面板 + 交互项 | 交互项 + 强度 | 方法无差异 |
+| 数据情境 | 61 国银行面板 | 多国银行 | 未指定 | — |
+
+**差异声明**：可站住的差异 = 「**同一幅度、不同银行反应是否不同**」——即强度 × 异质性的**斜率异质性**，而不是「有无动作 × 异质性」。不可站住的版本 = 「交互未被检验」：A、B 都做了，且 B 就在池内。另需注意：**Forletta (2025, 博士论文)** 用 AnaCredit 贷款级数据 + CCB 的「heterogeneous treatment intensities」（按银行缓冲要求变动幅度），已经把「强度 × 银行异质性」做了一半（非同行评议，证据等级低）。本条若保留，只能作为 G-01 收窄版的一个**机制检验**，不宜独立成条。
+
+### 检索覆盖说明
+
+- 库/入口：OpenAlex（`macroprudential bank heterogeneity`，163 条）、网页检索（Bangor 机构库、BIS 会议稿、TCMB、SSRN）。
+- 关键词：`macroprudential intensity bank size capital interaction`、`bank heterogeneity macroprudential transmission`、`heterogeneous treatment intensity countercyclical capital buffer`。
+- 时间范围：不限（命中 2017–2025）。
+- 未覆盖：WoS / Scopus；Forletta (2025) 只读到博士论文 PDF 片段；Altunbas et al. 只读摘要与 BIS 演示稿表格。
+
+### 供人工复查的线索
+
+1. **Altunbas, Y., Binici, M. & Gambacorta, L. (2018)**，*Macroprudential policy and bank risk*，*Journal of International Money and Finance*，DOI [10.1016/j.jimonfin.2017.11.012](https://doi.org/10.1016/j.jimonfin.2017.11.012)；摘要原话：*"banks that are small, weakly capitalised and with a higher share of wholesale funding react more strongly"*。**[摘要]**
+2. **Apergis, N., Aysan, A. F. & Bakkar, Y. (2022)**，*Borrower- and lender-based macroprudential policies: What works best against bank systemic risk?*，DOI [10.1016/j.intfin.2022.101648](https://doi.org/10.1016/j.intfin.2022.101648)。**← 池内 #21**
+3. **Forletta (2025)**，博士论文（Bangor University），用 AnaCredit + CCB 的「heterogeneous treatment intensities」估计银行贷款反应，[PDF](https://research.bangor.ac.uk/files/84650607/2025ForlettaPhD.pdf)。**[全文片段，非同行评议]**
+
+---
+
+## G-17 · 相邻（偏差被承认，但从未被量化）
+
+**候选原文**：数据可得性偏差：只有能拿到文件的国家被编码，覆盖与国家选择相关。
+**锚点**：《India》(2026)、《CESEE》(2020)。
+
+### 池内回扫（25 篇）→ 池内两处自陈
+
+- `#02` Coulier & De Schryder (2024)：作者自述边界「**只覆盖有数据的国家**」（`35-paper-notes.md` 逐字记录）。这是「可得性决定样本」的池内直接证据。
+- `#03`/`#12` 印度 2026：数据来自 RBI 通告 + IMF 年度调查——**单国建库，天然无跨国选择问题**，但也就无法检验跨国偏差。
+- `#01` CESEE：11 国，均为 EU 成员 → 覆盖本身就是「能拿到 EU 通知文件」的函数。
+- 结论：池内**承认了这个偏差的存在**（至少两处），但没有一篇把它当成待检验对象。
+
+### 三档结论：**相邻**
+
+池外的情况是「承认得很充分、检验得很不足」：
+
+1. **iMaPP（Alam et al. 2019/2020）** 自己在附录写：「Data availability differs across time and countries, reflecting both countries not having taken measures, and measures **not being captured by existing databases**」；正文另写「This is due in part to a reliance on **incomplete datasets in terms of the coverage of countries and measures**」。→ 数据库建造者承认覆盖不全，但把它当 caveat 而非可检验偏差。
+2. **Cerutti et al. (2017, *IJCB*)**：64 国、以 IMF 调查为骨架——同样以「respondent 愿意填」为纳入条件。
+3. **CESifo WP 9342 (2021)**：明说「a harmonization of iMaPP and MaPPED is **beyond the scope** of our analysis, we take such differences as given」→ 两库覆盖差异被明确回避。
+
+### 最近邻逐项对比
+
+| 维度 | 最近邻 A：Alam et al. (2019/2020, iMaPP) | 最近邻 B：CESifo WP 9342 (2021) | 本 gap | 差异 |
+|---|---|---|---|---|
+| 研究问题 | 建 134 国 × 1990–2016 的动作库并估效应 | 用 MaPPED/iMaPP 做跨国效应估计 | 覆盖选择是否**与结果相关**、偏差多大 | A/B 都把覆盖不全写成 caveat；本 gap 要把它写成**识别问题** |
+| 测量口径 | ±1（LTV 例外，带数值） | ±1 / 调整指标 | 覆盖指标（是否有文件、文件语言、通知库成员） | A/B 没有构造「可得性」变量 |
+| 方法 | 面板回归 | 面板 + 稳健性 | 选择模型 / 覆盖—结果相关性 / 界限分析（bounds） | **没有任何一篇做这一步** |
+| 数据情境 | 134 国 | EU | 未指定 | — |
+
+**差异声明**：可站住的差异 = 把「可得性」变成可观测变量（是否有官方英文通告、是否 ESRB/IMF 通知库成员、文件语言），检验它与 ①被编码动作数、②估计效应量 的相关，并给出偏差方向与量级（或用 bounds 给区间）。不可站住的版本 = 只重复「覆盖不全」——iMaPP 与 CESifo 都写过了。**这条是本批少数「前提被承认、检验确实缺」的条目**，建议保留但要明确写成「偏差的量化」，而非「偏差的存在」。
+
+### 检索覆盖说明
+
+- 库/入口：OpenAlex、网页检索（AEA 会议论文库、IMF eLibrary、econstor、ScienceDirect）。
+- 关键词：`macroprudential database coverage bias`、`iMaPP data availability countries`、`MaPPED iMaPP harmonization`、`selection bias policy database coverage`。
+- 时间范围：不限。
+- 未覆盖：WoS / Scopus；**未检索**计量方法学中的「数据库覆盖选择偏差」文献（如跨国数据库的 coverage bias 研究），这是漏检风险点。
+
+### 供人工复查的线索
+
+1. **Alam, Z., Alter, A., Eiseman, J., Gelos, G., Kang, H., Narita, M., Nier, E. & Wang, N. (2019/2020)**，*Digging Deeper—Evidence on the Effects of Macroprudential Policies from a New Database*，[AEA 2020 会议稿](https://www.aeaweb.org/conference/2020/preliminary/paper/KHA5yQnG)：附录原文见上。**← 池内 #08**
+2. **Cerutti, E., Correa, R., Fiorentino, E. & Segalla, S. (2017)**，*Changes in prudential policy instruments—A new cross-country database*，*IJCB* 13(S1)。**[全文片段]**
+3. **CESifo Working Paper 9342 (2021)**，[PDF](https://www.econstor.eu/bitstream/10419/245523/1/cesifo1_wp9342.pdf)：原话见上。**[全文片段]**
+
+---
+
+## G-18 · 相邻（且**前提本身可能是假矛盾**，需人审先判断）
+
+**候选原文**：CESEE 与 EU 对借款人工具效应的量级不一致，原因不明。
+**锚点**：《CESEE》(2020)、《Assessing…EU》(2024)。
+
+### 池内回扫（25 篇）→ 两篇估的不是同一个参数
+
+- `#01` CESEE：11 国、1997–2018、季度；比较**借款人工具 vs 其他工具**（资本/流动性）在同一国家组内的效应强弱 → 结论「borrower-based 更大更稳健」。
+- `#02` EU：28 国、2003–2019；比较**强度指数 vs ±1 指数**在同一批借款人工具事件上的系数 → 结论「强度口径约为 ±1 的两倍」。
+- **两者没有估计同一个量**：一个是「工具类别之间的相对效应」，一个是「同一工具在不同度量下的系数放大倍数」。把它们并列说「量级不一致」在计量上不成立——这是**池内就能看出的假矛盾**。[全文片段/精读]
+- `#04` 元分析：效应在**新兴市场**与**微观数据**中更强 → 提供了现成的调和因素。
+
+### 三档结论：**相邻**
+
+判相邻的理由：即便「不一致」是真问题，解释因素也已摆在桌上（样本构成、工具组合、结果变量、识别策略、度量口径），缺的只是把它们**同时**放进一个设计里做分解。这与 G-02/G-06 是同一命题的不同切面。
+
+### 最近邻逐项对比
+
+| 维度 | 最近邻 A：Araujo et al. (2020)【池内 #04】 | 最近邻 B：Vashold (WU Vienna WP) | 本 gap | 差异 |
+|---|---|---|---|---|
+| 研究问题 | 58 篇 / 6,627 个估计的均值与异质性来源 | CESEE 的动态响应与**国别异质性**（汇率制度等结构特征） | CESEE 与 EU 的量级差从哪来 | A 给出「EM vs AE、微观 vs 宏观」的分层；B 给出 CESEE 内部的结构异质性 |
+| 测量口径 | 编码各研究的度量与设定 | 强度调整指数（与 `#01` 同源） | 度量口径 + 样本 + 结果变量 | A/B 都在解释异质性，但没有「同一数据上换样本/换口径」的对照 |
+| 方法 | 元回归 | 局部投影 + 分组 | 分解（Oaxaca 型 / 重加权 / 同一事件的子样本） | 方法不同层 |
+| 结论 | EM 与微观数据效应更强 | 响应因国别结构特征而异 | — | A/B 已给出**可能的**解释，但未针对「CESEE vs EU」这一对做检验 |
+
+**差异声明**：可站住的差异 = 先证明「不一致」真实存在（同一工具、同一结果变量、可比的效应量单位），再做分解；不可站住的版本 = 直接把两篇的系数并列称「矛盾」——它们的目标参数不同（见上）。**本条的最大风险不是被文献占掉，而是前提不成立**；建议人审先做这一步判断，再决定是否并入 G-02/G-06。
+
+### 检索覆盖说明
+
+- 库/入口：OpenAlex、网页检索（OeNB、ScienceDirect、WU/Vashold 个人主页、IMF、CEPR/VoxEU）。
+- 关键词：`borrower-based macroprudential credit growth CESEE`、`intensity index effect twice dummy`、`heterogeneous effects macroprudential CESEE`。
+- 时间范围：不限。
+- 未覆盖：WoS / Scopus；未做「把两篇系数换算到同一标度」的实际计算（需原文表格，PDF 不可抓）。
+
+### 供人工复查的线索
+
+1. **Eller, Martin, Schuberth & Vashold (2020)**，OeNB FEI Q2/20。**← 池内 #01**
+2. **Coulier & De Schryder (2024)**，*JIMF* 142: 103022。**← 池内 #02**
+3. **Vashold, L.**，*The heterogeneous effects of macroprudential policies in Central, Eastern, and Southeastern Europe*（WU Vienna 工作论文），[PDF](https://www.vashold.eu/files/wp_macropru-heterogeneity-cesee_V.pdf)：摘要原话「responses differ considerably across countries … structural characteristics such as the exchange rate regime」。**[摘要]**
+4. **Biljanovska, N. 等 (2023)**，IMF 综述 / VoxEU 专栏：*"There is evidence of persistence, nonlinearities, diminishing marginal benefits, and leakages."* [VoxEU](https://cepr.org/voxeu/columns/macroprudential-policies-are-effective-limited-side-effects-open-questions-remain)。**[摘要]**
+
+---
+
+## G-19 · 伪空白（**字面判死**；收窄后可重开为「相邻」）
+
+**候选原文**：强度的「时间衰减」（政策效力随实施时间递减）未被建模。
+**锚点**：《Anatomy》(2020)、《Narrative》(2020)。
+
+### 池内回扫（25 篇）→ 池内就在建模衰减
+
+- `#02` Coulier & De Schryder (2024)：**局部投影，16 个季度**——逐季系数就是衰减路径本身（`35-paper-notes.md` 全文精读）。
+- `#06` Fernández-Gallardo & Lloyd (2025/2026)：叙事法 + 分位回归/局部投影，同样给出逐期响应。
+- `#01` CESEE：季度面板，动态响应隐含衰减。
+- `#24` Rojas–Vegh–Vuletin (2020)：叙事法 VAR，脉冲响应即衰减。
+- 结论：**「未被建模」在池内即被否掉**——只要用局部投影/VAR，衰减就是被估计的对象，而不是被忽略的假设。
+
+### 三档结论：**伪空白**
+
+判死依据三组，全部独立：
+
+| # | 文献/出处 | 做了什么 | 与本 gap 的关系 | 证据等级 |
+|---|---|---|---|---|
+| 1 | `#02` Coulier & De Schryder (2024)；`#06`；`#24`（均池内） | 局部投影 / VAR / 分位局部投影，报告逐季度（逐月）响应 | 时间维度的效应路径被直接估计 | [全文片段] |
+| 2 | **Biljanovska 等 (2023)**，IMF 综述（VoxEU 版） | 结论明写「There is evidence of **persistence**, nonlinearities, **diminishing marginal benefits**, and leakages」 | 「效力递减」已是综述级共识，不是空白 | [摘要] |
+| 3 | **BoE SWP No. 1080 (2024)**，*The effects of macroprudential policy announcements on systemic risk* | 高频识别 + 局部投影，发现效应「persisting for several months」 | 衰减/持续时长被显式度量 | [摘要] |
+
+**边界说明**：仍未被覆盖的是「**参数化衰减**」——估计半衰期、比较不同工具的衰减速度、把「动作年龄」写进强度定义（effective intensity = 幅度 × e^{−λ·age}），并检验 λ 是否随工具/国家变。若人审把候选收窄为这一句，可重开为**相邻**（本轮未命中该版本）。按现文本（「未被建模」），判伪空白。
+
+### 检索覆盖说明
+
+- 关键词：`macroprudential policy effects fade persistence`、`diminishing effects macroprudential`、`local projection macroprudential horizon`。
+- 命中：Biljanovska et al. (2023)、BoE SWP 1080 (2024)、池内三篇 LP 研究。
+- 未覆盖：WoS / Scopus；未专门检索「政策衰减率/半衰期」的计量文献（如 impulse response half-life 方法）。
+
+### 供人工复查的线索
+
+1. **Biljanovska, N., Gopinath, G., 等 (2023)**，IMF 工作论文 / VoxEU 专栏：[链接](https://cepr.org/voxeu/columns/macroprudential-policies-are-effective-limited-side-effects-open-questions-remain)。**[摘要]**
+2. **BoE Staff Working Paper No. 1080 (2024)**，*The effects of macroprudential policy announcements on systemic risk*（UK 公告冲击 + 局部投影）。**[摘要]**
+3. **Coulier & De Schryder (2024)**、**Fernández-Gallardo & Lloyd (2026)**、**Rojas–Vegh–Vuletin (2020)**：池内 `#02`、`#06`、`#24`。
+
+---
+
+## G-20 · 相邻（两种权重从未在同一批事件上互相验证，但「验证不可行」不成立）
+
+**候选原文**：生命周期权重（印度）与 scope 权重（EU）无法互相验证。
+**锚点**：《India》(2026)、《Assessing…EU》(2024)。
+
+### 池内回扫（25 篇）
+
+- `#03`/`#12` 印度：生命周期**固定**权重（引入 +1、水平 ±0.25、scope ±0.10、维持 +0.05）。
+- `#02` EU：scope / 阈值 / 法律约束力三维合成。
+- `#01` CESEE：三套加权规则并列（含生命周期式加权）。
+- 结论：池内**三种权重哲学并存**，但没有一篇把它们放到同一批动作上比。候选的池内前提成立。
+
+### 三档结论：**相邻**
+
+「无法互相验证」这半句**不成立**：两种权重已经在**同一套欧洲数据源（MaPPED）**上分别落地过，验证在技术上完全可行，只是没人做。
+
+- **生命周期权重在欧洲已有版本**：IMF WP/22/141 明写「we construct an intensity-adjusted macroprudential policy index which assigns different weights to the respective phases of the **life cycle** of a given policy instrument; see e.g., Vandenbussche et al. (2015), Richter et al. (2019), and **Meuleman and Vander Vennet (2020)**」——数据源是 MaPPED。
+- **scope 权重也在欧洲**：`#02` Coulier & De Schryder (2024) 用 MaPPED + 各国法律文件。
+- → 同一批 EU 借款人工具事件上，存在两套可比的加权结果；缺的是**收敛效度检验**（秩相关、排序一致率、分歧动作清单）。
+
+### 最近邻逐项对比
+
+| 维度 | 最近邻 A：IMF WP/22/141（生命周期权重 × MaPPED） | 最近邻 B：Hristov (IJCB, 即出) | 本 gap | 差异 |
+|---|---|---|---|---|
+| 研究问题 | 用生命周期加权指数估部门违约风险 | 比较 MaPPED 调整指标与 iMaPP 指标的脉冲响应 | 两套权重哲学能否互相验证 | A 只用了生命周期一套；B 比的是**两个数据库**，不是**两套权重** |
+| 测量口径 | 生命周期阶段权重（引入/调整/退出） | MaPPED 调整指标 vs iMaPP 计数 | 生命周期权重 vs scope/阈值/约束力权重 | B 的差异是「库」不是「权重哲学」 |
+| 方法 | 面板回归 | 贝叶斯 VAR + 替代指标稳健性 | 收敛效度（相关/排序/分歧案例） | 没有任何一篇做「同一事件、两套权重」的对照 |
+| 数据情境 | EU（MaPPED） | EU | 印度 vs EU（候选版本）/ EU 内部（可行版本） | 候选把跨国不可比当成了验证障碍，其实障碍不存在 |
+
+**差异声明**：可站住的差异 = 在**同一批动作**上分别用两种权重打分，报告 ①动作级排序相关、②国家—季度指数序列相关、③分歧最大的 20 个动作及其原因、④两套权重下回归系数是否同号。不可站住的版本 = 「无法互相验证」——IMF WP/22/141 与 `#02` 已经把两套权重放在同一数据源上，验证是**没做**，不是**不能做**。本条实质是 G-13 的一个具体切口，建议合并。
+
+### 检索覆盖说明
+
+- 库/入口：OpenAlex、网页检索（IMF eLibrary、Wiley、ScienceDirect、BOK、RePEc）。
+- 关键词：`life cycle weights macroprudential index`、`intensity-adjusted MPI MaPPED`、`Meuleman Vander Vennet weighting`、`cross-validation intensity index`。
+- 时间范围：不限（命中 2020–2026）。
+- 未覆盖：WoS / Scopus；IMF WP/22/141 只读到正文片段（作者与完整标题待核）；Meuleman & Vander Vennet (2020) 原文未取。
+
+### 供人工复查的线索
+
+1. **IMF Working Paper WP/22/141**（*Macroprudential Regulation and Sector-Specific Default Risk*，作者待核），[IMF eLibrary PDF](https://www.elibrary.imf.org/downloadpdf/view/journals/001/2022/141/001.2022.issue-141-en.pdf)：原文见上。**[全文片段]**
+2. **Meuleman, E. & Vander Vennet, R. (2020)**，生命周期/严格度/scope 加权方案（被印度 `#03` 与 IMF WP/22/141 同时引用）。**[转引]**
+3. **Hristov（IJCB 即出；名待核）**，[IJCB PDF](https://www.ijcb.org/journal/hristov_forth.pdf)：用替代指标（剔除风险权重等）重估 VAR。**[全文片段]**
+
+---
+
+# 本批小结
+
+## 计数
+
+| 判定 | 条目 | 数量 |
+|---|---|---|
+| **伪空白** | G-19 | **1** |
+| **相邻** | G-11、G-12、G-13、G-14、G-15、G-16、G-17、G-18、G-20 | **9** |
+| **候选真空白（主判定）** | （无） | **0** |
+| 收窄后可重开为「候选真空白（待人工抽查）」 | G-15（强度 × 货币交互）、G-17（可得性偏差的量化）、G-19（参数化衰减） | （3） |
+
+与批 1（1 伪 / 9 邻）形态一致，但**成因不同**：批 1 的问题是「措辞写过头」，本批的问题更多是**锚点写错 + 命题层次混乱**（把「池内观察」写成「文献空白」，把「没做」写成「不能做」，把「两个不同参数」写成「矛盾」）。
+
+## 需要人工重点复核的条目（按优先级）
+
+1. **G-17｜本批最像真空白的一条，但需要方法学补检**。iMaPP 与 CESifo 都承认覆盖不全（原文已摘），但**没有一篇把「可得性」当变量去检验偏差方向与量级**。这是本批唯一「前提被承认、检验确实缺」的条目。**复核动作**：①核 iMaPP 附录 Table 1–2 的国别覆盖；②补检索计量方法学中的 coverage/selection bias 文献；③确认是否能拿到「是否有英文通告 / 是否 ESRB 通知库成员」这类可得性代理变量。
+
+2. **G-19｜已按字面判死，但死因是「锚点选错」**。`#02`/`#06`/`#24` 都用局部投影/VAR，衰减本来就在被估计；Biljanovska et al. (2023) 更把「diminishing marginal benefits」写成综述结论。**复核动作**：读 `#02` 的 IRF 图，确认 16 季度路径是否单调衰减；若单调，本条彻底死。可保留的只有「半衰期参数化 + 动作年龄进强度定义」这一句。
+
+3. **G-18｜前提可能是假矛盾，先判断再核**。CESEE 比的是「工具类别之间」，EU 比的是「同一工具的两种度量」——目标参数不同，量级不可直接并列。**复核动作**：把两篇的系数单位换算到同一标度（需原文表格），若换算后仍差一个量级，本条才成立；否则应改写为「同一工具在不同样本/度量下的效应分解」，并入 G-02。
+
+4. **G-11｜「只有印度、罗马尼亚」是事实错误**。Funke et al. (2018) 有中国 70 城的强度指标，Fendoğlu (2017, *JBF*) 有 18 个 EME 的 stance 指数，哥伦比亚有 MPP index。**复核动作**：确认 Fendoğlu 的指数是否含幅度（决定它是「相邻」还是「直接反例」）；若含幅度，G-11 应并入 G-01 的收窄版。
+
+5. **G-14｜与 G-04 共用一句口径判断**。Claessens et al. (2021, BIS WP 927) 已测 NBFI 渠道，Hodula & Ngo (2024) 已测影子银行泄露，Sun et al. (2024) 已测影子银行**监管强度**。**复核动作**：读 Hodula & Ngo 的宏观审慎变量构造（是否加权）；若已加权，本条判伪空白。
+
+6. **G-12 / G-13 / G-20 / G-15 / G-16｜建议合并后只留 1–2 条**。这五条都是「测量口径的某个细节没被对照」，单独计数会虚增贡献（详见下表）。
+
+## 建议合并的条目
+
+| 合并组 | 成员 | 合并后的命题 | 备注 |
+|---|---|---|---|
+| A | **G-11 + G-15 + G-16** → 并入 **G-01 收窄版** | 「全工具、跨国、可与 iMaPP 对齐的强度变量」及其三个应用场景（EM、货币交互、银行异质性） | 三条的应用场景都已被 ±1 文献占满，只有「换口径」这一层差异 |
+| B | **G-13 + G-20** | 权重方案（生命周期 / scope / 等权）的对照与敏感性 | G-20 是 G-13 的一个具体切口；合并后作为稳健性章 |
+| C | **G-18 + G-06** | 效应量级分歧的归因（测量 vs 样本 vs 识别） | G-18 的「矛盾」若不成立，直接降为 G-06 的一个案例 |
+| D | **G-14 + G-04** | 非银/影子银行渠道 × 强度测量 | 共用「影子银行监管是否属宏观审慎」这一口径判断 |
+| 独立保留 | **G-17** | 数据可得性偏差的量化 | 唯一「承认但未检验」的条目，且不依赖口径定义 |
+| 降级 | **G-19** | 参数化衰减（半衰期） | 从 gap 降为方法细节；字面版本已死 |
+| 降级 | **G-12** | 模型 stance 与强度指数的映射 | ESRB 已在同一框架并置，只剩「统计一致性检验」这一小口 |
+
+## 对抽取与流程的三条观察
+
+1. **锚点错配在本批出现四次**：G-13 的括号「EU 试了三种权重」实际指 `#01` CESEE；G-12 把 `#02` 的人工编码叫「文本强度」；G-19 的锚点《Anatomy》并不建模衰减；G-11 把「池内只有两国」写成「文献只有两国」。**建议抽取阶段强制一步「锚点回读」**：每条 gap 的锚点必须能在该篇摘要/正文里找到对应句，否则降级为题名级线索。
+2. **「池内观察」与「文献空白」被系统性混用**：G-11、G-15、G-18 都是「池内看不到 → 判为空白」。25 篇的池只能支撑「池内没有」，不能支撑「文献没有」；这两句话的证据要求差一个量级。
+3. **本批的池外命中率明显高于批 1**（每条约 1–3 篇直接最近邻），说明该领域不是「没人做」，而是「做了但口径不同」。这对课题是好消息也是坏消息：**位置要靠「口径替换 + 对齐」而不是「首次研究」**。
+
+## 本批检索覆盖总表
+
+| 库 / 入口 | 是否使用 | 限制 |
+|---|---|---|
+| OpenAlex API | 是（`title_and_abstract.search`、`title.search`、`display_name.search`，按被引/年份排序） | 无 key、共享日额度；`search`（全全文）噪声极大，已改用题名/摘要过滤 |
+| 网页检索 | 是 | 聚合 BIS、IMF eLibrary、ESRB、OeNB、CNB、BdE、TCMB、NY Fed/IBRN、econstor、ScienceDirect、Wiley、Springer、SUERF、CEPR/VoxEU |
+| PDF 全文 | **否** | 工具不支持 `application/pdf`；所有 PDF 内容均为检索片段，未通读 |
+| WoS / Scopus / CNKI | **否** | 无检索权限；中文文献仅网页间接覆盖 |
+| Semantic Scholar | 间接 | 仅通过检索结果中的引文列表使用，未直接调 API |
+| 时间范围 | 不限 | 命中集中 2017–2026 |
+
+**一句话结论**：G-11–G-20 里没有干净的「候选真空白」；G-19 按字面判死，G-17 是唯一「承认了偏差但从未量化」的可用位置，其余七条要么是把池内观察写成文献空白（G-11、G-15、G-18），要么是已被同一问题的 ±1 版本占满、只剩「换口径」（G-12、G-13、G-14、G-16、G-20）。**本批真正的落点仍是批 1 指出的两个收窄版（全工具跨国强度、参数级 LLM 抽取），本批没有新增落点，只新增了一个可做的方法学切口（G-17 的可得性偏差量化）。**
+
+
