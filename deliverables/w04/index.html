@@ -24,6 +24,27 @@
             <h2>方法：工作流由方法论决定</h2>
             <p>这套系统不是把 W3 的综述 skill 换个 prompt。综述的工作流来自 LiRA，gap 分析的工作流来自 Müller-Bloch &amp; Kranz (2015)（抽取→核验→侦察）。五个角色见 <a href="agents/gap-analysis/orchestrator.md">agents/</a>。</p>
 
+            <h2 id="chain">识别链跑完的结果</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>阶段</th><th>数量</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>抽取</td><td>20 条</td><td>密度制：25 篇池 → 每 10 篇 8 条（lab 下限）</td></tr>
+                    <tr><td>核验（三批）</td><td>伪 2 / 邻 17 / 存疑 1</td><td><b>候选真空白 0</b>；G-10、G-15 判伪空白，G-17 升级人工</td></tr>
+                    <tr><td>收窄合并</td><td>4 个单元</td><td>U1+U2（主线）、U3、U4、U5</td></tr>
+                </tbody>
+            </table></div>
+            <p>两条核心 gap 都是<b>收窄之后</b>才站住：原来说「跨国没有强度变量」「文本自动抽取没人做」都被反例顶回（Chari 等 2022 的 Broad Intensity Index、Sun 等 2024 的文本+ML）；改成「全 17 类工具 × 跨国 × 与 iMaPP 对齐」「LLM 抽参数级幅度 × 用 MaPPDI/EU 做基准」后，才没有近似工作。</p>
+            <blockquote>流程上最值得记的一条：<b>至少 5 处锚点错配</b>（G-13/14/15/16/20）。抽取时按「主题相近」挑锚点，而不是按「这句陈述由哪句原文支撑」——裁决阶段修不好，只能写作前逐句回原文核对。</blockquote>
+            <div class="table-wrap"><table>
+                <thead><tr><th>单元</th><th>内容</th><th>定位</th></tr></thead>
+                <tbody>
+                    <tr><td><b>U1</b></td><td>全 17 类工具 × 跨国 × 与 iMaPP 逐条对齐的强度变量</td><td rowspan="2"><b>主线</b></td></tr>
+                    <tr><td><b>U2</b></td><td>LLM 抽参数级幅度（阈值/scope/例外/约束力）× 以 MaPPDI/EU 为基准</td></tr>
+                    <tr><td>U3</td><td>四条测量路线 + 两种识别策略在同一数据上对照</td><td>第二章</td></tr>
+                    <tr><td>U4</td><td>强度测量的效度与分歧归因</td><td>效度章</td></tr>
+                    <tr><td>U5</td><td>跨工具可比性与权重敏感性</td><td>稳健性一节</td></tr>
+                </tbody>
+            </table></div>
             <h2 id="rq">研究问题</h2>
             <p>我用 IMF 的 iMaPP 数据库。它把每个国家每一次宏观审慎动作记成 <b>+1 / 0 / −1</b>，17 类工具，每条动作带一段 description。问题在编码上：<b>它只告诉我方向，不告诉我力度。</b>LTV 从 90% 压到 85% 和压到 60%，都记成 +1。</p>
 
@@ -105,6 +126,11 @@
             <ul class="files">
                 <li><a href="gap-analysis/40-research-question.md">40-research-question.md</a>　研究问题陈述（本人语气版）</li>
                 <li><a href="gap-analysis/50-hypotheses.md">50-hypotheses.md</a>　假设候选与反方批评</li>
+                <li><a href="gap-analysis/20-gaps.md">20-gaps.md</a>　Gap 证据表（定稿，20 条判定 + 4 单元）</li>
+                <li><a href="gap-analysis/verify-macro-b1.md">verify-macro-b1.md</a> / <a href="gap-analysis/verify-macro-b2a.md">b2a</a> / <a href="gap-analysis/verify-macro-b2b.md">b2b</a>　三批核验原文</li>
+                <li><a href="gap-analysis/试跑记录.md">试跑记录.md</a>　一轮完整流程</li>
+                <li><a href="gap-analysis/40-observations.md">40-observations.md</a>　lab 要求的 4 条观察实验</li>
+                <li><a href="gap-analysis/50-自查.md">50-自查.md</a>　11 项对照自查</li>
                 <li><a href="gap-analysis/35-paper-notes.md">35-paper-notes.md</a>　两篇最近邻全文精读</li>
                 <li><a href="gap-analysis/verify-imapp.md">verify-imapp.md</a>　补充核验（最近邻与判定）</li>
                 <li><a href="gap-analysis/20-gaps.md">20-gaps.md</a>　第一轮 Gap 证据表（历史记录）</li>
