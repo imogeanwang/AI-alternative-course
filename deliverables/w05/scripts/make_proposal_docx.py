@@ -103,6 +103,95 @@ def add_page_number_footer(section):
     style_run(run, cn=SONG, size=9)
 
 
+
+import re as _re
+
+CITE_RE = _re.compile(r"\[\[([a-z0-9_,]+)\]\]")
+
+REFS = {
+    "alam2019": "Alam, M., Alter, A., Eiseman, J., Gelos, G., Kang, H., Narita, M., Nier, E., & Wang, N. (2019). Digging Deeper—Evidence on the Effects of Macroprudential Policies from a New Database. IMF Working Paper No. 19/66.",
+    "lim2011": "Lim, C. H., Columba, F., Costa, A., Kongsamut, P., Otani, A., Saiyid, M., Wezel, T., & Wu, X. (2011). Macroprudential Policy: What Instruments and How to Use Them? Lessons from Country Experiences. IMF Working Paper No. 11/238.",
+    "cerutti2017": "Cerutti, E., Claessens, S., & Laeven, L. (2017). The Use and Effectiveness of Macroprudential Policies: New Evidence. Journal of Financial Stability, 28, 203–224.",
+    "akinci2018": "Akinci, O., & Olmstead-Rumsey, J. (2018). How Effective Are Macroprudential Policies? An Empirical Investigation. Journal of Financial Intermediation, 33, 33–57.",
+    "bruno2017": "Bruno, V., Shim, I., & Shin, H. S. (2017). Comparative Assessment of Macroprudential Policies. Journal of Financial Stability, 28, 183–202.",
+    "richter2019": "Richter, B., Schularick, M., & Shim, I. (2019). The Costs of Macroprudential Policy. Journal of International Economics, 118, 263–282.",
+    "gambacorta2020": "Gambacorta, L., & Murcia, A. (2020). The Impact of Macroprudential Policies in Latin America: An Empirical Comparison Using Credit Register Data. Journal of Financial Stability, 48, 100733.",
+    "araujo2020": "Araujo, J., Patnam, M., Popescu, A., Valencia, F., & Yao, W. (2020). Effects of Macroprudential Policy: Evidence from over 6,000 Estimates. IMF Working Paper No. 20/67.",
+    "chari2022": "Chari, A., Dilts-Stedman, K., & Forbes, K. (2022). Spillovers at the Extremes: The Macroprudential Stance and Vulnerability to the Global Financial Cycle. Journal of International Economics, 136, 103582.",
+    "devi2026": "Devi, V., & Bardhan, S. (2026). Macroprudential Policy Actions for India: Construction of Database and Intensity Based Index. Economic Change and Restructuring, 59, 148.",
+    "eller2020": "Eller, M., Martin, R., Schuberth, H., & Vashold, L. (2020). Macroprudential Policies in CESEE—An Intensity-Adjusted Approach. Focus on European Economic Integration, Q2/20, 65–81.",
+    "esrb2024": "European Systemic Risk Board. (2024). Assessing the Effects of Borrower-Based Macroprudential Policy on Credit in the EU Using Intensity-Based Indices. Journal of International Money and Finance, 103022.",
+    "ecb2024": "European Central Bank. (2024). Measuring the Macroprudential Policy Stance in the Euro Area with a Semi-Structural Model. ECB Working Paper.",
+    "croatia2024": "Škrinjarić, T. (2024). Macroprudential Policy Stance Assessment: The Case of Croatia. Croatian National Bank Working Paper.",
+    "rojas2020": "Rojas, D., Vegh, C. A., & Vuletin, G. (2020). The Macroeconomic Effects of Macroprudential Policy: Evidence from a Narrative Approach. NBER Working Paper No. 27687.",
+    "acharya2020": "Acharya, V. V., Bergant, K., Crosignani, M., Eisert, T., & McCann, F. (2020). The Anatomy of the Transmission of Macroprudential Policies. NBER Working Paper No. 27512.",
+    "cizel2019": "Cizel, J., Frost, J., Houben, A., & Wierts, P. (2019). Effective Macroprudential Policy: Cross-Sector Substitution from Price and Quantity Measures. Journal of Money, Credit and Banking, 51(5), 1209–1235.",
+    "meuleman2020": "Meuleman, E., & Vander Vennet, R. (2020). Macroprudential Policy and Bank Risk. Journal of Financial Stability, 47, 100724.",
+    "meuleman2022": "Meuleman, E., & Vander Vennet, R. (2022). Macroprudential Policy and Bank Risk: The Role of Monetary Policy. International Journal of Central Banking, 18(4), 259–323.",
+    "bengui2018": "Bengui, J., & Bianchi, J. (2018). Macroprudential Policy with Leakages. NBER Working Paper No. 25056.",
+    "gentzkow2019": "Gentzkow, M., Kelly, B., & Taddy, M. (2019). Text as Data. Journal of Economic Literature, 57(3), 535–574.",
+    "hassan2019": "Hassan, T. A., Hollander, S., van Lent, L., & Tahoun, A. (2019). Firm-Level Political Risk: Measurement and Effects. Quarterly Journal of Economics, 134(4), 2135–2202.",
+    "hansen2016": "Hansen, S., & McMahon, M. (2016). Shocking Language: Understanding the Macroeconomic Effects of Central Bank Communication. Journal of International Economics, 99, S114–S133.",
+    "sun2024": "Sun, Y., Qian, Y., & Yu, Y. (2024). Shadow Banking Regulation Intensity: A Text and Machine Learning Approach. Pacific-Basin Finance Journal, 88, 102565.",
+    "mullerbloch2015": "Müller-Bloch, C., & Kranz, J. (2015). A Framework for Rigorously Identifying Research Gaps in Qualitative Literature Reviews. ICIS 2015 Proceedings.",
+    "sandberg2011": "Sandberg, J., & Alvesson, M. (2011). Ways of Constructing Research Questions: Gap-Spotting or Problematization? Organization, 18(1), 23–44.",
+    "snyder2019": "Snyder, H. (2019). Literature Review as a Research Methodology: An Overview and Guidelines. Journal of Business Research, 104, 333–339.",
+    "gottweis2026": "Gottweis, J., et al. (2026). Accelerating Scientific Discovery with Co-Scientist. Nature, 655(8122), 487–496.",
+    "davis1971": "Davis, M. S. (1971). That's Interesting! Towards a Phenomenology of Sociology and a Sociology of Phenomenology. Social Studies of Science, 1(2), 309–344.",
+    "jorda2005": "Jordà, Ò. (2005). Estimation and Inference of Impulse Responses by Local Projections. American Economic Review, 95(1), 161–182.",
+    "hansen1999": "Hansen, B. E. (1999). Threshold Effects in Non-Dynamic Panels: Estimation, Testing, and Inference. Journal of Econometrics, 93(2), 345–368.",
+    "pbc2024": "中国人民银行. (2024). 中国金融稳定报告（2024）. 北京: 中国金融出版社.",
+}
+
+
+def _iter_paras(doc):
+    from docx.table import Table
+    from docx.text.paragraph import Paragraph
+    for child in doc.element.body.iterchildren():
+        if child.tag == qn("w:p"):
+            yield Paragraph(child, doc)
+        elif child.tag == qn("w:tbl"):
+            t = Table(child, doc)
+            for row in t.rows:
+                for cell in row.cells:
+                    for par in cell.paragraphs:
+                        yield par
+
+
+def _resolve_citations(doc):
+    order = []
+    for par in _iter_paras(doc):
+        for m in CITE_RE.findall(par.text):
+            for k in m.split(","):
+                if k not in order:
+                    order.append(k)
+    num = {k: i + 1 for i, k in enumerate(order)}
+
+    def repl(m):
+        return "[" + ",".join(str(num[k]) for k in m.group(1).split(",")) + "]"
+
+    for par in _iter_paras(doc):
+        for run in par.runs:
+            if "[[" in run.text:
+                run.text = CITE_RE.sub(repl, run.text)
+    missing = [k for k in REFS if k not in num]
+    if missing:
+        print("警告：未被引用的文献", missing)
+    return order
+
+
+def _render_refs(doc, order):
+    for i, k in enumerate(order, 1):
+        p = doc.add_paragraph()
+        pf = p.paragraph_format
+        pf.line_spacing = 1.25
+        pf.space_after = Pt(4)
+        pf.left_indent = Pt(24)
+        pf.first_line_indent = Pt(-24)
+        style_run(p.add_run(f"[{i}] "), cn=SONG, size=10.5)
+        style_run(p.add_run(REFS[k]), cn=SONG, size=10.5)
+
+
 def build():
     doc = Document()
     sec = doc.sections[0]
@@ -177,8 +266,8 @@ def build():
               "实际上是方向变化与力度变化混合后的平均结果，其经济含义与政策含义都将被稀释。")
 
     heading(doc, "（二）现行测量体系及其局限", 2)
-    para(doc, "目前跨国研究中最广泛使用的数据库是国际货币基金组织的 iMaPP 数据库。该数据库覆盖 134 个国家、"
-              "1990 年至今，将 17 类宏观审慎工具的政策动作编码为 +1（收紧）、0（不变）、−1（放松），"
+    para(doc, "目前跨国研究中最广泛使用的数据库是国际货币基金组织的 iMaPP 数据库[[alam2019]]。该数据库覆盖 134 个国家、"
+              "1990 年至今，将 17 类宏观审慎工具（分类可追溯至早期工具清单研究，Lim 等，2011）[[lim2011]] 的政策动作编码为 +1（收紧）、0（不变）、−1（放松），"
               "并为每条动作保留简要描述。其优势在于覆盖广、跨国可比、可持续更新，因而成为跨国面板研究的标准数据源。"
               "然而，该编码体系存在三方面局限。")
     para(doc, "第一，方向与力度不可分离。iMaPP 记录的是「是否收紧」，而非「收紧多少」。以 LTV 上限为例，"
@@ -214,7 +303,7 @@ def build():
     heading(doc, "二、文献综述", 1)
 
     heading(doc, "（一）文献检索策略", 2)
-    para(doc, "本文的文献检索遵循系统性综述的可复现原则，围绕「宏观审慎政策」「强度/测量」「跨国比较」"
+    para(doc, "本文的文献检索遵循系统性综述的可复现原则（Snyder，2019）[[snyder2019]]，围绕「宏观审慎政策」「强度/测量」「跨国比较」"
               "三个概念簇构建检索式，并采用四源交叉检索以降低单一数据库的覆盖偏差。四个来源分别为："
               "Google Scholar（经 SerpAPI 接口调用）、Web of Science Starter API、NBER 工作论文公开接口，"
               "以及 arXiv。其中 Web of Science 采用主题检索语法，检索式如下：")
@@ -241,13 +330,13 @@ def build():
 
     heading(doc, "（二）宏观审慎政策的效应研究", 2)
     para(doc, "效应研究构成了测量问题的经验背景。早期文献以工具清单与国别经验为主，随后转向跨国面板。"
-              "Cerutti 等（2017）利用 119 个国家的数据发现，借款人工具对信贷增长具有显著抑制作用，"
-              "而资本类工具的作用相对较弱。Akinci 与 Olmstead-Rumsey（2018）区分价格型与数量型工具，"
-              "发现数量型工具对信贷与房价的抑制更为显著。Bruno 等（2017）在 12 个亚太经济体的样本上"
-              "比较资本类与借款人工具，得到类似结论。Richter 等（2019）则从成本角度指出，"
+              "Cerutti 等（2017）[[cerutti2017]] 利用 119 个国家的数据发现，借款人工具对信贷增长具有显著抑制作用，"
+              "而资本类工具的作用相对较弱。Akinci 与 Olmstead-Rumsey（2018）[[akinci2018]] 区分价格型与数量型工具，"
+              "发现数量型工具对信贷与房价的抑制更为显著。Gambacorta 与 Murcia（2020）[[gambacorta2020]] 利用信贷登记数据发现，宏观审慎政策对信贷供给的抑制在大银行与小银行之间并不对称；Bruno 等（2017）[[bruno2017]] 在 12 个亚太经济体的样本上"
+              "比较资本类与借款人工具，得到类似结论。Acharya 等（2020）[[acharya2020]] 利用贷款级数据拆解 LTV 与 LTI 的传导机制，发现信用收缩集中于被直接约束的贷款；Cizel 等（2019）[[cizel2019]] 则发现宏观审慎政策会引发跨部门替代——银行信贷受约束后，非银信贷上升。Richter 等（2019）[[richter2019]] 则从成本角度指出，"
               "宏观审慎政策在降低危机概率的同时也压低了产出增长，其净福利取决于政策设计。")
     para(doc, "上述研究的一个共同特征是：政策变量以离散的方向编码或工具哑变量进入回归。这既受限于数据可得性，"
-              "也反映了一个隐含假设——政策动作的力度差异可以忽略。Araujo 等（2020）汇总 58 项研究、"
+              "也反映了一个隐含假设——政策动作的力度差异可以忽略。Araujo 等（2020）[[araujo2020]] 汇总 58 项研究、"
               "6,000 余个估计，发现效应量级在研究与工具之间差异极大，测量口径被视为分歧的重要来源之一。"
               "这一发现为本文提供了直接动机：若测量口径是分歧来源，则改进测量本身即是贡献。")
     print("")
@@ -256,31 +345,33 @@ def build():
     para(doc, "既有强度测量可归纳为四条路线，每条路线在覆盖范围与测量精度之间做出了不同取舍。")
 
     para(doc, "1. 方向累加路线。", cn=HEI, size=12, bold=True, indent=False, before=6, after=2)
-    para(doc, "以 iMaPP（Alam 等，2019）为代表，将每条动作记为 ±1 并按国家—时间累加，形成「广度」指数。"
+    para(doc, "以 iMaPP（Alam 等，2019）[[alam2019]] 为代表，将每条动作记为 ±1 并按国家—时间累加，形成「广度」指数。"
               "该路线覆盖 134 个国家、17 类工具、时间跨度近三十年，是目前唯一具备全球覆盖的方向性指标。"
               "其局限已如前述：只反映动作次数与方向，不反映力度，且在工具族之间不可通约。"
               "尽管如此，该路线构成了本文对齐的基准——任何新的强度变量若不能与 iMaPP 的逐条动作对应，"
               "便无法直接用于既有的跨国面板。")
 
     para(doc, "2. 生命周期赋权路线。", cn=HEI, size=12, bold=True, indent=False, before=6, after=2)
-    para(doc, "以印度 MaPPDI 与 IMaPPII 为代表（Devi 与 Bardhan，2026）。该研究从印度储备银行通告与 IMF 年度调查"
+    para(doc, "以印度 MaPPDI 与 IMaPPII 为代表（Devi 与 Bardhan，2026）[[devi2026]]。该研究从印度储备银行通告与 IMF 年度调查"
               "出发，记录 133 个政策动作、14 类工具、2004—2025 年的完整生命周期，并按阶段赋权：首次引入 +1、"
               "水平调整 ±0.25、范围变化 ±0.10、维持不变 +0.05、退出时减记至零。该路线的理论依据在于"
-              "「首次引入构成结构性制度变迁，其预期效应最大；后续调整属于边际微调」。其贡献在于区分了"
+              "「首次引入构成结构性制度变迁，其预期效应最大；后续调整属于边际微调」。CESEE 研究（Eller 等，2020）[[eller2020]] 对 11 国 1997—2018 年构造强度调整指数，并以三种日期口径做稳健性检验。其贡献在于区分了"
               "「引入」与「微调」，但其权重为研究者依理论预设的固定值，不随政策文本内容变化；"
               "且作者本人亦指出，不同工具类别之间的强度不可直接比较。")
 
     para(doc, "3. 多维强度指数路线。", cn=HEI, size=12, bold=True, indent=False, before=6, after=2)
-    para(doc, "以欧盟团队（2024）为代表。该研究对 28 个经济体、2003—2019 年的借款人工具构造强度指数，"
+    para(doc, "以欧盟团队（2024）[[esrb2024]] 为代表。该研究对 28 个经济体、2003—2019 年的借款人工具构造强度指数，"
               "维度包括政策范围（scope）、量化阈值与法律可执行性（legal enforceability），"
               "并同时记录公告日与生效日。其核心发现是：使用强度指数时，借款人工具对信贷的长期效应"
               "约为 ±1 指数的两倍；纳入法律可执行性维度后，效应估计进一步改变。该研究还明确指出，"
               "受数据限制，并非所有工具类别都能构造强度指数（类别 8—11 缺失），且样本期内借款人工具的变化次数有限。")
 
     para(doc, "4. 模型与叙事路线。", cn=HEI, size=12, bold=True, indent=False, before=6, after=2)
-    para(doc, "模型路线以半结构模型估计「政策立场」，如欧洲央行（2024）以 89 家银行、19 个经济体的距离尾部"
-              "（distance-to-tail）度量政策立场；克罗地亚（2024）以分位回归评估政策立场的收益与成本；"
-              "罗马尼亚（2025）将 LTV 与逆周期资本缓冲纳入带滞后预期的前瞻规则。叙事路线则以 Rojas 等（2020）"
+    para(doc, "模型路线以半结构模型估计「政策立场」，如欧洲央行（2024）[[ecb2024]] 以 89 家银行、19 个经济体的距离尾部"
+              "（distance-to-tail）度量政策立场；克罗地亚（2024）[[croatia2024]] 以分位回归评估政策立场的收益与成本。"
+              "此外，政策泄漏（Bengui 与 Bianchi，2018）[[bengui2018]] 会削弱强度测量的解释力；"
+              "Meuleman 与 Vander Vennet（2022）[[meuleman2022]] 则将强度加权指数与货币政策立场交互，"
+              "发现两类政策相互强化。叙事路线则以 Rojas 等（2020）[[rojas2020]]"
               "为代表，从法律储备金要求的原始文件中识别外生政策冲击，其识别更干净，但依赖人工阅读与样本覆盖。")
 
     para(doc, "除上述四条主线外，尚有两类相关工作。其一是能力指数，如对 46 个经济体构造部署宏观审慎政策的能力指数，"
@@ -289,10 +380,10 @@ def build():
               "测量强度之前，须先厘清「测什么」——是制度能力、工具使用，还是约束强度。")
 
     heading(doc, "（四）文本与机器学习在金融监管研究中的应用", 2)
-    para(doc, "文本作为数据（text as data）已成为经济学经验研究的重要方法（Gentzkow 等，2019）。"
+    para(doc, "文本作为数据（text as data）已成为经济学经验研究的重要方法（Gentzkow 等，2019）[[gentzkow2019]]。"
               "在金融与监管领域，文本方法主要应用于三个方面：一是度量不确定性，如基于企业年报文本构造"
-              "企业层面政治风险指标（Hassan 等，2019）；二是识别政策冲击，如利用措辞变化识别货币政策冲击"
-              "（Hansen 与 McMahon，2016）；三是构造监管强度指标，如以文本与机器学习方法度量影子银行监管强度。"
+              "企业层面政治风险指标（Hassan 等，2019）[[hassan2019]]；二是识别政策冲击，如利用措辞变化识别货币政策冲击"
+              "（Hansen 与 McMahon，2016）[[hansen2016]]；三是构造监管强度指标，如以文本与机器学习方法度量影子银行监管强度（Sun 等，2024）[[sun2024]]。"
               "近年来，大语言模型进一步降低了结构化抽取的门槛，出现了以 LLM 分析央行沟通、构造货币政策立场"
               "指标的研究。")
     para(doc, "然而，将文本方法用于宏观审慎政策强度的参数级抽取，仍存在两处空白：其一，既有文本工作多用于"
@@ -301,7 +392,7 @@ def build():
               "这两处空白构成了本文的直接切入点。")
 
     heading(doc, "（五）研究空白分析", 2)
-    para(doc, "为系统识别研究空白，本文采用「抽取—核验—侦察」的识别链，其方法论依据为 Müller-Bloch 与 Kranz（2015）"
+    para(doc, "为系统识别研究空白，本文采用「抽取—核验—侦察」的识别链，其方法论依据为 Müller-Bloch 与 Kranz（2015）[[mullerbloch2015]]"
               "提出的研究空白识别框架。该框架区分六类空白（证据空白、知识真空、方法冲突、评价真空、"
               "理论应用真空、矛盾证据），并强调「真空须核验」——任何被宣称的空白都必须经过文献回扫与外部检索，"
               "否则只是研究者的主观判断。")
@@ -311,7 +402,7 @@ def build():
               "侦察阶段从数据、方法、时间与伦理四个维度评估可行性，并提出最小可行研究（MVR）。")
     para(doc, "核验结果为：20 条候选中，伪空白 3 条、相邻 16 条、存疑 1 条、候选真空白 0 条。这一结果具有方法论含义："
               "「宏观审慎政策测量」已是活跃领域，任何「尚无人测量强度」的笼统断言都会被反例推翻。"
-              "例如「跨国层面不存在强度变量」这一候选，其反例即位于文献池内——Chari 等（2022）的 Broad Intensity Index "
+              "例如「跨国层面不存在强度变量」这一候选，其反例即位于文献池内——Chari 等（2022）[[chari2022]] 的 Broad Intensity Index "
               "已是跨国强度指数，只是仅覆盖逆周期资本缓冲与 LTV 等 2—3 类工具。")
     para(doc, "经收窄与合并，真正站得住的研究空间为两个单元：其一，覆盖全部 17 类工具、跨国、且与 iMaPP 逐条动作"
               "对齐的强度变量——现有强度指数均只覆盖部分工具，其余工具仍为 ±1；其二，以政策文本抽取"
@@ -400,7 +491,7 @@ def build():
     heading(doc, "（二）数据来源与样本", 2)
     para(doc, "政策事件表来自 iMaPP 数据库，字段包括国家、年月、工具类别、方向（+1/0/−1）与动作描述。"
               "政策文本依据动作描述定位至央行公告、监管法规或新闻稿；执行强度代理包括监管检查记录、"
-              "处罚案例与公开通报。结果变量包括信贷增速、银行风险指标（不良率、Z 值）与房价增速。"
+              "处罚案例与公开通报。结果变量包括信贷增速、银行风险指标（不良率、Z 值）与房价增速；中国样本的稳定性背景可参照《中国金融稳定报告》（中国人民银行，2024）[[pbc2024]]。"
               "样本策略为「先窄后宽」：先选取 5—10 个文件质量较好的国家、3 类工具（LTV、逆周期资本缓冲、"
               "资本要求）构造首版强度，验证通过后再扩展。")
 
@@ -426,8 +517,8 @@ def build():
     para(doc, "识别策略以监管事件为冲击，采用事件窗口与面板固定效应。基准模型为：")
     para(doc, "Y_it = α_i + γ_t + Σ_k β_k · Intensity_i,t−k + X_it'δ + ε_it，", cn=KAI, size=12, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False)
     para(doc, "其中 Y_it 为信贷增速或银行风险，Intensity 为强度变量，k 为滞后阶数，X 为控制变量。"
-              "为刻画动态效应，采用局部投影方法（Jordà，2005）估计脉冲响应；为检验阈值（H4），"
-              "采用门限回归（Hansen，1999）并报告阈值置信区间；为检验工具族异质性（H3），分族估计并做"
+              "为刻画动态效应，采用局部投影方法（Jordà，2005）[[jorda2005]]估计脉冲响应；为检验阈值（H4），"
+              "采用门限回归（Hansen，1999）[[hansen1999]]并报告阈值置信区间；为检验工具族异质性（H3），分族估计并做"
               "Wald 检验。为区分「精度提升」与「样本重加权」两种机制，采用分解法：先在 ±1 变量上施加"
               "与强度变量相同的样本权重，比较系数差异的变化幅度。")
 
@@ -462,8 +553,8 @@ def build():
     para(doc, "本学期依次使用了三套多智能体系统：第三周的 review-gen（文献综述生成）、第四周的 gap-analysis"
               "（研究空白识别）与第五周的 proposal-gen（问题凝练与假设生成）。三套系统共享同一套纪律——"
               "唯一写入口、闸口必停、裁决留痕——但工作流由各自的方法论决定：review-gen 依据 LiRA 框架，"
-              "gap-analysis 依据 Müller-Bloch 与 Kranz（2015）的空白识别框架，proposal-gen 则嫁接"
-              "Sandberg 与 Alvesson（2011）的问题构造理论与 Co-Scientist（2026）的生成—评审—排序—演化循环。"
+              "gap-analysis 依据 Müller-Bloch 与 Kranz（2015）[[mullerbloch2015]]的空白识别框架，proposal-gen 则嫁接"
+              "Sandberg 与 Alvesson（2011）[[sandberg2011]]的问题构造理论与 Co-Scientist（2026）[[gottweis2026]]的生成—评审—排序—演化循环。"
               "三者衔接为「检索 → 综述 → 空白 → 问题 → 假设」的完整链条。")
 
     heading(doc, "（二）五条经验", 2)
@@ -476,7 +567,7 @@ def build():
     para(doc, "第二，多智能体的产出必须带锚点，且锚点必须支撑命题。", cn=HEI, size=12, bold=True, indent=False, before=6, after=2)
     para(doc, "gap-analysis 要求每条研究空白指向文献池内的具体文献。初始实现中，锚点仅保证「主题相关」，"
               "核验阶段却发现至少 9 处错配：有的张冠李戴，有的将「主题相近」误作「命题支撑」，"
-              "还有的归属错误（如将生命周期权重归于印度论文，实际出自 Meuleman 与 Vander Vennet，2020）。"
+              "还有的归属错误（如将生命周期权重归于印度论文，实际出自 Meuleman 与 Vander Vennet，2020）[[meuleman2020]]。"
               "这促使本文修订锚点标准：锚点须能回答「哪一句原文支撑该陈述」，否则不构成有效锚点。"
               "该教训具有一般性——知识生产的可审计性依赖于「主张—证据」的逐句对应，而非主题层面的关联。")
     para(doc, "第三，AI 提供候选，判断不可委托。", cn=HEI, size=12, bold=True, indent=False, before=6, after=2)
@@ -490,6 +581,8 @@ def build():
               "其二，「先入表再用」的术语纪律，保证假设的可读性。但实际运行中两项纪律均出现偏差："
               "本次生成链的 [检索新增] 引用数为零（未真正执行外部检索），术语表覆盖率仅为 4/8。"
               "这说明纪律写入提示词并不足够，还需审计环节将其量化——否则「看似完成」与「实际完成」难以区分。")
+    para(doc, "研究问题的「有趣性」标准（Davis，1971）[[davis1971]] 也提示：真正有价值的问题往往挑战"
+              "受众的既有假设，而非仅仅填补空白。")
     para(doc, "第五，AI4S 对研究质量的实质影响。", cn=HEI, size=12, bold=True, indent=False, before=6, after=2)
     para(doc, "该流程将 181 条检索记录收敛为 25 篇纳入文献，将 20 条候选空白收敛为 1 个主研究空间，"
               "将 15 条假设收敛为 4 条可检验命题。更重要的是，它使开题报告写作之前即完成三项工作："
@@ -497,50 +590,10 @@ def build():
               "（反方批评与可证伪预测）。就此而言，AI4S 的价值不在于替代研究判断，而在于迫使研究者"
               "将每一步判断显性化、留痕化与可复核化。")
 
-    # ================= 七、参考文献 =================
+    # ================= 七、参考文献（按引用顺序编号） =================
+    order = _resolve_citations(doc)
     heading(doc, "七、参考文献", 1)
-    refs = [
-        "Acharya, V. V., Bergant, K., Crosignani, M., Eisert, T., & McCann, F. (2020). The Anatomy of the Transmission of Macroprudential Policies. NBER Working Paper No. 27512.",
-        "Akinci, O., & Olmstead-Rumsey, J. (2018). How Effective Are Macroprudential Policies? An Empirical Investigation. Journal of Financial Intermediation, 33, 33–57.",
-        "Alam, M., Alter, A., Eiseman, J., Gelos, G., Kang, H., Narita, M., Nier, E., & Wang, N. (2019). Digging Deeper—Evidence on the Effects of Macroprudential Policies from a New Database. IMF Working Paper No. 19/66.",
-        "Araujo, J., Patnam, M., Popescu, A., Valencia, F., & Yao, W. (2020). Effects of Macroprudential Policy: Evidence from over 6,000 Estimates. IMF Working Paper No. 20/67.",
-        "Bengui, J., & Bianchi, J. (2018). Macroprudential Policy with Leakages. NBER Working Paper No. 25056.",
-        "Bruno, V., Shim, I., & Shin, H. S. (2017). Comparative Assessment of Macroprudential Policies. Journal of Financial Stability, 28, 183–202.",
-        "Cerutti, E., Claessens, S., & Laeven, L. (2017). The Use and Effectiveness of Macroprudential Policies: New Evidence. Journal of Financial Stability, 28, 203–224.",
-        "Chari, A., Dilts-Stedman, K., & Forbes, K. (2022). Spillovers at the Extremes: The Macroprudential Stance and Vulnerability to the Global Financial Cycle. Journal of International Economics, 136, 103582.",
-        "Cizel, J., Frost, J., Houben, A., & Wierts, P. (2019). Effective Macroprudential Policy: Cross-Sector Substitution from Price and Quantity Measures. Journal of Money, Credit and Banking, 51(5), 1209–1235.",
-        "Davis, M. S. (1971). That's Interesting! Towards a Phenomenology of Sociology and a Sociology of Phenomenology. Social Studies of Science, 1(2), 309–344.",
-        "Devi, V., & Bardhan, S. (2026). Macroprudential Policy Actions for India: Construction of Database and Intensity Based Index. Economic Change and Restructuring, 59, 148.",
-        "Eller, M., Martin, R., Schuberth, H., & Vashold, L. (2020). Macroprudential Policies in CESEE—An Intensity-Adjusted Approach. Focus on European Economic Integration, Q2/20, 65–81.",
-        "European Central Bank. (2024). Measuring the Macroprudential Policy Stance in the Euro Area with a Semi-Structural Model. ECB Working Paper.",
-        "European Systemic Risk Board. (2024). Assessing the Effects of Borrower-Based Macroprudential Policy on Credit in the EU Using Intensity-Based Indices. Journal of International Money and Finance, 103022.",
-        "Gambacorta, L., & Murcia, A. (2020). The Impact of Macroprudential Policies in Latin America: An Empirical Comparison Using Credit Register Data. Journal of Financial Stability, 48, 100733.",
-        "Gentzkow, M., Kelly, B., & Taddy, M. (2019). Text as Data. Journal of Economic Literature, 57(3), 535–574.",
-        "Gottweis, J., et al. (2026). Accelerating Scientific Discovery with Co-Scientist. Nature, 655(8122), 487–496.",
-        "Hansen, B. E. (1999). Threshold Effects in Non-Dynamic Panels: Estimation, Testing, and Inference. Journal of Econometrics, 93(2), 345–368.",
-        "Hansen, S., & McMahon, M. (2016). Shocking Language: Understanding the Macroeconomic Effects of Central Bank Communication. Journal of International Economics, 99, S114–S133.",
-        "Hassan, T. A., Hollander, S., van Lent, L., & Tahoun, A. (2019). Firm-Level Political Risk: Measurement and Effects. Quarterly Journal of Economics, 134(4), 2135–2202.",
-        "Jordà, Ò. (2005). Estimation and Inference of Impulse Responses by Local Projections. American Economic Review, 95(1), 161–182.",
-        "Lim, C. H., Columba, F., Costa, A., Kongsamut, P., Otani, A., Saiyid, M., Wezel, T., & Wu, X. (2011). Macroprudential Policy: What Instruments and How to Use Them? Lessons from Country Experiences. IMF Working Paper No. 11/238.",
-        "Meuleman, E., & Vander Vennet, R. (2020). Macroprudential Policy and Bank Risk. Journal of Financial Stability, 47, 100724.",
-        "Meuleman, E., & Vander Vennet, R. (2022). Macroprudential Policy and Bank Risk: The Role of Monetary Policy. International Journal of Central Banking, 18(4), 259–323.",
-        "Müller-Bloch, C., & Kranz, J. (2015). A Framework for Rigorously Identifying Research Gaps in Qualitative Literature Reviews. ICIS 2015 Proceedings.",
-        "Richter, B., Schularick, M., & Shim, I. (2019). The Costs of Macroprudential Policy. Journal of International Economics, 118, 263–282.",
-        "Rojas, D., Vegh, C. A., & Vuletin, G. (2020). The Macroeconomic Effects of Macroprudential Policy: Evidence from a Narrative Approach. NBER Working Paper No. 27687.",
-        "Sandberg, J., & Alvesson, M. (2011). Ways of Constructing Research Questions: Gap-Spotting or Problematization? Organization, 18(1), 23–44.",
-        "Snyder, H. (2019). Literature Review as a Research Methodology: An Overview and Guidelines. Journal of Business Research, 104, 333–339.",
-        "Sun, Y., Qian, Y., & Yu, Y. (2024). Shadow Banking Regulation Intensity: A Text and Machine Learning Approach. Pacific-Basin Finance Journal, 88, 102565.",
-        "中国人民银行. (2024). 中国金融稳定报告（2024）. 北京: 中国金融出版社.",
-    ]
-    for i, r in enumerate(refs, 1):
-        p = doc.add_paragraph()
-        pf = p.paragraph_format
-        pf.line_spacing = 1.25
-        pf.space_after = Pt(4)
-        pf.left_indent = Pt(24)
-        pf.first_line_indent = Pt(-24)
-        style_run(p.add_run(f"[{i}] "), cn=SONG, size=10.5)
-        style_run(p.add_run(r), cn=SONG, size=10.5)
+    _render_refs(doc, order)
 
     # ================= 附录 =================
     heading(doc, "附录一　主要检索式", 1)
