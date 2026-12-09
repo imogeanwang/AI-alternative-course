@@ -70,10 +70,14 @@ const PHASES = [
                 reflect: "",
             },
             {
-                no: "W5", title: "研究设计 — 方法审计配置", status: "todo",
-                deliver: "研究设计方案（逐字段带依据、置信度标注、修订痕迹）",
-                links: [{ text: "研究设计方案", url: "" }],
-                reflect: "",
+                no: "W5", title: "开题报告（proposal-gen 全流程）", status: "done",
+                deliver: "研究问题陈述 + 假设清单（4 条定稿）+ 研究概述（含四档参考文献表）+ 三闸口裁决记录",
+                links: [
+                    { text: "开题报告", url: "deliverables/w05/index.html" },
+                    { text: "研究概述", url: "deliverables/w05/proposal/60-overview.md" },
+                    { text: "假设清单", url: "deliverables/w05/proposal/50-hypotheses.md" },
+                ],
+                reflect: "这周最意外的是 Elo 和人裁的错位：H1.3 排第二却被我刷掉，因为演化版更强——机械按名次会选错。另一件事是 generator 有 4 个术语没入表就用，lab 预言过的失败模式真的发生了。",
             },
         ],
     },
