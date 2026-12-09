@@ -73,7 +73,8 @@ const PHASES = [
                 no: "W5", title: "开题报告（proposal-gen 全流程）", status: "done",
                 deliver: "研究问题陈述 + 假设清单（4 条定稿）+ 研究概述（含四档参考文献表）+ 三闸口裁决记录",
                 links: [
-                    { text: "开题报告", url: "deliverables/w05/index.html" },
+                    { text: "开题报告（页面）", url: "deliverables/w05/index.html" },
+                    { text: "开题报告（PDF）", url: "deliverables/w05/个人项目开题报告_王艺睿_126020204045.pdf" },
                     { text: "研究概述", url: "deliverables/w05/proposal/60-overview.md" },
                     { text: "假设清单", url: "deliverables/w05/proposal/50-hypotheses.md" },
                 ],
