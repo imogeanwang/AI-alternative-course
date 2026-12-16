@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "statspai": {
+        "type": "local",
+        "command": [
+          "C:\\Users\\ZhuanZ\\Desktop\\ai4s-portfolio\\.venv\\Scripts\\python.exe",
+          "-m",
+          "statspai.agent.mcp_server"
+        ]
+      }
+    }
+  }
+}

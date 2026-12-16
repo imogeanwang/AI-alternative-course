@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据集与实证（StatsPAI） — 人工智能大模型应用课程作业</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+<body data-page="doc" data-root="../../">
+    <main id="app">
+        <header class="page-head bleed">
+            <div class="eyebrow">W6 · 数据集与实证</div>
+            <h1 class="page-title">StatsPAI 接入：MCP、锚点验证与审计链</h1>
+            <p class="page-subtitle">Card 1995 的 0.1323 不是「AI 说的」，是三级校验过的</p>
+        </header>
+
+        <article class="doc">
+            <a class="back" href="../../journey.html#w6">← 返回项目之旅</a>
+
+            <h2>一、环境与通道</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>项</th><th>结果</th></tr></thead>
+                <tbody>
+                    <tr><td>Python 环境</td><td>.venv，Python 3.15.2</td></tr>
+                    <tr><td>statspai</td><td><b>1.53.0</b>（含 numba 0.68.1、scipy 1.18.1、statspai-hdfe 0.9.1 全部加载成功）</td></tr>
+                    <tr><td>MCP 服务器</td><td><code>python -m statspai.agent.mcp_server</code>，协议 2024-11-05，<b>45 个工具</b></td></tr>
+                    <tr><td>客户端</td><td>opencode 未安装 → 自写项目内 stdio MCP 客户端（<code>scripts/mcp_client.py</code>）</td></tr>
+                    <tr><td>opencode 配置</td><td><code>opencode.jsonc</code> 已按 lab §2.1 写好（绝对路径 + <code>-m statspai.agent.mcp_server</code>）</td></tr>
+                </tbody>
+            </table></div>
+
+            <p>lab 对比了两条路径：</p>
+            <div class="table-wrap"><table>
+                <thead><tr><th>路径</th><th>做法</th><th>适用</th></tr></thead>
+                <tbody>
+                    <tr><td>A</td><td>Agent 写代码调 <code>sp.ivreg(...)</code></td><td>复杂定制、深入 pandas 生态</td></tr>
+                    <tr><td><b>B</b></td><td>Agent 通过 MCP 调 <code>tools.statspai.ivreg</code></td><td>标准估计 + 审计留痕；结构化 JSON，不用解析回归表文本</td></tr>
+                </tbody>
+            </table></div>
+            <blockquote>MCP 的三个价值：① JSON 字段（estimate/se/ci/diagnostics）不做文本转录；② 每次 fit 返回 <code>result_id</code>，可链 <code>audit_result</code>；③ 数据不出本机，只有工具输出进模型。</blockquote>
+
+            <h2>二、锚点验证：Card (1995) IV</h2>
+
+            <h3>先看数据，再看模型</h3>
+            <p><code>load_data(dataset="card_1995")</code> → <code>data_id: d_e25d4e2d</code>；3,010 行 × 9 列，<b>无缺失</b>，<code>simulated: false</code>（真实数据）。</p>
+            <div class="table-wrap"><table>
+                <thead><tr><th>检查</th><th>结果</th></tr></thead>
+                <tbody>
+                    <tr><td>规模</td><td>3,010 行 × 9 列（与 Card 1995 的 NLSYM 样本一致）</td></tr>
+                    <tr><td>数据真实性</td><td><code>data_provenance.simulated = false</code>，来源 <code>sp.load_dataset('card_1995')</code></td></tr>
+                    <tr><td>缺失</td><td>无（missing 为空）</td></tr>
+                    <tr><td>变量角色</td><td>lwage float64 / educ int64（1–18）/ exper int64（0–23）/ expersq = exper²</td></tr>
+                    <tr><td>哑变量</td><td>black / south / smsa / nearc4 / nearc2 均为 0/1</td></tr>
+                </tbody>
+            </table></div>
+            <p>数值摘要：lwage 均值 6.262（约 $5.24/小时，1976 年价）；educ 均值 13.26 年（sd 2.68）；exper 均值 8.86 年。</p>
+
+            <h3>工具的「一阶段直觉」</h3>
+            <div class="table-wrap"><table>
+                <thead><tr><th></th><th>n</th><th>educ 均值</th><th>lwage 均值</th><th>exper 均值</th><th>black 占比</th></tr></thead>
+                <tbody>
+                    <tr><td>nearc4 = 1</td><td>2,053</td><td><b>13.53</b></td><td>6.31</td><td>8.68</td><td>21.2%</td></tr>
+                    <tr><td>nearc4 = 0</td><td>957</td><td><b>12.70</b></td><td>6.16</td><td>9.23</td><td>28.0%</td></tr>
+                    <tr><td>差</td><td></td><td><b>+0.83 年</b></td><td>+0.16</td><td>−0.55</td><td>−6.8pp</td></tr>
+                </tbody>
+            </table></div>
+            <p>三件事一眼可见：<b>相关性成立</b>（+0.83 年）；<b>不平衡警告</b>（两组 black 与 exper 也差，说明工具不完全是随机的）；变量操作化合理（lwage 取对数、expersq 显式建模非线性）。</p>
+
+            <h3>2SLS 结果（MCP 调用）</h3>
+            <pre><code>ivreg: lwage ~ exper + expersq + black + south + smsa + (educ ~ nearc4)
+
+状态：status = "adjusted"（不是朴素 Wald 区间）
+estimate = 0.13229  (se = 0.04923)
+Wald 95% CI = [0.0358, 0.2288]
+Anderson-Rubin 95% CI = [0.0384, 0.2612]
+first-stage F = 16.72    N = 3,010    R² = 0.225</code></pre>
+            <p>与 lab 基准值 <b>0.1323 / 0.0492 / F=16.72 / N=3010</b> 完全一致。报告状态「adjusted」的原因也写得很清楚：first-stage F = 16.7 &lt; 104.7，1.96 的 Wald 区间覆盖不足（Lee et al., 2022），因此改用 Anderson-Rubin 区间。另：Hausman p = 0.215（不拒绝外生性，OLS 与 IV 无显著差异）；Partial R²(educ) = 0.0055。</p>
+
+            <h3>稳健性：换 nearc2 作工具</h3>
+            <p><code>nearc2</code> 的第一阶段 F = <b>2.80</b>（远低于 10）→ 工具太弱，StatsPAI 的 report 直接 <b>refuse</b>：「the instrument is too weak to bound the effect: the 95% weak-instrument-robust set is unbounded」。这正好演示了「弱工具下 2SLS 会向 OLS 偏移」。</p>
+
+            <h2>三、审计链</h2>
+            <pre><code>audit_result(result_id="r_f4f48596")
+
+weak_instrument      passed          F=16.72 &gt; 10
+overid_test          not_applicable  just-identified；无约束可检验（带 reason，不进分母）
+anderson_rubin_ci    missing         suggest_function: sp.anderson_rubin_ci
+summary: passed=1, missing=1, not_applicable=1, n_total=2, coverage=0.5
+verdict: report_adjusted（AR 区间）</code></pre>
+            <ul>
+                <li><b>passed ≠ 假设成立</b>：工具自己写了「a passed diagnostic is a failure to reject, not a proof」——F&gt;10 只是经验筛，不是效度证明；</li>
+                <li><b>not_applicable 与 not_run</b>：前者带 reason 且不进分母（恰好识别没法做过度识别检验）；后者是「该跑没跑」；</li>
+                <li>我还试过给 <code>audit_result</code> 传 <code>run=["anderson_rubin"]</code>，被明确拒绝：「does not accept argument(s) ['run']」——参数不会被静默丢弃，这一点本身就是可审计性；</li>
+                <li>结果里有 <code>data_provenance</code>（数据血缘：load_data → card_1995，simulated=false）与 <code>replay</code> 相关的可复现信息。</li>
+            </ul>
+
+            <h2>四、换自己的数据（示例演示）</h2>
+            <p>个人 iMaPP 事件表暂无本地文件，用内置面板数据 <code>mpdta</code> 演示 lab §5 的流程：</p>
+            <pre><code>detect_design(mpdta)
+  design = "panel", confidence = 1.0
+  unit = countyreal, time = year
+  500 units × 5 periods = 2,500 obs，balanced
+  角色提示：year → time；first_treat/treat → treatment
+
+from_stata("reghdfe lemp first_treat, absorb(countyreal year) cluster(countyreal)")
+  → tool = hdfe_ols
+  → formula = "lemp ~ first_treat | countyreal + year", cluster = countyreal
+  → ok = true, complete = true</code></pre>
+            <p>两点：① <code>detect_design</code> 给出置信度与理由（不是「我觉得是面板」）；② <code>from_stata</code> 只做语法翻译，不替你选估计量——把 reghdfe 翻成 hdfe_ols 是对的，但它不等于「这就是 DID」。</p>
+
+            <h2>五、导出</h2>
+            <p>lab 的提醒：<b>MCP 的 result_id 不能直接进 <code>sp.regtable</code></b>，要走 Python 路径（同一脚本 fit 完立即导出）。</p>
+            <pre><code>m = sp.ivreg("lwage ~ exper + expersq + black + south + smsa + (educ ~ nearc4)", data=df)
+t = sp.regtable(m)
+t.to_word(...) / t.to_excel(...) / t.to_latex() / t.to_markdown()</code></pre>
+            <p>已导出：<code>regtable_card1995.docx</code>（36KB）、<code>.xlsx</code>、<code>.tex</code>、<code>regtable_preview.md</code>；表里 educ = 0.132*** (0.049)，First-stage F = 16.72，N = 3,010。</p>
+
+            <h2>六、限制与如实说明</h2>
+            <ul>
+                <li><b>opencode 未装</b>：lab 要求的 <code>opencode mcp list</code> 成功截图无法产出。替代：自写 stdio MCP 客户端真实完成 initialize → tools/list（45 工具）→ tools/call 全过程，记录在 <code>mcp_transcript.md</code>；<code>opencode.jsonc</code> 已按 §2.1 写好，装上 opencode 即可生效。</li>
+                <li><b>没有个人数据</b>：iMaPP 事件表还没拿到，§5 用 <code>mpdta</code> 演示，并明确标注「示例」。</li>
+                <li>PDF 无法直接抓取、未用 opencode 的权限/复核流程——这些不影响本次数值验证，但属于 lab 设计里的环节，未做。</li>
+            </ul>
+
+            <h2>附件</h2>
+            <ul class="files">
+                <li><a href="data/mcp_transcript.md">mcp_transcript.md</a>　Card 1995 全程对话记录（25KB，含每步请求与返回）</li>
+                <li><a href="data/mcp_transcript_extra.md">mcp_transcript_extra.md</a>　换数据演示（detect_design / from_stata）</li>
+                <li><a href="data/regtable_preview.md">regtable_preview.md</a>　回归表预览</li>
+                <li><a href="data/regtable_card1995.docx">regtable_card1995.docx</a> / <a href="data/regtable_card1995.xlsx">xlsx</a> / <a href="data/regtable_card1995.tex">tex</a>　三种格式导出</li>
+                <li><a href="scripts/mcp_client.py">mcp_client.py</a>　stdio MCP 客户端</li>
+                <li><a href="scripts/run_card_iv.py">run_card_iv.py</a>　锚点验证流程</li>
+                <li><a href="scripts/run_extra.py">run_extra.py</a>　换数据演示</li>
+                <li><a href="scripts/export_table.py">export_table.py</a>　Python 路径导出</li>
+                <li><a href="../../opencode.jsonc">opencode.jsonc</a>　按 lab §2.1 的 MCP 配置</li>
+            </ul>
+        </article>
+    </main>
+    <script src="../../content.js"></script>
+    <script src="../../site.js"></script>
+</body>
+</html>

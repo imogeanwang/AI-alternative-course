@@ -87,10 +87,14 @@ const PHASES = [
         weeks: "W6 – W8",
         items: [
             {
-                no: "W6", title: "数据集 + 实证（StatsPAI）", status: "todo",
-                deliver: "数据集（含路径选择说明）+ 实证结果 + 数据 Skill",
-                links: [{ text: "数据与实证结果", url: "" }],
-                reflect: "",
+                no: "W6", title: "数据集 + 实证（StatsPAI）", status: "done",
+                deliver: "StatsPAI 接入（MCP）+ Card 1995 锚点验证 + 审计链 + 回归表导出",
+                links: [
+                    { text: "数据与实证结果", url: "deliverables/w06/index.html" },
+                    { text: "MCP 对话记录", url: "deliverables/w06/data/mcp_transcript.md" },
+                    { text: "回归表", url: "deliverables/w06/data/regtable_card1995.docx" },
+                ],
+                reflect: "Card 1995 的 0.1323 不是我说出来的，是 MCP 工具返回、再被 audit_result 逐项核过的。最有用的一项：nearc2 的工具 F 只有 2.8，StatsPAI 直接 refuse 了区间——弱工具不是靠人自觉不说，是工具自己拒绝。",
             },
             {
                 no: "W7", title: "仿真（DeepSeek Harness + Mesa + LLM 智能体）", status: "todo",
