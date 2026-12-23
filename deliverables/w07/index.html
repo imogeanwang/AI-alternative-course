@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dsh 上手实验 — 人工智能大模型应用课程作业</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+<body data-page="doc" data-root="../../">
+    <main id="app">
+        <header class="page-head bleed">
+            <div class="eyebrow">W7 · dsh 上手实验</div>
+            <h1 class="page-title">dsh 上手：从单会话到独立采样</h1>
+            <p class="page-subtitle">步骤 A/B · 轨迹审计 · Cordis</p>
+        </header>
+
+        <article class="doc">
+            <a class="back" href="../../journey.html#w7">← 返回项目之旅</a>
+
+            <h2>一、版本与隔离目录</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>项</th><th>值</th></tr></thead>
+                <tbody>
+                    <tr><td>dsh 版本</td><td><b>0.2.2-rc.5</b>（<code>dsh --version</code>）</td></tr>
+                    <tr><td>运行形态</td><td>DSH 桌面端（<code>D:\deepseek\resources\cli\bin\dsh.cmd</code>）；未通过 pip 安装 SDK，<code>pip show deepseek-harness-sdk</code> 无输出</td></tr>
+                    <tr><td>DSH home</td><td><code>C:\Users\ZhuanZ\.dsh</code></td></tr>
+                    <tr><td>步骤 B 会话</td><td><code>session-7c416185-2ebe-4abf-ac96-c5a35d619d12</code>，turn 90</td></tr>
+                </tbody>
+            </table></div>
+
+            <h2>二、独裁者游戏：A/B 对比</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th></th><th>步骤 A · 单会话连玩 30 次</th><th>步骤 B · 30 次独立 API 调用</th></tr></thead>
+                <tbody>
+                    <tr><td>协议</td><td>同一 messages 上下文逐轮累积，第 2 轮起可见前面所有答案</td><td>每次全新 context，无历史</td></tr>
+                    <tr><td>分布</td><td><b>0 × 29，50 × 1</b></td><td><b>0 × 25，50 × 5</b></td></tr>
+                    <tr><td>均值 / 标准差</td><td>1.67 / 9.13</td><td>8.33 / 18.95</td></tr>
+                    <tr><td>原始序列</td><td>50, 0, 0, …（后 29 个全是 0）</td><td>25 个 0 + 5 个 50</td></tr>
+                </tbody>
+            </table></div>
+
+            <p>A 更“齐”：29/30 都回到 0，方差只有 9.13。因为从第 2 轮起模型看得见自己前面所有的 0，连续回答 0 会自我锚定、不断强化。B 每次从同一 prompt 重新采样，25 个 0、5 个 50，均值 8.33、方差 18.95，反而更像“有随机性的分布”。但两边都不是“30 个独立被试”：B 只是同一模型、同一 prompt 的独立重复。</p>
+
+            <blockquote>补充记录：在 DSH 新会话里原样发送含「我们连续玩30次」的题目，dsh 只回了一个 <code>0</code>、没有给 30 个数字；A 因而用「同一会话上下文逐轮续问 30 轮」的协议复现。</blockquote>
+
+            <h2>三、Trajectory 留痕摘要（步骤 B 会话）</h2>
+            <div class="table-wrap"><table>
+                <thead><tr><th>指标</th><th>值</th></tr></thead>
+                <tbody>
+                    <tr><td>turns</td><td><b>1</b>（turn 90）</td></tr>
+                    <tr><td>steps</td><td><b>14</b></td></tr>
+                    <tr><td>模型时间</td><td><b>≈448 s</b>（step 起点 → 首个 assistant 消息；总墙钟 530 s）</td></tr>
+                    <tr><td>工具时间</td><td><b>≈81 s</b>（13 次调用：pwsh ×11、write ×1、present ×1）</td></tr>
+                    <tr><td>token 用量</td><td>输入 <b>4,781,104</b> / 输出 <b>8,132</b> / 合计 <b>4,789,236</b>（14 次模型请求）</td></tr>
+                    <tr><td>单步最贵</td><td>第 14 步（347,118 input）；单步输出最高第 9 步（2,349）</td></tr>
+                    <tr><td>30 次游戏 API 调用耗时</td><td><b>69.4 s</b>（第 11 步的一条 pwsh 里）</td></tr>
+                </tbody>
+            </table></div>
+            <p>这个 turn 不是全新会话（是延续多周作业的长会话）：每步上下文约 33.7 万 token、14 步合计输入 478 万 token——<b>贵的是反复重放的长上下文，不是 30 次采样本身</b>。</p>
+
+            <h2>四、批判：单会话为什么不是 30 个独立被试</h2>
+            <blockquote>单会话第2轮起上下文已含前面所有答案，模型会锚定、重复或刻意求变，都不是独立抽样；30个数字其实是同一人格、同一上下文的自相关产物，且缺温度与解析协议，无法复跑。</blockquote>
+            <p>（81 字）</p>
+
+            <h2>五、审计：最意外的一步</h2>
+            <blockquote>最刺眼的是第1步：脚本未写，首次请求已等95秒、耗336,837 input tokens；30次采样全在一步pwsh（69秒）——贵的是重放的长上下文，不是采样。另：环境未设DEEPSEEK_API_KEY，从~/.dsh凭据取出才跑通；返回model名deepseek-flash，与请求不符。</blockquote>
+            <p>（149 字）</p>
+
+            <h2>六、一句话解释 Cordis 的插件热替换</h2>
+            <blockquote>因为<b>每个效果都随身携带 undo、卸载时按 LIFO 逐个撤销</b>（可撤销效果），且组件<b>凭依赖声明清单</b>在服务注册/撤走时自动激活/停用并撤销（响应式余效果）——插拔副作用有运行时机制兜底。</blockquote>
+
+            <h2>附件</h2>
+            <ul class="files">
+                <li><a href="dsh-intro-lab-deliverables.md">dsh-intro-lab-deliverables.md</a>　实验交付全文（可直接提交）</li>
+                <li><a href="dictator_game_results.json">dictator_game_results.json</a>　步骤 B：30 次独立 API 调用结果</li>
+                <li><a href="dictator_game_single_session_results.json">dictator_game_single_session_results.json</a>　步骤 A：单会话 30 轮结果</li>
+                <li><a href="dictator_game.py">dictator_game.py</a>　步骤 B 采样程序</li>
+                <li><a href="dictator_game_single_session.py">dictator_game_single_session.py</a>　步骤 A 单会话程序</li>
+            </ul>
+        </article>
+    </main>
+    <script src="../../content.js"></script>
+    <script src="../../site.js"></script>
+</body>
+</html>

@@ -97,10 +97,13 @@ const PHASES = [
                 reflect: "Card 1995 的 0.1323 不是我说出来的，是 MCP 工具返回、再被 audit_result 逐项核过的。最有用的一项：nearc2 的工具 F 只有 2.8，StatsPAI 直接 refuse 了区间——弱工具不是靠人自觉不说，是工具自己拒绝。",
             },
             {
-                no: "W7", title: "仿真（DeepSeek Harness + Mesa + LLM 智能体）", status: "todo",
-                deliver: "基线模型 + 仿真结果 + LLM 调用日志 + 验证报告 + 分析 Skill",
-                links: [{ text: "仿真与评估报告", url: "" }],
-                reflect: "",
+                no: "W7", title: "仿真（DeepSeek Harness + Mesa + LLM 智能体）", status: "wip",
+                deliver: "dsh 上手实验（第1节）+ 基线模型 + 仿真结果 + LLM 调用日志 + 验证报告 + 分析 Skill",
+                links: [
+                    { text: "dsh 上手实验（第1节）", url: "deliverables/w07/index.html" },
+                    { text: "仿真与评估报告", url: "" },
+                ],
+                reflect: "同一提示词，单会话里连玩 30 次：29 个 0、1 个 50；每次独立调用则 25 个 0、5 个 50。A 更“齐”，正因为第 2 轮起模型能看见自己前面所有答案——上下文本身就是一种干预。",
             },
             {
                 no: "W8", title: "大模型智能体设计 — 基于 LangGraph", status: "todo",
